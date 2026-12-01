@@ -1,0 +1,94 @@
+---
+title: "Getting started"
+description: "First steps: file types overview, terminal setup, or direct inclusion within HTML <head> along with related assets"
+image:
+    url: ""
+    alt: ""
+---
+
+
+# Getting started
+___
+
+
+## About
+
+[**@bakung-ui/minimax.css**](https://github.com/bakung-ui/minimax.css) was split from [**@bakung-ui/bakung.css**](https://github.com/bakung-ui/bakung.css) into a standalone reset stylesheet, designed for lightweight websites maximizing native HTML without complex UI components.
+
+## File Formats
+
+Before installation, take a moment to understand the available file types.
+
+```
+[MAIN FOLDER]
+  ├ css
+  | ├ _styles.css
+  | ├ _variables.css
+  | └ index.css
+  └ dist
+    ├  minimax-lite.min.css
+    ├  minimax.css
+    ├  minimax.min.css
+    └  minimax.min.static.css
+```
+
+Files are divided into `css` and `dist` directories: modify `css` files for full customization, or use `dist` files directly in production.
+
+For production, use the files in the `dist` folder and choose one that fits your needs:
+
+* `minimax-lite.min.css` contains rules only without variables; use this if you write custom variables in a separate file.
+* `minimax.css` contains all default variables in an unminified format.
+* `minimax.min.css` is minified with full variable support—highly recommended for production.
+* `minimax.min.static.css` compiles variables into static declarations for lightweight deployment; select this if customization is complete.
+
+
+## Setup
+
+For manual installation, visit https://github.com/bakung-ui/minimax.css/releases to select your preferred version, ideally the latest release.
+
+### Via Terminal
+
+To add this to an existing project, open terminal, navigate to your project directory, and run the command:
+
+```sh
+npm i @bakung-ui/minimax.css
+```
+
+atau
+
+```sh
+yarn add @bakung-ui/minimax.css
+```
+
+### CDN Integration
+
+To use without installing files, include the link tag inside your HTML `<head>` from your preferred CDN provider:
+
+* https://app.unpkg.com/@bakung-ui/minimax.css@latest/
+* https://cdn.jsdelivr.net/npm/@bakung-ui/minimax.css@latest/
+
+For optimal installation instructions, refer to the documentation on the respective website.
+
+
+## Templating
+
+To display correctly, requirements like Google Fonts and the `@bakung-ui/minimax.css` library are needed.
+
+```html
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Montserrat:wght@100..900&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+    <!--
+      Place your CSS files here, for example:
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bakung-ui/minimax.css@26.3.0/dist/minimax.min.css">
+    <link rel="stylesheet" href="/public/my-custom-style.min.css">
+  </head>
+  <body>
+  </body>
+</html>
+```

@@ -1,0 +1,29 @@
+---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<style>
+body:has([data-wider-documentation-handler]:checked) {
+  #body-container,
+  main {
+    max-width: unset;
+  }
+  
+  #aside-panel,
+  #table-of-content {
+    display: none;
+  }
+}
+
+*:has(>[data-wider-documentation-handler]) {
+  top: 50px;
+}
+</style>
+
+<div class="position-sticky group display-inline-flex gap-.50 vmd-invisible padding-.50 radius-.25 bg-info-10">
+  <input id="wider-documentation-handler" class="toggle__control" type="checkbox" data-toggle-handler-off-on="" data-wider-documentation-handler>
+  <label for="wider-documentation-handler">Toggle wider</label>
+</div>

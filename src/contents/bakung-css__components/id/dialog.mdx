@@ -1,0 +1,80 @@
+---
+title: "Dialog"
+description: "Elemen HTML dialog mewakili kotak dialog modal atau non-modal"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "FEEDBACK"
+
+
+en-title: "Dialog"
+en-description: "The <dialog> HTML element represents a modal or non-modal dialog box or other interactive component, such as a dismissible alert, inspector, or subwindow"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<button command="show-modal" commandFor="native-dialog">Saklar dialog</button>
+<dialog id="native-dialog">
+  <span><b>Dialog title</b></span>
+  <p>
+    Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+  </p>
+  <div>
+    <form method="dialog">
+      <button type="submit" value="confirm">Confirm</button>
+      <button type="submit" value="cancel">Close</button>
+    </form>
+  </div>
+</dialog>
+`;
+
+export const displayNotice = `
+<button command="show-modal" commandFor="dialog-notice">Saklar dialog</button>
+<dialog id="dialog-notice" class="notice-alt popup-xs-alt-1">
+  <div class="notice__header">
+    <b>Dialog title</b>
+  </div>
+  <div class="notice__content">
+    <p>
+      Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+    </p>
+  </div>
+  <div class="notice__footer">
+    <form method="dialog">
+      <button type="submit" value="confirm">Confirm</button>
+      <button type="submit" value="cancel">Close</button>
+    </form>
+  </div>
+</dialog>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Penggunaan dasar
+
+`<dialog>` adalah elemen bawaan peramban, tanpa sub-elemen dengan struktur khusus, hanya elemen yang berfungsi sebagai penampung sekaligus menangani interaksi tampil-tutupnya sendiri.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+  <Code code={displayBasic} lang="html" />
+</div>
+
+
+## Menginspirasi
+
+
+### Tambahkan "notice" atau "notice-alt"
+
+Komponen `notice` atau `notice-alt` didesain agar dapat padu-padankan dengan komponen-komponen lain yang sifatnya hanya sebagai elemen induk penampung, seperti elemen `<dialog>`, ketika digabung tampilannya akan lebih terstruktur, dan untuk mengatur ukuran jendelanya gunakan kelas `popup-xs-alt-1` yang berada dibawah kategori `helper`.
+
+<div class="block-sample">
+  <Fragment set:html={displayNotice} />
+  <Code code={displayNotice} lang="html" mark="notice-alt popup-xs-alt-1" />
+</div>

@@ -1,0 +1,129 @@
+---
+title: "Action Menu"
+description: "Koleksi menu aksi"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "MENU"
+
+
+en-title: "Action Menu"
+en-description: "Action menu collection"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displaySplitButton = `
+<div class="group group--buttons-border">
+  <button class="group__action">I am Button</button>
+  <div class="popper-container">
+      <button class="group__action">
+        <span class="visual-aside"><span be-icon="burger-menu"></span></span>
+      </button>
+      <div class="popper popper--focus anchor-top-right popper--list">
+        <div class="popper__content">
+            <button class="popper__item">Button</button>
+            <button class="popper__item btn btn--low">Button</button>
+            <a class="popper__item btn" href="#asd">Link</a>
+            <div class="popper__line"></div>
+            <div class="popper__item">Plain text</div>
+        </div>
+      </div>
+  </div>
+</div>
+`;
+
+export const displayFAB = `
+<button id="toggle-fab">
+  Saklar tombol melayang
+</button>
+<div id="fab" class="popper-container screen-bottom-right" style="display: none; --right: 1rem; --bottom: 1rem;">
+  <button class="btn--icon radius-50%" popovertarget="anchor-popover-bottom-right" popovertargetaction="toggle">
+    <span be-icon="burger-menu"></span>
+  </button>
+  <div id="anchor-popover-bottom-right" class="popper anchor-top-right popper--list" popover="auto">
+    <div class="popper__content">
+      <button class="popper__item">Button</button>
+      <button class="popper__item btn btn--low">Button</button>
+      <a class="popper__item btn" href="#asd">Link</a>
+      <div class="popper__line"></div>
+      <div class="popper__item">Plain text</div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const btnToggleFAB = document.getElementById("toggle-fab");
+    const fab = document.getElementById("fab");
+    btnToggleFAB.addEventListener("click", function () {
+      if(fab.style.display == "none") fab.style.display = "block";
+      else fab.style.display = "none";
+    });
+  })();
+</script>
+`;
+
+export const codeFAB = `
+<div id="fab" class="popper-container screen-bottom-right" style="--right: 1rem; --bottom: 1rem;">
+  <button class="btn--icon radius-50%" popovertarget="anchor-popover-bottom-right" popovertargetaction="toggle">
+    <span be-icon="burger-menu"></span>
+  </button>
+  <div id="anchor-popover-bottom-right" class="popper anchor-top-right popper--list" popover="auto">
+    <div class="popper__content">
+      <button class="popper__item">Button</button>
+      <button class="popper__item btn btn--low">Button</button>
+      <a class="popper__item btn" href="#asd">Link</a>
+      <div class="popper__line"></div>
+      <div class="popper__item">Plain text</div>
+    </div>
+  </div>
+</div>
+`;
+
+export const displaySegmentedButton = `
+<div class="group group--buttons-border">
+  <label class="group__label selectable btn">
+    <input type="radio" name="selectable-group" data-state-handler checked>
+    Opt 1
+  </label>
+  <label class="group__label selectable btn">
+    <input type="radio" name="selectable-group" data-state-handler>
+    Opt 2
+  </label>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Tombol menu terpisah
+
+Ini adalah gabungan dari komponen `group`, `popper` dan kelas dibawah kategori `helpers` yakni `anchor-top-right` menentukan posisi jendela munculan berdasar elemen pengaktif.
+
+<div class="block-sample">
+  <Fragment set:html={displaySplitButton} />
+  <Code code={displaySplitButton} lang="html" />
+</div>
+
+
+## Tombol aksi melayang
+
+Ini adalah gabungan dari komponen `popper` dan kelas-kelas dibawah kategori `helpers` yakni `screen-bottom-right` menentukan letak elemen button dilayar, dan kelas `anchor-top-right` menentukan posisi jendela munculan berdasar elemen pengaktif.
+
+<div class="block-sample">
+  <Fragment set:html={displayFAB} />
+  <Code code={codeFAB} lang="html" />
+</div>
+
+
+## Segmented button
+
+<div class="block-sample">
+  <Fragment set:html={displaySegmentedButton} />
+  <Code code={displaySegmentedButton} lang="html" />
+</div>

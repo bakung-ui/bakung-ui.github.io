@@ -1,0 +1,744 @@
+---
+title: "Accordions"
+description: "A container component that groups content into a series of panels that can be expanded or collapsed"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "COLLECTION"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="accordions">
+  <div class="accordion">
+    <input
+      type="checkbox"
+      class="accordion__header"
+      aria-label="Accordion header"
+      name="samp-accordion-checkbox"
+      data-accordion-select-handler
+      checked
+    />
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <input
+      type="checkbox"
+      class="accordion__header"
+      aria-label="Accordion header"
+      name="samp-accordion-checkbox"
+      data-accordion-select-handler
+    />
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <label for="example-optgroup-3">Select with optgroup: Favorite Car</label>
+          <select id="example-optgroup-3" title="Cars">
+              <optgroup label="Swedish Cars">
+                  <option>Volvo</option>
+                  <option>Saab</option>
+              </optgroup>
+              <optgroup label="German Cars">
+                  <option>Mercedes</option>
+                  <option>Audi</option>
+              </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <input
+      type="checkbox"
+      class="accordion__header"
+      aria-label="Accordion header"
+      name="samp-accordion-checkbox"
+      data-accordion-select-handler
+    />
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+            Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument. Dusty air clung to his throat as he raised his eyes to the cold, carved face of the monolith, taking a slow breath to steady his pulse before uttering the sacred phrase: "Sphinx of black quartz, judge my vow."
+          </p>
+
+          <p>
+            For a heartbeat, nothing happened. Then, a low frequency thrummed through the stone floor, vibrating in his chest. Veins of pale violet light sputtered to life within the dark crystal, tracing through the ancient runes carved across the creature's chest. The air grew dense with static electricity, pressing against him like a physical weight while the silent guardian peered into his very soul, measuring the absolute truth of his pledge against the dark eternal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeBasic1 = `
+<div class="accordions">
+  <div class="accordion">
+    <input
+      data-accordion-select-handler
+      class="accordion__header"
+      <!-- From here, customize according to needs -->
+      type="checkbox"
+      name="samp-accordion-checkbox"
+      aria-label="Accordion header"
+      checked
+    />
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <!-- Displays the content -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <input
+      data-accordion-select-handler
+      class="accordion__header"
+      <!-- From here, customize according to needs -->
+      type="checkbox"
+      name="samp-accordion-checkbox"
+      aria-label="Accordion header"
+    />
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <!-- Displays the content -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <input
+      data-accordion-select-handler
+      class="accordion__header"
+      <!-- From here, customize according to needs -->
+      type="checkbox"
+      name="samp-accordion-checkbox"
+      aria-label="Accordion header"
+    />
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <!-- Displays the content -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayBasic2 = `
+<div class="accordions">
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-1">
+      <input
+        type="checkbox"
+        id="accordion-handler-1"
+        name="samp-accordion-1"
+        data-accordion-select-handler
+        checked
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-2">
+      <input
+        type="checkbox"
+        id="accordion-handler-2"
+        name="samp-accordion-1"
+        data-accordion-select-handler
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <label for="example-optgroup">Select with optgroup: Favorite Car</label>
+          <select id="example-optgroup" title="Cars">
+              <optgroup label="Swedish Cars">
+                  <option>Volvo</option>
+                  <option>Saab</option>
+              </optgroup>
+              <optgroup label="German Cars">
+                  <option>Mercedes</option>
+                  <option>Audi</option>
+              </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-3">
+      <input
+        type="checkbox"
+        id="accordion-handler-3"
+        name="samp-accordion-1"
+        data-accordion-select-handler
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+            Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument. Dusty air clung to his throat as he raised his eyes to the cold, carved face of the monolith, taking a slow breath to steady his pulse before uttering the sacred phrase: "Sphinx of black quartz, judge my vow."
+          </p>
+
+          <p>
+            For a heartbeat, nothing happened. Then, a low frequency thrummed through the stone floor, vibrating in his chest. Veins of pale violet light sputtered to life within the dark crystal, tracing through the ancient runes carved across the creature's chest. The air grew dense with static electricity, pressing against him like a physical weight while the silent guardian peered into his very soul, measuring the absolute truth of his pledge against the dark eternal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeBasic2 = `
+<div class="accordions">
+  <div class="accordion">
+    <label
+      class="accordion__header"
+      for="accordion-handler-1" <!-- Sesuaikan berdasar kebutuhan -->
+    >
+      <input
+        data-accordion-select-handler
+        <!-- From here, customize according to needs -->
+        type="checkbox"
+        id="accordion-handler-1"
+        name="samp-accordion-1"
+        checked
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <!-- Displays the content -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <label
+      class="accordion__header"
+      for="accordion-handler-2" <!-- Sesuaikan berdasar kebutuhan -->
+    >
+      <input
+        data-accordion-select-handler
+        <!-- From here, customize according to needs -->
+        type="checkbox"
+        id="accordion-handler-2"
+        name="samp-accordion-1"
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <!-- Displays the content -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <label
+      class="accordion__header"
+      for="accordion-handler-3" <!-- Sesuaikan berdasar kebutuhan -->
+    >
+      <input
+        data-accordion-select-handler
+        <!-- From here, customize according to needs -->
+        type="checkbox"
+        id="accordion-handler-3"
+        name="samp-accordion-1"
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <!-- Displays the content -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayVertical = `
+<div class="accordions accordions--vertical">
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-4">
+      <input
+        type="radio"
+        id="accordion-handler-4"
+        name="vertical-accordion"
+        data-accordion-select-handler
+        checked
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-5">
+      <input
+        type="radio"
+        id="accordion-handler-5"
+        name="vertical-accordion"
+        data-accordion-select-handler
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <label for="example-optgroup-2">Select with optgroup: Favorite Car</label>
+          <select id="example-optgroup-2" title="Cars">
+              <optgroup label="Swedish Cars">
+                  <option>Volvo</option>
+                  <option>Saab</option>
+              </optgroup>
+              <optgroup label="German Cars">
+                  <option>Mercedes</option>
+                  <option>Audi</option>
+              </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-6">
+      <input
+        type="radio"
+        id="accordion-handler-6"
+        name="vertical-accordion"
+        data-accordion-select-handler
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+              Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument. Dusty air clung to his throat as he raised his eyes to the cold, polished face of the creature, taking a slow, steadying breath before uttering the ancient phrase: "Sphinx of black quartz, judge my vow." The words hung in the suffocating silence of the vault, ringing clear against the slick stone walls as he pressed his forehead to the icy threshold.
+            </p>
+
+            <p>
+              For a long heartbeat, nothing happened, and the silence felt heavy enough to crush him. Then, a low, resonant frequency thrummed through the stone floor, vibrating straight up into his chest. Veins of pale violet light sputtered to life beneath the dark crystal's surface, tracing their way through intricate runes carved across the monument's broad chest. The air grew dense with static electricity, smelling of sharp ozone and ancient dust, as the obsidian monolith seemed to awaken from its millenia-long slumber.
+            </p>
+
+            <p>
+              The glowing light intensified, casting sharp, jagged shadows that danced across the chamber walls like restless spirits. As the unseen pressure mounted, the acolyte felt the silent gaze of the guardian peering through his flesh and bone, laying bare every memory, fear, and secret he possessed. The entity was measuring the absolute truth of his pledge against the weight of the dark eternal, preparing to either grant him passage into the forbidden sanctum or consume his soul where he knelt.
+            </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeVertical = `
+<div class="accordions accordions--vertical">
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-4">
+      <input
+        type="radio"
+        id="accordion-handler-4"
+        name="vertical-accordion"
+        data-accordion-select-handler
+        checked
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    ...
+  </div>
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-5">
+      <input
+        type="radio"
+        id="accordion-handler-5"
+        name="vertical-accordion"
+        data-accordion-select-handler
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    ...
+  </div>
+  <div class="accordion">
+    <label class="accordion__header" for="accordion-handler-6">
+      <input
+        type="radio"
+        id="accordion-handler-6"
+        name="vertical-accordion"
+        data-accordion-select-handler
+      />
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </label>
+    ...
+  </div>
+</div>
+`;
+
+export const displayResponsive = `
+<div class="container">
+  <div class="accordions xs-accordions--vertical accordions--vertical-height-auto">
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Radio 1"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+        checked
+      />
+      <div class="accordion__body">
+        <div class="accordion__overflow">
+          <div class="accordion__content">
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Radio 2"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+      />
+      <div class="accordion__body">
+        <div class="accordion__overflow">
+          <div class="accordion__content">
+            <label for="example-optgroup-4">Select with optgroup: Favorite Car</label>
+            <select id="example-optgroup-4" title="Cars">
+                <optgroup label="Swedish Cars">
+                    <option>Volvo</option>
+                    <option>Saab</option>
+                </optgroup>
+                <optgroup label="German Cars">
+                    <option>Mercedes</option>
+                    <option>Audi</option>
+                </optgroup>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Radio 3"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+      />
+      <div class="accordion__body">
+        <div class="accordion__overflow">
+          <div class="accordion__content">
+            <p>
+              Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument. Dusty air clung to his throat as he raised his eyes to the cold, polished face of the creature, taking a slow, steadying breath before uttering the ancient phrase: "Sphinx of black quartz, judge my vow." The words hung in the suffocating silence of the vault, ringing clear against the slick stone walls as he pressed his forehead to the icy threshold.
+            </p>
+
+            <p>
+              For a long heartbeat, nothing happened, and the silence felt heavy enough to crush him. Then, a low, resonant frequency thrummed through the stone floor, vibrating straight up into his chest. Veins of pale violet light sputtered to life beneath the dark crystal's surface, tracing their way through intricate runes carved across the monument's broad chest. The air grew dense with static electricity, smelling of sharp ozone and ancient dust, as the obsidian monolith seemed to awaken from its millenia-long slumber.
+            </p>
+
+            <p>
+              The glowing light intensified, casting sharp, jagged shadows that danced across the chamber walls like restless spirits. As the unseen pressure mounted, the acolyte felt the silent gaze of the guardian peering through his flesh and bone, laying bare every memory, fear, and secret he possessed. The entity was measuring the absolute truth of his pledge against the weight of the dark eternal, preparing to either grant him passage into the forbidden sanctum or consume his soul where he knelt.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeResponsive = `
+<div class="container">
+  <div class="accordions xs-accordions--vertical accordions--vertical-height-auto">
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Accordion header"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+        checked
+      />
+      ...
+    </div>
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Accordion header"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+      />
+      ...
+    </div>
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Accordion header"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+      />
+      ...
+    </div>
+  </div>
+</div>
+`;
+
+export const displayJsAttributes = `
+<div class="accordions">
+  <div class="accordion" data-accordion-active="true">
+    <button id="header-1" class="accordion__header">
+      Accordion aria 1
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </button>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="accordion__header" aria-expanded="true">
+      Accordion aria 2
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </button>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+            The quick brown fox jumps over the lazy dog.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="accordion__header">
+      Accordion aria 3
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </button>
+    <div class="accordion__body">
+      <div class="accordion__overflow">
+        <div class="accordion__content">
+          <p>
+            The quick brown fox jumps over the lazy dog.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeJsAttributes = `
+<div class="accordions">
+  <div class="accordion" data-accordion-active="true">
+    <button id="header-1" class="accordion__header">
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </button>
+    ...
+  </div>
+  <div class="accordion">
+    <button class="accordion__header" aria-expanded="true">
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </button>
+    ...
+  </div>
+  <div class="accordion">
+    <button class="accordion__header">
+      Accordion header
+      <i class="visual-indicator" be-icon="chevron"></i>
+    </button>
+    ...
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `accordions--vertical` | display vertically |
+    | `xs-accordions--vertical` | offers responsive behavior, switching from a vertical orientation under 670px to a horizontal layout at larger widths |
+    | `sm-accordions--vertical` | offers responsive behavior, switching from a vertical orientation under 816px to a horizontal layout at larger widths |
+    | `md-accordions--vertical` | offers responsive behavior, switching from a vertical orientation under 1280px to a horizontal layout at larger widths |
+    | `accordions--vertical-height-auto` | when displayed vertically, the component's height constraint is removed; this class only applies if the `accordions--*vertical` modifier class was added previously |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Specific attributes, classes, and functions:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[aria-label]` | attribute used as the accordion header title; this only applies when using an `<input type="checkbox" />` or `<input type="radio" />` element as the `accordion__header`.|
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Attributes, activation classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[data-accordion-active="true"]` | add this attribute to the `accordion` component to open that section, this attribute is used when component behavior is handled via JavaScript rather than elements with the `<input data-accordion-select-handler>` attribute. |
+    | `[aria-expanded="true"]` | this attribute serves the same function as `[data-accordion-active="true"]`, but is applied to the `accordion__header` element.|
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--accordions--border-radius` | .25em |
+    | `--accordions--height` | 290px |
+    | `--accordions--filter-border` | var(--var-shadow-interactive--filter) |
+    | `--accordion--border` | 0 solid var(--var-boundary--border-color) |
+    | `--accordion--border-width` | 1px |
+    | `--accordion--first-child-border-width` | 1px 0 1px 1px |
+    | `--accordion--last-child-border-width` | 1px 1px 1px 0 |
+    | `--accordion_-indicator--color` | oklch(0.47 0.02 285.26) |
+    | `--accordion__header--color` | revert-layer |
+    | `--accordion__header--background` | var(--controls--clickable-background-color) |
+    | `--accordion__header--border` | 0 solid var(--var-boundary--border-color) |
+    | `--accordion__header--border-width` | 0 1px 0 0 |
+    | `--accordion__header--padding` | 1em .5em |
+    | `--accordion__header--margin` | 0 -1px 0 0 |
+    | `--accordion__body--color` | revert-layer |
+    | `--accordion__body--background` | var(--background-color) |
+    | `--accordion__content--margin` | 1em 0 1em |
+    | `--accordion__content--padding` | 0 1em |
+    | |
+    | `--accordions--vertical-border-width` | 1px |
+    | `--accordions--vertical-first-child-border-width` | 1px 1px 0 1px |
+    | `--accordions--vertical-last-child-border-width` | 0 1px 1px 1px |
+    | `--accordions--vertical_-accordion__header-border-width` | 0 0 1px 0 |
+    | `--accordions--vertical_-accordion__header-padding` | .5em 1em |
+    | `--accordions--vertical_-accordion__header-margin` | 0 0 -1px 0 |
+  </div>
+</details>
+
+
+## Basic usage
+
+Both of the following examples look similar at first glance, but notice the structural and code differences within the `accordion__header` area.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+
+  <Code code={codeBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+
+  <Code code={codeBasic2} lang="html" />
+</div>
+
+Both versions have their own advantages: the first example uses fewer elements, while the second offers the ability to include not just text, but also other HTML sub-elements inside.
+
+
+## Vertical layout with single-panel expansion at a time
+
+To ensure only one accordion panel can be open at a time, replace `<input type="checkbox">` with `<input type="radio">` and make sure they share the same `name` attribute value.
+
+<div class="block-sample">
+  <Fragment set:html={displayVertical} />
+
+  <Code code={codeVertical} lang="html" mark={["accordions accordions--vertical", "name"]} />
+</div>
+
+
+## Responsive display based on the parent container's width
+
+To enable a responsive layout, add the `{size}-accordions--vertical` class and ensure the parent container has `container-type: inline-size;` set, or simply add a `container*` class.
+
+<div class="block-sample block-sample--no-side-padding">
+  <Fragment set:html={displayResponsive} />
+
+  <Code code={codeResponsive} lang="html" mark={['"container"', "xs-accordions--vertical"]} />
+</div>
+
+
+## Using  "[data-accordion-active='true']" and "[aria-expanded='true']" with JavaScript
+
+The following example demonstrates how to implement JavaScript to handle panel toggle interactions using the available attributes.
+
+<div class="block-sample">
+  <Fragment set:html={displayJsAttributes} />
+
+  <Code code={codeJsAttributes} lang="html" mark={['data-accordion-active="true"', 'aria-expanded="true"']}/>
+</div>

@@ -1,0 +1,128 @@
+---
+title: "Customization"
+description: "Library customization and recommended steps, whether by overriding available variables without modifying core files or directly editing the source files"
+image:
+    url: ""
+    alt: ""
+postId: ""
+---
+
+
+# Customization
+___
+
+
+## Scope Rules
+
+```css
+body {
+  color: green;
+}
+
+h2 {
+  color: red;
+}
+
+fieldset h2 {
+  color: blue;
+}
+```
+
+Variables follow CSS scoping rules (global or local)—as shown previously, the following example produces the same visual output as the first.
+
+```css
+body {
+  --font-color: green;
+  --h--color: red;
+}
+
+fieldset h2 {
+  --h--color: blue;
+}
+```
+
+Besides declaring global variables inside the `<body>` element, you can also define them inside `:root`, which is recommended for truly global variables.
+
+```css
+:root {
+  --font-color: green;
+  --h--color: red;
+}
+```
+
+
+## Getting Started with Customization
+
+Please keep in mind that [miniMAX.css](https://github.com/bakung-ui/minimax.css) is the basic foundation of Bakung.css, so you might need adjustments in its default variables as well, if you don't know them yet you can read [miniMAX.css variables](/en/minimax-css/variables/).
+
+
+### Quick Modifications
+
+If you are unsure or forgot about file types, refer back to [**File Types**](/en/minimax-css/getting-started/#file-formats) to choose the best fit for your project.
+
+For simple overrides such as button styles, `dist/minimax.min.css` is suitable; insert custom variable values inside `<head>` or import a separate stylesheet, for example:
+
+```html
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Montserrat:wght@100..900&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bakung-ui/bakung.css@26.3.0/dist/bakung.min.css">
+    <link rel="stylesheet" href="/public/my-custom-style.min.css">
+
+    <style>
+    :root {
+      <!--
+      Declare all custom variable overrides here
+      -->
+    }
+    </style>
+  </head>
+  <body>
+  </body>
+</html>
+```
+
+For full variable overrides, use `dist/bakung-lite.min.css` or `dist/bakung-lite-utils.min.css`, which does not include default variable definitions.
+
+
+### Direct Source Edits
+
+For permanent changes, directly modify the files in `css/`, however, for easier tracking, place custom variables and rules in a separate file and import it in `css/index.css`, like this:
+
+```css
+@charset "UTF-8";
+
+@layer base, ui;
+
+@import "@bakung-ui/minimax.css/css/_variables.css";
+@import "./_variables.css";
+@import "./my-variables.css";
+@import "@bakung-ui/minimax.css/css/_styles.css";
+@import "./_components.css";
+@import "./_helpers.css";
+@import "./_icons.css";
+@import "./_utilities.css";
+@import "./my-styles.css";
+```
+
+After completing your additions or changes, execute the following command in the terminal:
+
+```sh
+npm run build
+```
+
+Kamu tidak perlu khawatir akan ada variabel dan aturan yang ditulis ulang lebih dari 1, karena setelah kamu menjalankan perintah tadi, [PostCSS <span be-icon="external-link"></span>](https://postcss.org) mengeliminasi aturan yang sama dengan membuat aturan terakhir menjadi sah dan menghapus aturan sebelumnya.
+
+
+## Customization Hints
+
+If you are unsure where to begin making modifications, try following these steps:
+
+* Start by defining the primary `--font-family` variable and its related typography attributes.
+* Select three primary colors: `--accent-color` for accents, `--font-color` for text, and `--background-color` for the page background.
+* Define element spacing via `--space-level-block-element` and `--space-level-container`; ensure the container spacing value is greater than or equal to the block element value.
+
+The steps above establish your core visual style; next, review `css/_variables.css` and adjust values top to bottom, using comments and search to see where each variable applies.

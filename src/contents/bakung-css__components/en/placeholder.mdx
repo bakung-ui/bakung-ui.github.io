@@ -1,0 +1,54 @@
+---
+title: "Placeholder"
+description: "A block element with a background color animation to represent content data that is currently loading"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "VISUAL"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="placeholder" style="height: 2rem; width: 50%; margin-bottom: 1.25rem;"></div>
+<div class="placeholder"></div>
+<div class="placeholder"></div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `placeholder` | add this class to a block element |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--placeholder--background` | repeating-linear-gradient(to right, oklch(from var(--background-color-off) .95 c h) 0%, oklch(from var(--background-color-off) .85 c h) 50%, oklch(from var(--background-color-off) .95 c h) 100%) |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" />
+</div>

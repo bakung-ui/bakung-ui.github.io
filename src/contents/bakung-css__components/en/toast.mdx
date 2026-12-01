@@ -1,0 +1,72 @@
+---
+title: "Toast"
+description: "A small, unobtrusive pop-up window—typically appearing below the center of the screen—that briefly displays to confirm a user action or share a low-priority status update, then disappears on its own"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "FEEDBACK"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<button id="toggle-toast-1">
+  Saklar toast
+</button>
+<div id="toast-1" class="popper notice notice--info screen-bottom-middle popup-rectangle" data-popper-active="false">
+  <div class="notice__content">
+    <p>
+      Do something or leave me be, i'll close myself in 5 seconds.
+    </p>
+  </div>
+  <div class="notice__footer">
+    <button id="close-toast-1" class="btn--ghost">Do something</button>
+  </div>
+</div>
+<script>
+  (function () {
+    const btnToggleToast1 = document.getElementById("toggle-toast-1");
+    const btnCloseToast1 = document.getElementById("close-toast-1");
+    const toast1 = document.getElementById("toast-1");
+
+    btnToggleToast1.addEventListener("click", function () {
+      if(toast1.getAttribute("data-popper-active") == "true") toast1.setAttribute("data-popper-active", false);
+      else toast1.setAttribute("data-popper-active", true);
+    });
+
+    btnCloseToast1.addEventListener("click", function () {
+      toast1.setAttribute("data-popper-active", false);
+    });
+  })();
+</script>
+`;
+
+export const codeBasic = `
+<div id="toast-1" class="popper notice notice--info screen-bottom-middle popup-rectangle" data-popper-active="true">
+  <div class="notice__content">
+    <p>
+      Do something or leave me be, i'll close myself in 5 seconds.
+    </p>
+  </div>
+  <div class="notice__footer">
+    <button id="close-toast-1" class="btn--ghost">Do something</button>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Basic usage
+
+This combines the `popper` and `notice` components with utility classes from the `helpers` category: `screen-bottom-middle` controls screen positioning, while `popup-rectangle` defines the popup window dimensions.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+  <Code code={codeBasic} lang="html" mark="popper notice notice--info screen-bottom-middle popup-rectangle" />
+</div>

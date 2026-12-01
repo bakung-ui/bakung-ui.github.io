@@ -1,0 +1,548 @@
+---
+title: "Kelas-kelas utilitas"
+description: "Kumpulan kelas-kelas bantuan"
+image:
+    url: ""
+    alt: ""
+---
+import { Code } from "astro-expressive-code/components";
+
+
+
+{/* #########################
+START OF DOCUMENTATION
+######################### */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Dimensi
+
+
+### Ukuran fleksibel
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `textarea-autogrow` |  |
+
+
+### Aspek rasio
+
+Mengatur ukuran (dimensi) elemen.
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `aspect-widescreen` |  |
+| `aspect-standar` |  |
+| `aspect-vertical` |  |
+| `aspect-square` |  |
+| `aspect-photo-horizontal` |  |
+| `aspect-photo-vertical` |  |
+| `aspect-cinematic` |  |
+
+
+### Gambar
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `img-fluid` |  |
+| `img-thumbnail` |  |
+| `img-fit-cover` |  |
+| `img-fit-contain` |  |
+| `img-fit-fill` |  |
+
+
+### Video
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `video-fluid` |  |
+| `video-scale-4-3` |  |
+| `video-scale-1-1` |  |
+
+
+### Kontainer text
+
+Memberi batasan lebar elemen teks atau penampungnya, berdasar perkiraan batas jumlah maksimal huruf dalam satu baris, menggunakan lebar ukuran per-huruf dengan satuan `rch` (root character).
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `container-txt-max` | memberi batasan lebar sebesar 80 karakter |
+| `container-txt-mid` | memberi batasan lebar sebesar 65 karakter |
+| `container-txt-min` | memberi batasan lebar sebesar 50 karakter |
+
+
+## Tataletak
+
+
+### Memperlihatkan
+
+
+#### Mode
+
+Mengatur mode elemen ditampilkan.
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `block` |  |
+| `inline` |  |
+| `inline-block` |  |
+| `inline-flex` |  |
+| `inline-grid` |  |
+
+
+#### Flex
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `flex-row` |  |
+| `flex-row-reverse` |  |
+| `flex-column` |  |
+| `flex-column-reverse` |  |
+| `flex-wrap` |  |
+| `flex-wrap-reverse` |  |
+| `flex-nowrap` |  |
+| `flex-childs-auto` |  |
+| `flex-grow-none` |  |
+| `flex-shrink-none` |  |
+
+
+#### Perataan
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `align-content-center` |  |
+| `align-content-flex-start` |  |
+| `align-content-flex-end` |  |
+| `align-content-stretch` |  |
+| `align-items-center` |  |
+| `align-items-flex-start` |  |
+| `align-items-flex-end` |  |
+| `align-items-stretch` |  |
+| `align-self-center` |  |
+| `align-self-flex-start` |  |
+| `align-self-flex-end` |  |
+| `align-self-stretch` |  |
+
+
+### Overflow
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `overflow-auto` |  |
+| `overflow-clip` |  |
+| `overflow-hidden` |  |
+| `overflow-y-auto` |  |
+
+
+### Clearfix
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `clearfix` |  |
+
+
+### Posisi
+
+
+### Float-*
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `float-start` |  |
+| `float-end` |  |
+| `float-center` |  |
+
+
+### Position-*
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `position-relative` |  |
+| `position-absolute` |  |
+| `position-fixed` |  |
+| `position-sticky` |  |
+
+
+#### Lokasi
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `top` |  |
+| `right` |  |
+| `bottom` |  |
+| `left` |  |
+| `mid-horizontal` |  |
+| `mid-vertical` |  |
+
+
+### Jarak
+
+
+#### Gap
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `gap-unset` |  |
+| `gap-.25` |  |
+| `gap-.50` |  |
+| `gap-.75` |  |
+| `gap-1` |  |
+| `gap-1.25` |  |
+| `gap-1.50` |  |
+| `column-gap-.25` |  |
+| `column-gap-.50` |  |
+| `column-gap-.75` |  |
+| `column-gap-1` |  |
+| `column-gap-1.25` |  |
+| `column-gap-1.50` |  |
+| `row-gap-.25` |  |
+| `row-gap-.50` |  |
+| `row-gap-.75` |  |
+| `row-gap-1` |  |
+| `row-gap-1.25` |  |
+| `row-gap-1.50` |  |
+
+
+#### Margin
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `margin-unset` |  |
+| `margin-auto` |  |
+| `margin-block-auto` |  |
+| `margin-inline-auto` |  |
+| `margin-top-auto` |  |
+| `margin-right-auto` |  |
+| `margin-bottom-auto` |  |
+| `margin-left-auto` |  |
+| `margin-.50` |  |
+| `margin-.75` |  |
+| `margin-1` |  |
+| `margin-1.25` |  |
+| `margin-1.50` |  |
+| `margin-top-.50` |  |
+| `margin-top-.75` |  |
+| `margin-top-1` |  |
+| `margin-top-1.25` |  |
+| `margin-top-1.50` |  |
+| `margin-right-.50` |  |
+| `margin-right-.75` |  |
+| `margin-right-1` |  |
+| `margin-right-1.25` |  |
+| `margin-right-1.50` |  |
+| `margin-bottom-.50` |  |
+| `margin-bottom-.75` |  |
+| `margin-bottom-1` |  |
+| `margin-bottom-1.25` |  |
+| `margin-bottom-1.50` |  |
+| `margin-left-.50` |  |
+| `margin-left-.75` |  |
+| `margin-left-1` |  |
+| `margin-left-1.25` |  |
+| `margin-left-1.50` |  |
+
+
+#### Padding
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `padding-unset` |  |
+| `padding-.50` |  |
+| `padding-.75` |  |
+| `padding-1` |  |
+| `padding-1.25` |  |
+| `padding-1.50` |  |
+| `padding-top-.50` |  |
+| `padding-top-.75` |  |
+| `padding-top-1` |  |
+| `padding-top-1.25` |  |
+| `padding-top-1.50` |  |
+| `padding-right-.50` |  |
+| `padding-right-.75` |  |
+| `padding-right-1` |  |
+| `padding-right-1.25` |  |
+| `padding-right-1.50` |  |
+| `padding-bottom-.50` |  |
+| `padding-bottom-.75` |  |
+| `padding-bottom-1` |  |
+| `padding-bottom-1.25` |  |
+| `padding-bottom-1.50` |  |
+| `padding-left-.50` |  |
+| `padding-left-.75` |  |
+| `padding-left-1` |  |
+| `padding-left-1.25` |  |
+| `padding-left-1.50` |  |
+
+
+#### Grid
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `grid-row-span-2` |  |
+| `grid-row-span-3` |  |
+| `grid-column-span-2` |  |
+| `grid-column-span-3` |  |
+
+
+### Z-Index
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `z-index-layover` |  |
+| `z-index-dropdown` |  |
+| `z-index-sticky` |  |
+| `z-index-fixed` |  |
+| `z-index-offcanvas-backdrop` |  |
+| `z-index-offcanvas` |  |
+| `z-index-modal-backdrop` |  |
+| `z-index-modal` |  |
+| `z-index-popover` |  |
+| `z-index-tooltip` |  |
+
+
+## Perilaku
+
+
+### Kursor
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `cursor-default` |  |
+| `cursor-help` |  |
+| `cursor-pointer` |  |
+| `cursor-progress` |  |
+| `cursor-wait` |  |
+| `cursor-alias` |  |
+| `cursor-not-allowed` |  |
+
+
+### Tautan
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `ignore-visited` |  |
+| `no-focus-outline` |  |
+
+
+### Merenggang
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `stretch` |  |
+
+
+### Interaksi pengguna
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `pointer-events-none` |  |
+| `user-select-all` |  |
+| `user-select-none` |  |
+
+
+### Menggulung
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `overscroll-behavior-contain` |  |
+| `lazy-render` |  |
+
+
+## Tata huruf & font
+
+
+### Header
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `header-1` |  |
+| `header-2` |  |
+| `header-3` |  |
+| `header-4` |  |
+| `header-5` |  |
+| `header-6` |  |
+| `header-7` |  |
+| `header-8` |  |
+
+
+### Subheader & sub Teks
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `subheader` |  |
+| `subtext` |  |
+
+
+### Ukuran, lebar dan gaya font
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `font-size-.50` |  |
+| `font-size-.75` |  |
+| `font-size-1` |  |
+| `font-size-1.50` |  |
+| `font-size-2` |  |
+| `font-size-3` |  |
+| `font-weight-100` |  |
+| `font-weight-200` |  |
+| `font-weight-300` |  |
+| `font-weight-400` |  |
+| `font-weight-500` |  |
+| `font-weight-600` |  |
+| `font-weight-700` |  |
+| `font-weight-800` |  |
+| `font-weight-900` |  |
+| `bold` |  |
+| `italic` |  |
+
+
+### Tinggi baris
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `line-height-1` |  |
+| `line-height-1\.1` |  |
+| `line-height-1\.125` |  |
+| `line-height-1\.25` |  |
+| `line-height-1\.5` |  |
+
+
+### Huruf kapital
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `cap-1` |  |
+
+
+### Perataan, pengubahan, dekorasi
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `txt-start` |  |
+| `txt-end` |  |
+| `txt-center` |  |
+| `txt-justify` |  |
+| `txt-lowercase` |  |
+| `txt-uppercase` |  |
+| `txt-capitalize` |  |
+| `decoration-none` |  |
+| `txt-underline` |  |
+| `txt-line-through` |  |
+|  |
+| `md-txt-start` |  |
+| `md-txt-end` |  |
+| `md-txt-center` |  |
+| `md-txt-justify` |  |
+| `sm-txt-start` |  |
+| `sm-txt-end` |  |
+| `sm-txt-center` |  |
+| `sm-txt-justify` |  |
+| `xs-txt-start` |  |
+| `xs-txt-end` |  |
+| `xs-txt-center` |  |
+| `xs-txt-justify` |  |
+
+
+### Pemadatan teks
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `txt-nowrap` |  |
+| `text-wrap-balance` |  |
+| `truncate-sentence` |  |
+| `truncate-paragraph` |  |
+
+
+## Tampilan
+
+
+### Pembatas
+
+
+#### Radius
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `radius-unset` |  |
+| `radius-.25` |  |
+| `radius-.50` |  |
+| `radius-.75` |  |
+| `radius-1` |  |
+| `radius-50%` |  |
+
+
+#### Ukuran
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `border-width-unset` |  |
+| `border-width-.25` |  |
+| `border-width-.50` |  |
+| `border-width-.75` |  |
+| `border-width-1` |  |
+| `border-width-1.25` |  |
+| `border-width-1.50` |  |
+| `border-top-width-.25` |  |
+| `border-top-width-.50` |  |
+| `border-top-width-.75` |  |
+| `border-top-width-1` |  |
+| `border-top-width-1.25` |  |
+| `border-top-width-1.50` |  |
+| `border-right-width-.25` |  |
+| `border-right-width-.50` |  |
+| `border-right-width-.75` |  |
+| `border-right-width-1` |  |
+| `border-right-width-1.25` |  |
+| `border-right-width-1.50` |  |
+| `border-bottom-width-.25` |  |
+| `border-bottom-width-.50` |  |
+| `border-bottom-width-.75` |  |
+| `border-bottom-width-1` |  |
+| `border-bottom-width-1.25` |  |
+| `border-bottom-width-1.50` |  |
+| `border-left-width-.25` |  |
+| `border-left-width-.50` |  |
+| `border-left-width-.75` |  |
+| `border-left-width-1` |  |
+| `border-left-width-1.25` |  |
+| `border-left-width-1.50` |  |
+
+
+### Kenampakan
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `invisible` |  |
+| `visible` |  |
+|  |
+| `vmd-invisible` |  |
+| `vmd-visible` |  |
+| `vsm-invisible` |  |
+| `vsm-visible` |  |
+
+
+### Batang gulung
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `scrollbar-none` |  |
+| `transparent-scrollbar` |  |
+
+
+### Lain-lain
+
+| Kelas | Penjelasan |
+| --- | --- |
+| `fade` |  |
+| `shadow-none` |  |
+| `shadow-float` |  |
+| `shadow-float-alt-1` |  |
+| `shadow-clickable` |  |
+| `shadow-border` |  |
+| `flip-horizontal` |  |
+| `flip-vertical` |  |
+| `rotate-45` |  |
+| `rotate-90` |  |
+| `rotate-135` |  |
+| `rotate-180` |  |

@@ -1,0 +1,1258 @@
+---
+title: "User interface library for today's browsers"
+description: "Helps developers and designers to build beautiful user interfaces quickly with responsive components that can be combined with each other, offering customization without needing configuration, with variables making design system design easy"
+image:
+    url: ""
+    alt: ""
+postClass: "bakungcss-home"
+---
+import { Code } from "astro-expressive-code/components";
+
+export const displayComposeableComponents = `
+<div class="group group--buttons-border">
+  <button class="group__action" popovertarget="offer1-popup-window" popovertargetaction="toggle">Notification toggle</button>
+  <div class="popper-container">
+      <button class="group__action">
+        <span class="visual-aside"><span be-icon="burger-menu"></span></span>
+      </button>
+      <div class="popper popper--focus anchor-top-right popper--list">
+        <div class="popper__content">
+            <button class="popper__item">Button</button>
+            <button class="popper__item btn btn--low">Button</button>
+            <a class="popper__item btn" href="#asd">Link</a>
+            <div class="popper__line"></div>
+            <div class="popper__item">Plain text</div>
+        </div>
+      </div>
+  </div>
+</div>
+<div id="offer1-popup-window" class="popper notice-alt screen-top-right popup-xs-fluid" popover="auto">
+  <div class="notice__header">
+    <b>
+      See what can be done
+    </b>
+    <button class="btn--icon" popovertarget="offer1-popup-window" popovertargetaction="toggle"><i be-icon="x" title="close"></i></button>
+  </div>
+  <div class="notice__aside">
+    <span class="visual-aside stack">
+      <span class="stack-2x" be-icon="circle"></span>
+      <span class="stack-1x txt-white" be-icon="!"></span>
+    </span>
+  </div>
+  <div class="notice__content">
+    A split action button consists of a button element, the <code>group</code> component class, a <code>popper</code> element, and the <code>anchor-top-right</code> helper class. For the pop-up window, it reuses the <code>popper</code> class combined with <code>notice-alt</code>, while positioning is controlled by the <code>screen-top-right</code> utility class.
+  </div>
+  <div class="notice__footer">
+    <button class="btn--bordered" popovertarget="offer1-popup-window" popovertargetaction="toggle">Do something</button>
+    <button class="btn--ghost" popovertarget="offer1-popup-window" popovertargetaction="toggle">Ignore</button>
+  </div>
+</div>
+`;
+
+export const codeComposeableComponents = `
+<div class="group group--buttons-border">
+  <button class="group__action" popovertarget="offer1-popup-window" popovertargetaction="toggle">Notification toggle</button>
+  <div class="popper-container">
+      <button class="group__action">
+        <span class="visual-aside"><span be-icon="burger-menu"></span></span>
+      </button>
+      <div class="popper popper--focus anchor-top-right popper--list">
+        <div class="popper__content">
+            <button class="popper__item">Button</button>
+            ...
+        </div>
+      </div>
+  </div>
+</div>
+<div id="offer1-popup-window" class="popper notice-alt screen-top-right popup-xs-fluid" popover="auto">
+  ...
+</div>
+`;
+
+export const displayNotJustResponsive = `
+<nav class="navbar vsm-navbar--compact">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <label for="vsm-navbar-compact-toggle" class="navbar__toggle btn btn--icon">
+    <input type="checkbox" id="vsm-navbar-compact-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </label>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+<div class="container">
+  <div class="accordions sm-accordions--vertical accordions--vertical-height-auto">
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Accordion 1"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+        checked
+      />
+      <div class="accordion__body">
+        <div class="accordion__overflow">
+          <div class="accordion__content">
+            The <code>navbar vsm-navbar--compact</code> component renders a compact layout whenever the browser viewport width is 816px or less, and <code>accordions sm-accordions--vertical</code> renders vertical layout if the container width less or equal to 816px.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Accordion 2"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+      />
+      <div class="accordion__body">
+        <div class="accordion__overflow">
+          <div class="accordion__content">
+            Content 2.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <input
+        type="radio"
+        class="accordion__header"
+        aria-label="Accordion 3"
+        name="samp-accordion-radio"
+        data-accordion-select-handler
+      />
+      <div class="accordion__body">
+        <div class="accordion__overflow">
+          <div class="accordion__content">
+            Content 3.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeNotJustResponsive = `
+<nav class="navbar vsm-navbar--compact">
+  ...
+</nav>
+<div class="container">
+  <div class="accordions sm-accordions--vertical accordions--vertical-height-auto">
+    ...
+  </div>
+</div>
+`;
+
+export const displayFlexybleComponentSize = `
+<div class="group gap-.25 flex-wrap">
+  <button class="btn">
+    Button <i be-icon="left-check"></i>
+  </button>
+  <span class="badge">
+    Data <i be-icon="x"></i>
+  </span>
+</div>
+<div class="group gap-.25 flex-wrap">
+  <button class="btn" style="font-size: 2rem;">
+    Button <i be-icon="left-check"></i>
+  </button>
+  <span class="badge" style="font-size: 2rem;">
+    Data <i be-icon="x"></i>
+  </span>
+</div>
+`;
+
+export const codeFlexybleComponentSize = `
+<button class="btn">...</button>
+<span class="badge">...</span>
+<button class="btn" style="font-size: 2rem;">...</button>
+<span class="badge" style="font-size: 2rem;">...</span>
+`;
+
+export const displayNoJs = `
+<div class="group gap-.25">
+  <label class="selectable badge">
+    <span class="visual-indicator active-visible" be-icon="left-check"></span>
+    <input type="checkbox" data-state-handler>
+    Data
+  </label>
+  <label class="selectable badge" selected>
+    <span class="visual-indicator active-visible" be-icon="left-check"></span>
+    Data
+  </label>
+</div>
+`;
+
+export const codeNoJs = `
+<label class="selectable badge">
+  <span class="visual-indicator active-visible" be-icon="left-check"></span>
+  <input type="checkbox" data-state-handler>
+  Data
+</label>
+<label class="selectable badge" selected>
+  <span class="visual-indicator active-visible" be-icon="left-check"></span>
+  Data
+</label>
+`;
+
+export const displaySemanticColors = `
+<div class="group gap-.25 flex-wrap">
+  <span class="badge badge--low">low</span>
+  <span class="badge badge--normal">normal</span>
+  <span class="badge badge--important">important</span>
+  <span class="badge badge--critical">critical</span>
+</div>
+<div class="group gap-.25 flex-wrap">
+  <span class="badge badge--info">info</span>
+  <span class="badge badge--success">success</span>
+  <span class="badge badge--caution">caution</span>
+  <span class="badge badge--warning">warning</span>
+  <span class="badge badge--error">error</span>
+  <span class="badge badge--danger">danger</span>
+</div>
+`;
+
+export const codeSemanticColors = `
+<span class="badge badge--low">low</span>
+<span class="badge badge--normal">normal</span>
+<span class="badge badge--important">important</span>
+<span class="badge badge--critical">critical</span>
+<span class="badge badge--info">info</span>
+<span class="badge badge--success">success</span>
+<span class="badge badge--caution">caution</span>
+<span class="badge badge--warning">warning</span>
+<span class="badge badge--error">error</span>
+<span class="badge badge--danger">danger</span>
+`;
+
+export const displayBEM = `
+<div class="notice notice--important">
+  <div class="notice__header">
+    <b>Displayed Title</b>
+  </div>
+  <div class="notice__aside">
+      <i class="visual-aside" be-icon="i"></i>
+  </div>
+  <div class="notice__content">
+    Displayed content
+  </div>
+  <div class="notice__footer">
+    <button class="btn--accent btn--bordered">Do something</button>
+    <button class="btn--ghost">Cancel</button>
+  </div>
+</div>
+`;
+
+export const codeBEM = `
+<div class="notice notice--important">
+  <div class="notice__header">...</div>
+  <div class="notice__aside">...</div>
+  <div class="notice__content">...</div>
+  <div class="notice__footer">...</div>
+</div>
+`;
+
+export const displayBrowserPreview = `
+<div style="flex: 1 1 100%; height: 100%; display: flex;">
+  <div class="appear-fix appear--left vsm-appear--offcanvas">
+      <div id="samp-appear-left" data-appear-handler popover="manual"></div>
+      <div class="appear__overflow">
+          <div class="appear__content">
+            <nav class="navbar navbar--compact-expand navbar--select-collapse" data-navbar-expanded="true">
+              <ul class="nav">
+                <li class="nav__item">
+                  <a href="#link">menu item 1</a>
+                </li>
+                <li class="nav__item">
+                  <label>
+                    <input type="checkbox" data-toggle-nav-handler class="invisible">
+                    menu item 2
+                  </label>
+                  <span class="visual-indicator" be-icon="chevron"></span>
+                  <ul class="nav">
+                    <li class="nav__item">
+                      <label>
+                        <input type="checkbox" data-toggle-nav-handler class="invisible">
+                        menu item 2-1
+                      </label>
+                      <span class="visual-indicator" be-icon="chevron"></span>
+                      <ul class="nav">
+                        <li class="nav__item">
+                          <a href="#link">menu item 2-1-1</a>
+                        </li>
+                        <li class="nav__item">
+                          <a href="#link">menu item 2-1-2</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav__item">
+                  <label>
+                    <input type="checkbox" data-toggle-nav-handler class="invisible">
+                    menu item 3
+                  </label>
+                  <span class="visual-indicator" be-icon="chevron"></span>
+                  <ul class="nav">
+                    <li class="nav__item">
+                      <a href="#link">menu item 3-1</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </div>
+      </div>
+      <button class="appear__toggle" commandFor="samp-appear-left" command="toggle-popover"></button>
+  </div>
+  <div class="appear-side">
+    <button class="btn--icon position-absolute z-index-layover bg-base-6 margin-top-2" commandFor="samp-appear-left" command="toggle-popover"><i be-icon="burger-menu"></i></button>
+    <!--div>
+      <nav class="navbar vsm-navbar--compact">
+        <div class="navbar__brand">
+          <a href="#link">Brand</a>
+        </div>
+        <ul class="nav">
+          <li class="nav__item">
+              <a href="#link">menu item 1</a>
+          </li>
+          <li class="nav__item">
+            <a href="#link">menu item 2</a>
+            <span class="visual-indicator" be-icon="chevron"></span>
+            <ul class="nav">
+              <li class="nav__item">
+                <a href="#link">menu item 2-1</a>
+              </li>
+              <li class="nav__item-line"></li>
+              <li class="nav__item">
+                <a href="#link">menu item 2-2</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav__item">
+            <label>
+              <input type="checkbox" data-toggle-nav-handler>
+              menu item 3
+            </label>
+            <ul class="nav">
+              <li class="nav__item">
+                <a href="#link">menu item 3-1</a>
+              </li>
+              <li class="nav__item">
+                <a href="#link">menu item 3-2</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav__item">
+            <a href="#link">menu item 4</a>
+            <ul class="nav">
+              <li class="nav__item">
+                <a href="#link">menu item 4-1</a>
+                <ul class="nav">
+                  <li class="nav__item">
+                    <a href="#link">menu item 4-1-1</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav__item">
+                <a href="#link">menu item 4-2</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <label for="navbar-compact-toggle" class="navbar__toggle btn btn--icon">
+            <input type="checkbox" id="navbar-compact-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+            <span class="active-invisible" be-icon="burger-menu"></span>
+            <span class="active-visible" be-icon="x"></span>
+          </label>
+      </nav>
+    </div-->
+    <div class="container">
+      <nav class="navbar navbar--breadcrumb margin-bottom-2">
+        <ul class="nav">
+          <li class="nav__item">
+            <a href="#link">breadcrumb item 1</a>
+          </li>
+          <li class="nav__item">
+            <a href="#link">breadcrumb item 2</a>
+            <ul class="nav">
+              <li class="nav__item">
+                <a href="#link">breadcrumb item 2-1</a>
+              </li>
+              <li class="nav__item-line"></li>
+              <li class="nav__item">
+                <a href="#link">breadcrumb item 2-3</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav__item">
+            <a href="#link">breadcrumb item 3</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="tabs tabs--left">
+        <div class="tabs__nav">
+          <input type="radio" data-tab-select-handler class="tab__nav" name="radio-test" aria-label="Data" checked>
+          <input type="radio" data-tab-select-handler class="tab__nav" name="radio-test" aria-label="Tata letak">
+          <input type="radio" data-tab-select-handler class="tab__nav" name="radio-test" aria-label="Koleksi">
+        </div>
+        <div class="tabs__content">
+          <div class="tab__content">
+            <div class="group gap-1 flex-wrap align-items-center">
+              <div class="group gap-.50 flex-wrap" data-group="Avatar">
+                <span class="avatar" aria-label="John">
+                  <img src="/assets/sm-potrait.png" />
+                  <span class="avatar__indicator"></span>
+                </span>
+                <span class="avatar avatar--circle" aria-label="John" style="font-size: 1.25rem;">
+                  <img src="/assets/sm-potrait.png" />
+                  <span class="avatar__indicator"></span>
+                </span>
+                <span class="avatar" aria-label="John" style="font-size: 1.5rem;">
+                </span>
+              </div>
+              <div class="align-self-center" data-group="Badges">
+                <div class="group gap-.25 flex-wrap margin-bottom-1" data-group="Badges">
+                  <span class="badge">Badge</span>
+                  <span class="badge badge--accent">Accent</span>
+                  <a class="badge" href="#linke">Link</a>
+                  <a class="badge badge--important" href="#linke">Important link</a>
+                </div>
+                <div class="group gap-.25 flex-wrap" data-group="Badges">
+                  <span class="badge badge--chip">Chip</span>
+                  <span class="badge badge--chip badge--accent">Accent</span>
+                  <a class="badge badge--chip" href="#linke">Link</a>
+                  <a class="badge badge--chip badge--important" href="#linke">Important link</a>
+                </div>
+              </div>
+              <div class="group gap-.25 flex-wrap" data-group="Buttons">
+                <button>Button</button>
+                <button class="btn--accent">Accent</button>
+                <button class="btn--ghost">Ghost</button>
+                <button class="btn--accent btn--bordered">Bordered</button>
+                <button class="btn--icon" title="Button icon"><i be-icon="x"></i></button>
+                <button class="btn--text">Button text</button>
+                <a class="btn" href="#linke">Link button</a>
+                <a class="btn btn--important" href="#linke">Important link</a>
+              </div>
+            </div>
+            <div class="group gap-1 flex-wrap align-items-stretch">
+              <div class="group gap-.25" data-group="Toggle">
+                <input type="checkbox" data-toggle-handler-off-on class="toggle" value="flight-on">
+                <div class="toggle-container">
+                  <fieldset class="toggle toggle--vertical">
+                    <input type="radio" data-toggle-handler-off name="toggle-vertical" value="false" checked>
+                    <input type="radio" data-toggle-handler-on name="toggle-vertical" value="true">
+                  </fieldset>
+                </div>
+                <div class="toggle-container" style="--toggle__path--height: .25rem;">
+                  <fieldset class="toggle toggle--vertical">
+                    <input type="radio" data-toggle-handler-off name="toggle-style1" value="false" checked>
+                    <input type="radio" data-toggle-handler-on name="toggle-style1" value="true">
+                  </fieldset>
+                  <span class="active-invisible">False</span>
+                  <span class="active-visible">True</span>
+                </div>
+                <div class="toggle-container" style="--toggle--width: 2.5rem; --toggle__indicator--dimension: 1.5rem; --toggle__path--height: calc(1.5rem + 4px); --toggle__path--width: calc(100% + 4px); --toggle__path--border-radius: calc(1.5rem + 4px);">
+                  <fieldset class="toggle">
+                    <span class="visual-indicator">
+                      <span class="active-visible txt-white">On</span>
+                      <span class="active-invisible">Off</span>
+                    </span>
+                    <input type="checkbox" data-toggle-handler-off-on value="on-off">
+                  </fieldset>
+                </div>
+              </div>
+              <form class="border padding-1" data-group="Selectable">
+                <div class="group flex-wrap gap-.25 margin-bottom-1">
+                  <input class="selectable badge badge--chip" type="radio" name="selectable-radio-1" aria-label="Selectable 1" data-state-handler>
+                  <input class="selectable badge badge--chip" type="radio" name="selectable-radio-1" aria-label="Selectable 2" data-state-handler>
+                  <label class="selectable badge badge--chip">
+                    <input type="radio" name="selectable-radio-1" data-state-handler>
+                    <span class="visual-indicator active-visible" be-icon="left-check"></span>
+                    Selectable 3
+                  </label>
+                  <label class="selectable badge badge--chip">
+                    <input type="radio" name="selectable-radio-1" data-state-handler>
+                    <span class="visual-indicator active-visible" be-icon="left-check"></span>
+                    Selectable 4
+                  </label>
+                </div>
+                <button type="reset">Unselect</button>
+              </form>
+              <form class="border padding-1 margin-unset" data-group="Removeable">
+                <div class="group flex-wrap gap-.25 margin-bottom-1">
+                  <input type="checkbox" class="removeable badge badge--chip" data-state-handler aria-label="Removeable 1" checked>
+                  <input type="checkbox" class="removeable badge badge--chip" data-state-handler aria-label="Removeable 2" checked>
+                  <span class="removeable badge badge--chip">
+                    Removeable 3
+                    <label class="removeable__toggle btn btn--icon">
+                      <i be-icon="x"></i>
+                      <input type="checkbox" data-state-handler checked>
+                    </label>
+                  </span>
+                  <span class="removeable badge badge--chip">
+                    Removeable 4
+                    <label class="removeable__toggle btn btn--icon">
+                      <i be-icon="x"></i>
+                      <input type="checkbox" data-state-handler checked>
+                    </label>
+                  </span>
+                </div>
+                <button type="reset">Reset</button>
+              </form>
+            </div>
+            <div class="group flex-wrap gap-.50 overflow-auto" data-group="Group">
+              <div class="group group--controls-border">
+                <span class="group__label">I'm label</span>
+                <input class="group__input" type="text" placeholder="I'm input">
+                <button class="group__action">I am Button</button>
+              </div>
+              <!--div class="group flex-wrap" style="gap:.50rem;">
+                <button class="">Prev</button>
+                <div class="group group--buttons-border">
+                  <button class="group__action">1</button>
+                  <button class="group__action">2</button>
+                  <button class="group__action">3</button>
+                  <span class="group__action">...</span>
+                  <button class="group__action">8</button>
+                  <button class="group__action">9</button>
+                  <button class="group__action">10</button>
+                </div>
+                <button class="">Next</button>
+              </div-->
+              <div class="group group--buttons-border">
+                <button class="group__action">Split button</button>
+                <div class="popper-container">
+                    <button class="group__action">
+                      <span class="visual-aside"><span be-icon="burger-menu"></span></span>
+                    </button>
+                    <div class="popper popper--focus anchor-top-right popper--list">
+                      <div class="popper__content">
+                          <button class="popper__item">Button</button>
+                          <button class="popper__item btn btn--low">Button</button>
+                          <a class="popper__item btn" href="#asd">Link</a>
+                          <div class="popper__line"></div>
+                          <div class="popper__item">Plain text</div>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              <div class="group group--buttons-border">
+                <label class="group__label selectable btn">
+                  <input type="radio" name="selectable-group" data-state-handler checked>
+                  Segmented 1
+                </label>
+                <label class="group__label selectable btn">
+                  <input type="radio" name="selectable-group" data-state-handler>
+                  Segmented 2
+                </label>
+                <label class="group__label selectable btn">
+                  <input type="radio" name="selectable-group" data-state-handler>
+                  Segmented 3
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="tab__content overflow-auto">
+            <div class="group gap-.50 flex-wrap" data-group="Popper">
+              <input type="text" value="Please set me :focus or hover over me! " size="35">
+              <div class="popper popper--focus popper--hover">
+                <div class="popper__content">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </div>
+              <input type="text" value="Please set me :focus or hover over me!" size="35">
+              <div class="popper popper--focus popper--hover anchor-top-middle">
+                <div class="popper__content">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </div>
+              <button>
+                Please set me :focus or hover over me
+              </button>
+              <div class="popper popper--tooltip popper--focus popper--hover popper--pointer anchor-top-middle">
+                <div class="popper__content">
+                  Hi i am a tooltip
+                </div>
+              </div>
+            </div>
+            <div class="group gap-.50 align-items-center">
+              <div data-group="Floater">
+                <div style="border: 1px solid grey; width: 280px; height: 280px;">
+                  <div id="floater-popover" class="floater popup-fluid" popover>
+                    <img class="img-fit-fill" src="/assets/yilei-jerry-bao-_FzUZYliQ1M-unsplash.webp" />
+                    <span class="floater-active-invisible screen-bottom-left bg-important-20">Click me!</span>
+                    <span class="floater-active-visible screen-top-right margin-top-1.50 bg-info-20 ">Visible when floating (:popover-open())</span>
+                    <button class="stretch" popovertarget="floater-popover" popovertargetaction="toggle"></button>
+                  </div>
+                </div>
+              </div>
+              <div data-group="Notice">
+                <div class="notice-alt notice--important">
+                  <div class="notice__header">
+                    <b>Notice (important) title</b>
+                  </div>
+                  <div class="notice__aside">
+                      <i class="visual-aside" be-icon="i"></i>
+                  </div>
+                  <div class="notice__content">
+                    <p>
+                      The quick brown fox jumps over the lazy dog.
+                    </p>
+                  </div>
+                  <div class="notice__footer">
+                    <button class="btn--important">Do something</button>
+                    <button class="btn--ghost">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="group gap-.50 flex-wrap" data-group="Dialog">
+              <button command="show-modal" commandFor="native-dialog">Saklar (native) dialog</button>
+              <dialog id="native-dialog">
+                <b>Dialog title</b>
+                <p>
+                  Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+                </p>
+                <div>
+                  <form method="dialog">
+                    <button type="submit" value="confirm">Confirm</button>
+                    <button type="submit" value="cancel">Close</button>
+                  </form>
+                </div>
+              </dialog>
+              <button command="show-modal" commandFor="dialog-notice">Dialog + Notice + popup-xs-alt-1</button>
+              <dialog id="dialog-notice" class="notice-alt notice--important popup-xs-alt-1">
+                <div class="notice__header">
+                  <b>Notice title</b>
+                </div>
+                <div class="notice__content">
+                  <p>
+                    Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+                  </p>
+                </div>
+                <div class="notice__footer">
+                  <form method="dialog">
+                    <button type="submit" value="confirm">Confirm</button>
+                    <button type="submit" value="cancel">Close</button>
+                  </form>
+                </div>
+              </dialog>
+              <div class="" data-group="Toast">
+                <button popovertarget="popover-bottom-middle" popovertargetaction="toggle">Toast (popper + notice + popup-rectangle)</button>
+                <div id="popover-bottom-middle" class="popper notice notice--info screen-bottom-middle popup-rectangle" popover="auto">
+                  <div class="notice__content">
+                    <p>
+                      Do something or leave me be, i'll close myself in 5 seconds (actually i can't).
+                    </p>
+                  </div>
+                  <div class="notice__footer">
+                    <button class="btn--ghost" popovertarget="popover-bottom-middle" popovertargetaction="toggle">Do something</button>
+                  </div>
+                </div>
+              </div>
+              <div class=" data-group="Notification">
+                <button popovertarget="notification-1" popovertargetaction="toggle">
+                  Notifikasi (popper + notice + popup-xs-fluid)
+                </button>
+                <div id="notification-1" class="popper notice-alt notice--important screen-top-right popup-xs-fluid" popover="auto">
+                  <div class="notice__header">
+                    <b>
+                      I am going to tell you something
+                    </b>
+                    <button class="btn--icon" title="close" popovertarget="notification-1" popovertargetaction="toggle"><i be-icon="x"></i></button>
+                  </div>
+                  <div class="notice__aside">
+                    <span class="visual-aside stack">
+                      <span class="stack-2x" be-icon="circle"></span>
+                      <span class="stack-1x txt-white" be-icon="!"></span>
+                    </span>
+                  </div>
+                  <div class="notice__content">
+                    <p>
+                      Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+                    </p>
+                  </div>
+                  <div class="notice__footer">
+                    <button class="btn--bordered btn--important" popovertarget="notification-1" popovertargetaction="toggle">Do something</button>
+                    <button class="btn--ghost" popovertarget="notification-1" popovertargetaction="toggle">Ignore</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="group" data-group="Divider">
+              <p>
+                Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+              </p>
+              <hr class="divider divider--vertical" aria-label="or" />
+              <p>
+                Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+              </p>
+            </div>
+          </div>
+          <div class="tab__content">
+            <div class="row align-items-flex-end" data-group="Steps">
+              <div class="col-9 sm-col-12">
+                <div class=overflow-auto padding-1">
+                  <div class="steps steps--odd-even">
+                    <div class="step">
+                      <div class="step__visual">
+                        <div class="step__indicator">
+                          <span be-icon="left-check"></span>
+                        </div>
+                      </div>
+                      <div class="step__header">
+                        <b>Header 1</b>
+                      </div>
+                      <div class="step__body">
+                        <p>The quick brown fox jumps over the lazy dog</p>
+                      </div>
+                    </div>
+                    <div class="step step--active">
+                      <div class="step__visual">
+                        <div class="step__indicator"></div>
+                      </div>
+                      <div class="step__header">
+                        <b>Header 2</b>
+                      </div>
+                      <div class="step__body">
+                        <p>The quick brown fox jumps over the lazy dog</p>
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="step__visual">
+                        <div class="step__indicator"></div>
+                      </div>
+                      <div class="step__header">
+                        <b>Header 3</b>
+                      </div>
+                      <div class="step__body">
+                        <p>The quick brown fox jumps over the lazy dog</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-3 sm-col-12">
+                <div class=overflow-auto padding-1">
+                  <div class="steps steps--vertical steps--done">
+                    <div class="step">
+                      <div class="step__visual">
+                        <div class="step__indicator">
+                          <span>1</span>
+                        </div>
+                      </div>
+                      <div class="step__header">
+                        <b>Header 1</b>
+                      </div>
+                      <div class="step__body">
+                        <p>The quick brown fox jumps over the lazy dog</p>
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="step__visual">
+                        <div class="step__indicator">
+                          <span>2</span>
+                        </div>
+                      </div>
+                      <div class="step__header">
+                        <b>Header 2</b>
+                      </div>
+                      <div class="step__body">
+                        <p>The quick brown fox jumps over the lazy dog</p>
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="step__visual">
+                        <div class="step__indicator">
+                          <span>3</span>
+                        </div>
+                      </div>
+                      <div class="step__header">
+                        <b>Header 3</b>
+                      </div>
+                      <div class="step__body">
+                        <p>The quick brown fox jumps over the lazy dog</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-5 sm-col-12">
+                <div class="" data-group="Accordions">
+                  <div class="accordions">
+                    <div class="accordion">
+                      <input
+                        type="checkbox"
+                        class="accordion__header"
+                        aria-label="Accordion header"
+                        name="samp-accordion-checkbox"
+                        data-accordion-select-handler
+                        checked
+                      />
+                      <div class="accordion__body">
+                        <div class="accordion__overflow">
+                          <div class="accordion__content">
+                            <p>
+                              Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion">
+                      <input
+                        type="checkbox"
+                        class="accordion__header"
+                        aria-label="Accordion header"
+                        name="samp-accordion-checkbox"
+                        data-accordion-select-handler
+                      />
+                      <div class="accordion__body">
+                        <div class="accordion__overflow">
+                          <div class="accordion__content">
+                            <label for="example-optgroup-3">Select with optgroup: Favorite Car</label>
+                            <select id="example-optgroup-3" title="Cars">
+                                <optgroup label="Swedish Cars">
+                                    <option>Volvo</option>
+                                    <option>Saab</option>
+                                </optgroup>
+                                <optgroup label="German Cars">
+                                    <option>Mercedes</option>
+                                    <option>Audi</option>
+                                </optgroup>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion">
+                      <input
+                        type="checkbox"
+                        class="accordion__header"
+                        aria-label="Accordion header"
+                        name="samp-accordion-checkbox"
+                        data-accordion-select-handler
+                      />
+                      <div class="accordion__body">
+                        <div class="accordion__overflow">
+                          <div class="accordion__content">
+                            <p>
+                              Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument. Dusty air clung to his throat as he raised his eyes to the cold, carved face of the monolith, taking a slow breath to steady his pulse before uttering the sacred phrase: "Sphinx of black quartz, judge my vow."
+                            </p>
+
+                            <p>
+                              For a heartbeat, nothing happened. Then, a low frequency thrummed through the stone floor, vibrating in his chest. Veins of pale violet light sputtered to life within the dark crystal, tracing through the ancient runes carved across the creature's chest. The air grew dense with static electricity, pressing against him like a physical weight while the silent guardian peered into his very soul, measuring the absolute truth of his pledge against the dark eternal.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-7 sm-col-12">
+                <div class="" data-group="Cards">
+                  <div class="cards cards--scrollable cards--horizontal-odd-even">
+                    <article class="card">
+                      <div class="card__media">
+                        <img src="/assets/aaron-burden-XxvXRmsH860-unsplash.webp" />
+                      </div>
+                      <header class="card__header">
+                        <span class="header-7">
+                          Some teks for title
+                          <small class="subheader">
+                            Some teks for its subheader
+                          </small>
+                        </span>
+                      </header>
+                      <div class="card__body">
+                        <p>The quick brown fox jumps over the lazy dog.</p>
+                      </div>
+                    </article>
+
+                    <article class="card">
+                      <div class="card__media">
+                        <img src="/assets/adam-kool-ndN00KmbJ1c-unsplash.webp" />
+                      </div>
+                      <header class="card__header">
+                        <span class="header-7">
+                          Some teks for title
+                          <p class="subheader">
+                            Some teks for its subheader
+                          </p>
+                        </span>
+                      </header>
+                      <div class="card__body">
+                        <p>The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.</p>
+                      </div>
+                    </article>
+
+                    <article class="card">
+                      <div class="card__media">
+                        <img src="/assets/dan-aragon-n20DUSVsUk8-unsplash.webp" />
+                      </div>
+                      <header class="card__header">
+                        <span class="header-7">
+                          Some teks for title
+                          <p class="subheader">
+                            Some teks for its subheader
+                          </p>
+                        </span>
+                      </header>
+                      <div class="card__body">
+                        <p>
+                          Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument.
+                        </p>
+                      </div>
+                    </article>
+
+                    <article class="card">
+                      <div class="card__media">
+                        <img src="/assets/enrico-bet-IicyiaPYGGI-unsplash.webp" />
+                      </div>
+                      <header class="card__header">
+                        <span class="header-7">
+                          The quick brown fox jumps over the lazy dog
+                          <p class="subheader">
+                            Sphinx of black quartz, judge my vow
+                          </p>
+                        </span>
+                      </header>
+                      <div class="card__body">
+                        <p>Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument.</p>
+                      </div>
+                    </article>
+
+                    <article class="card">
+                      <div class="card__media">
+                        <img src="/assets/ishan-seefromthesky-CDgwSKg4Ues-unsplash.webp" />
+                      </div>
+                      <header class="card__header">
+                        <span class="header-7">
+                          Some teks for title
+                          <small class="subheader">
+                            Some teks for its subheader
+                          </small>
+                        </span>
+                      </header>
+                      <div class="card__body">
+                        <p><code>card__media</code> shall on left.</p>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="" data-group="Slide">
+              <div class="slide" style="height:50vh">
+                <div class="cards">
+                  <article class="card">
+                    <input type="radio" id="card-slide-1" data-slide-select-handler name="card-slide" checked />
+                    <div class="card__media">
+                      <img src="/assets/alexis-presa-OCvXQfLHHx0-unsplash.webp" />
+                    </div>
+                    <article class="card__content">
+                      <header class="card__header">
+                        <b>
+                          1. Title text
+                          <small>
+                            The quick brown fox jumps over the lazy dog
+                          </small>
+                        </b>
+                      </header>
+                      <div class="card__body">
+                        <p>
+                          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+                        </p>
+                      </div>
+                    </article>
+                  </article>
+                  <article class="card">
+                    <input type="radio" id="card-slide-2" data-slide-select-handler name="card-slide" />
+                    <div class="card__media">
+                      <img src="/assets/christian-lue-NozWWLzEb0E-unsplash.webp" />
+                    </div>
+                    <article class="card__content">
+                      <header class="card__header">
+                        <b>
+                          2. Title text
+                          <small>
+                            Has element card__content
+                          </small>
+                        </b>
+                      </header>
+                      <div class="card__body">
+                        <p>
+                          Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+                        </p>
+                      </div>
+                    </article>
+                  </article>
+                  <article class="card">
+                    <input type="radio" id="card-slide-3" data-slide-select-handler name="card-slide" />
+                    <div class="card__media">
+                      <img src="/assets/imagination.jpg" />
+                    </div>
+                    <header class="card__header">
+                      <b>
+                        3. Title text
+                        <small>
+                          No card__content
+                        </small>
+                      </b>
+                    </header>
+                    <div class="card__body">
+                      <p>
+                        Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+                      </p>
+                    </div>
+                  </article>
+                  <article class="card">
+                    <input type="radio" id="card-slide-4" data-slide-select-handler name="card-slide" />
+                    <div class="card__media">
+                      <img src="/assets/ishan-seefromthesky-CDgwSKg4Ues-unsplash.webp" />
+                    </div>
+                    <article class="card__content">
+                      <header class="card__header">
+                        <b>
+                          4. Title text
+                          <small>
+                            The quick brown fox jumps over the lazy dog
+                          </small>
+                        </b>
+                      </header>
+                      <div class="card__body"></div>
+                    </article>
+                  </article>
+                  <article class="card">
+                    <input type="radio" id="card-slide-5" data-slide-select-handler name="card-slide" />
+                    <div class="card__media">
+                      <img src="/assets/ishan-seefromthesky-rj8fMHNPXbg-unsplash.webp" />
+                    </div>
+                    <article class="card__content">
+                      <header class="card__header">
+                        <b>
+                          5. Title text
+                          <small>
+                            The quick brown fox jumps over the lazy dog
+                          </small>
+                        </b>
+                      </header>
+                      <div class="card__body"></div>
+                    </article>
+                  </article>
+                </div>
+                <div class="slide__indicators">
+                  <label class="slide__indicator-item" for="card-slide-1"></label>
+                  <label class="slide__indicator-item" for="card-slide-2"></label>
+                  <label class="slide__indicator-item" for="card-slide-3"></label>
+                  <label class="slide__indicator-item" for="card-slide-4"></label>
+                  <label class="slide__indicator-item" for="card-slide-5"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+
+
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+<section id="hero">
+  <div class="hero__container">
+    <h1 class="hero__title">{frontmatter.title}</h1>
+    <div class="hero__cta">
+      <a class="btn btn--accent" href="/en/bakung-css/getting-started/">Getting started!</a>
+      <a class="btn" href="https://github.com/bakung-ui/bakung.css">Go to Github <i be-icon="external-link"></i></a>
+    </div>
+  </div>
+</section>
+
+<section id="offers" class="content-container container-md">
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12 txt-end xs-txt-start">
+      <h2 class="offer__header header-8">
+        Composeable components
+      </h2>
+
+      Component authoring that does not merely provide a number of views, but is built by maximizing its function, can be combined with other components to produce new variations; this makes it <strong>superior to similar UI library</strong> that are almost twice as large because their components are written for a single function only.
+    </div>
+    <div class="offer__visual col-5 xs-col-12">
+      <Fragment set:html={displayComposeableComponents} />
+      <Code code={codeComposeableComponents} lang="html" mark="popper" />
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12">
+      <h2 class="offer__header header-8">
+        Adaptive
+      </h2>
+
+      Not just able to adapt, every component that has adaptive capabilities, <strong>its behavior is differentiated based on the width of the browser or its containing element</strong>, this differentiation is made to maximize component function.
+    </div>
+    <div class="offer__visual col-5 xs-col-12 order-first xs-order-0">
+      <Fragment set:html={displayNotJustResponsive} />
+      <Code code={codeNotJustResponsive} lang="html" />
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12 txt-end xs-txt-start">
+      <h2 class="offer__header header-8">
+        Flexible sizing
+      </h2>
+
+      The unit of measurement used is EM and REM, this is applied to font size, components, up to default icons, in this way will <strong>make the user interface more flexible</strong> with one another.
+    </div>
+    <div class="offer__visual col-5 xs-col-12">
+      <Fragment set:html={displayFlexybleComponentSize} />
+      <Code code={codeFlexybleComponentSize} lang="html" mark="font-size: 2rem;" />
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12">
+      <h2 class="offer__header header-8">
+        Without Javascript
+      </h2>
+
+      The combination of native browser elements with <strong>CSS is capable of handling behavior and delivering perfect animated transitions</strong>, but for developers who want to write user interface interaction code, attributes that can be used have been provided.
+    </div>
+    <div class="offer__visual col-5 xs-col-12 order-first xs-order-0">
+      <Fragment set:html={displayNoJs} />
+      <Code code={codeNoJs} lang="html" />
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12 txt-end xs-txt-start">
+      <h2 class="offer__header header-8">
+        Semantic colors
+      </h2>
+
+      Forget the provision of colors without function and purpose, here you will find <strong>colors based on function and utility</strong>.
+    </div>
+    <div class="offer__visual col-5 xs-col-12">
+      <Fragment set:html={displaySemanticColors} />
+      <Code code={codeSemanticColors} lang="html" />
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12">
+      <h2 class="offer__header header-8">
+        Class writing based on BEM (Block, Element, Modifier)
+      </h2>
+
+      By following this writing rule, <strong>BEM makes it easy to recognize groups of elements in a component, their function and their influence</strong>.
+    </div>
+    <div class="offer__visual col-5 xs-col-12 order-first xs-order-0">
+      <Fragment set:html={displayBEM} />
+      <Code code={codeBEM} lang="html" mark={["notice notice--important", "notice__header", "notice__aside", "notice__content", "notice__footer"]}/>
+    </div>
+  </div>
+</section>
+
+<section id="try-bakungcss" class="content-container">
+  <div class="browser">
+    <div class="browser__top-bar">
+      <span class="browser__title">See and Try | Bakung.css</span>
+      <div class="browser__controls">
+        <span class="badge badge--success"></span>
+        <span class="badge badge--low"></span>
+        <span class="badge badge--caution"></span>
+      </div>
+    </div>
+    <div class="browser__preview">
+      <Fragment set:html={displayBrowserPreview} />
+    </div>
+  </div>
+  <div class="popper-container">
+    <a class="btn" href="#try-bakungcss">Test Again!</a>
+    <div class="popper popper--pointer anchor-top-middle notice notice--accent" data-anim data-popper-active="true">
+      <div class="notice__content">
+        Have you tried navigating with just your keyboard?
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next-steps" class="content-container">
+  <h2 class="header-7">Next step</h2>
+
+  <div class="docs">
+    <section class="item">
+      <h3 class="header-8">Getting started</h3>
+
+      Key concepts to understand before moving forward.
+
+      <a href="/en/bakung-css/getting-started/">First step</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Helper classes</h3>
+
+      Takes secondary precedence after component classes, working alongside them, or acting as hard dependencies to define sizing, appearance, layout, and behavior.
+
+      <a href="/en/bakung-css/helpers/">Knowing Helper Classes</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Components</h3>
+
+      Understanding available components, usage, and composition
+
+      <a href="/en/bakung-css/components/">Explore Components</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">[be-icon]</h3>
+
+      A collection of icons created to meet basic needs, if you do not use a more complete icon provider that is of course large in size.
+
+      <a href="/en/bakung-css/icons/">See the icons</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Utilities</h3>
+
+      Optional utility classes that can be safely omitted, provided for designers and developers looking for quick shortcuts.
+
+      <a href="/en/bakung-css/utilities/">Available utilities</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Github</h3>
+
+      If you encounter any issues, have questions, or would like to share feedback, feel free to reach out via our GitHub repository.
+
+      <a href="https://github.com/bakung-ui/bakung.css" target="_blank">Go to Github <i class="color-inherit" be-icon="external-link"></i></a>
+    </section>
+  </div>
+</section>

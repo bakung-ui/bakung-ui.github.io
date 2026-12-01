@@ -1,0 +1,82 @@
+---
+title: "Panel"
+description: "Komponen penampung"
+image:
+    url: ""
+    alt: ""
+toc: ["Kelas, atribut dan elemen penyusun",]
+tags: []
+category: "CONTAINER / LAYOUT"
+
+
+en-title: "Panel"
+en-description: "A housing component"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="panel">
+  <div class="panel__header">
+    <span>Panel header</span>
+  </div>
+  <div class="panel__body">
+    <p>Panel Body</p>
+  </div>
+</div>
+`;
+
+export const codeBasic1 = `
+<div class="panel">
+  <div class="panel__header">
+    <!-- Judul panel -->
+  </div>
+  <div class="panel__body">
+    <!-- Konten ditampilkan -->
+  </div>
+</div>
+`;
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `panel` | kelas komponen |
+    | `panel__header` | elemen dengan kelas ini biasanya digunakan untuk menampung judul |
+    | `panel__body` | elemen dengan kelas ini untuk area konten utama |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--panel--background` | initial |
+    | `--panel--border` | 0 var(--var-boundary--border-style) var(--var-boundary--border-color) |
+    | `--panel--border-width` | 0 |
+    | `--panel--border-radius` | .25rem |
+    | `--panel--gap` | 1.25rem |
+    | `--panel--margin` | 0 0 var(--space-level-container) |
+    | `--panel--padding` | 1em |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={codeBasic1} lang="html" />
+</div>

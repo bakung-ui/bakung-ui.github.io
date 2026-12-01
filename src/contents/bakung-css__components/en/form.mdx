@@ -1,0 +1,472 @@
+---
+title: "Form"
+description: "Contains control classes and helpers related to the <form> element"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "INPUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayFormControl = `
+<form>
+  <fieldset class="form__group">
+    <label class="form__label">User type</label>
+    <div>
+      <div class="form__control group">
+        <label class="group__label">
+          <input type="radio" name="usertype" checked> Customer
+        </label>
+        <label class="group__label">
+          <input type="radio" name="usertype"> Seller
+        </label>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label class="form__label">Email address</label>
+    <div class="form__control">
+      <input type="email">
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label class="form__label">Password</label>
+    <span class="form__description">
+      Use at least 8 characters, including at least one uppercase letter and one special character (~!@#$%^&*()_+=:|/?)
+    </span>
+    <div class="form__control">
+      <input type="password">
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label class="form__label">Text Area</label>
+    <div class="form__control">
+      <textarea rows="3"></textarea>
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label class="form__label">Group Inputs</label>
+    <div class="form__control group">
+      <input class="group__input">
+      <input class="group__input">
+      <button class="btn btn--low group__action" type="button">Choose</button>
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label class="form__label">Upload</label>
+    <input class="form__control" type="file">
+  </fieldset>
+  <div class="border-width-unset">
+    <input type="reset" class="btn btn--ghost" value="Cancel">
+    <div class="inline-flex group group--buttons-border">
+      <button class="group__action">Submit</button>
+      <div class="popper-container">
+        <button class="group__action" type="button" title="Save menu">
+          <span class="visual-aside"><span be-icon="burger-menu"></span></span>
+        </button>
+        <div class="popper popper--focus anchor-top-right popper--list">
+          <div class="popper__content">
+            <button class="popper__item">Button</button>
+            <button class="popper__item btn btn--low">Button</button>
+            <a class="popper__item btn" href="#asd">
+              Link
+            </a>
+            <div class="popper__line"></div>
+            <div class="popper__item">
+              Plain text
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+`;
+
+export const displayLayout = `
+<form>
+  <fieldset class="form__group row">
+    <div class="col">
+      <div class="form__control">
+        <input placeholder="First name" aria-label="First name">
+      </div>
+    </div>
+    <div class="col">
+      <div class="form__control">
+        <input placeholder="Last name" aria-label="Last name">
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group row">
+    <div class="col-2 sm-col-12">
+      <label class="form__label">Name</label>
+    </div>
+    <div class="col-10 sm-col-12">
+      <div class="form__control">
+        <input placeholder="Name">
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group row">
+    <label class="form__label col-2 sm-col-12">Email</label>
+    <div class="col-10 sm-col-12">
+      <div class="form__control">
+        <input type="email" placeholder="Email">
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group row">
+    <label class="form__label col-2 sm-col-12">Password</label>
+    <div class="col-10 sm-col-12">
+      <span class="form__description">
+        Use at least 8 characters, including at least one uppercase letter and one special character (~!@#$%^&*()_+=:|/?)
+      </span>
+      <div class="form__control">
+        <input type="password" placeholder="Password">
+      </div>
+    </div>
+  </fieldset>
+</form>
+`;
+
+export const displayFormValidation = `
+<form novalidate data-was-validated>
+  <fieldset class="form__group">
+    <label class="form__label">User name</label>
+    <div>
+      <span class="form__description">
+        Use lower case without space
+      </span>
+      <div class="form__control group">
+        <span class="group__label">@</span>
+        <input class="group__input" value="handsomeman" placeholder="Username">
+      </div>
+      <div class="valid-feedback">
+        "handsomeman" username available.
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label class="form__label">Email</label>
+    <div>
+      <div class="form__control">
+        <input class="group__input" type="email" placeholder="Email" value="handsomeman@">
+      </div>
+      <div class="invalid-feedback">
+        Invalid email format.
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label class="form__label">Group input</label>
+    <div>
+      <div class="form__control group" data-is-valid>
+        <input class="group__input" placeholder="I'm input">
+        <input class="group__input" placeholder="I'm input">
+        <button class="btn btn--low group__action" type="button">Choose</button>
+      </div>
+      <div class="feedback">
+        Yea i know its empty, but this is a sample for valid input.
+      </div>
+    </div>
+  </fieldset>
+</form>
+`;
+
+export const displayGroupValidation = `
+<form novalidate>
+  <fieldset class="form__group">
+    <label for="username-group-validation" class="form__label">User name</label>
+    <div>
+      <div class="form__control group" data-is-invalid>
+        <span class="group__label">@</span>
+        <input id="username-group-validation" class="group__input" value="handsomeman" placeholder="Username for your account">
+      </div>
+      <div class="invalid-feedback">
+        You're not handsome, dont use "handsomeman".
+      </div>
+    </div>
+  </fieldset>
+</form>
+`;
+
+export const displayFeedback = `
+<form novalidate>
+  <fieldset class="form__group">
+    <label for="username-1" class="form__label">User name</label>
+    <div>
+      <div class="form__control group" data-is-invalid>
+        <span class="group__label">@</span>
+        <input id="username-1" class="group__input" value="handsomeman" placeholder="Username for your account">
+      </div>
+      <div class="valid-feedback">
+        Looks good.
+      </div>
+      <div class="feedback">
+        You're not handsome, dont use "handsomeman".
+      </div>
+    </div>
+  </fieldset>
+</form>
+`;
+
+export const displayIconOnlyFeedback = `
+<form novalidate>
+  <fieldset class="form__group row">
+    <label for="username-2" class="form__label">User name</label>
+    <div>
+      <div class="form__control form__control--validation-icon group" data-is-invalid>
+        <span class="group__label">@</span>
+        <input id="username-2" class="group__input" value="handsomeman" placeholder="Username for your account">
+      </div>
+      <div class="invalid-feedback">
+        You're not handsome, dont use "handsomeman".
+      </div>
+    </div>
+  </fieldset>
+</form>
+`;
+
+export const displayBorderOnlyFeedback = `
+<form novalidate><fieldset class="form__group row">
+    <label for="username-3" class="form__label">User name</label>
+    <div>
+      <div class="form__control form__control--validation-border group" data-is-invalid>
+        <span class="group__label">@</span>
+        <input id="username-3" class="group__input" value="handsomeman" placeholder="Username for your account">
+      </div>
+      <div class="invalid-feedback">
+        You're not handsome, dont use "handsomeman".
+      </div>
+    </div>
+  </fieldset>
+</form>
+`;
+
+export const displayValidationByBrowser = `
+<form>
+  <fieldset class="form__group">
+    <label for="email-2" class="form__label">Email (necessary)</label>
+    <div>
+      <div class="form__description">Try entering any text here</div>
+      <input id="email-2" class="form__control" type="email" placeholder="Fill your email here" required>
+      <div class="feedback">
+        feedback: You see this in any feedback condition.
+      </div>
+      <div class="valid-feedback">
+        valid-feedback: Yes.
+      </div>
+      <div class="invalid-feedback">
+        invalid-feedback: Yes.
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label for="email-3" class="form__label">Email</label>
+    <div>
+      <div class="form__control group">
+        <label class="group__label">@</label>
+        <input id="email-3" class="group__input" type="email" placeholder="Fill your email here">
+      </div>
+      <div class="feedback">
+        feedback: You see this in any feedback condition.
+      </div>
+      <div class="valid-feedback">
+        valid-feedback: Yes.
+      </div>
+      <div class="invalid-feedback">
+        invalid-feedback: Yes.
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="form__group">
+    <label for="email-4" class="form__label">Email (necessary - no validating)</label>
+    <div>
+      <div class="form__description">You wont see any feedback, because attribute <code>[novalidate]</code></div>
+      <div class="form__control" novalidate>
+        <input id="email-4" type="email" placeholder="Fill your email here" required>
+      </div>
+      <div class="feedback">
+        feedback: You see this in any feedback condition.
+      </div>
+      <div class="valid-feedback">
+        valid-feedback: Yes.
+      </div>
+      <div class="invalid-feedback">
+        invalid-feedback: Yes.
+      </div>
+    </div>
+  </fieldset>
+  </form>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `form__group` | elements with this class serve as containers for a field group, typically comprising a label, an input control, and helper text |
+    | `form__label` | this class is assigned to the label element |
+    | `form__control` | this class is assigned to the control element or group of control elements that receives input from the user |
+    | `form__description` | this is like `form__label`, but it is used specifically to provide more detailed explanations regarding the data that needs to be entered |
+    | `valid-feedback` | a container class for elements displaying success information without any errors from user input validation results |
+    | `invalid-feedback` | a container class for elements displaying failure information because there are errors from user input validation results |
+    | `feedback` | apply this class to elements that display validation feedback. Its visual state depends on the presence of the `[data-is-valid]` or `[data-is-invalid]` attribute |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `form__control--validation-icon` | only displays the validation result icon |
+    | `form__control--validation-border` | only changes the border color for its validation results |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Specific attributes, classes, and functions:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[novalidate]` | attribute for browser built-in `<form>` function, this prevents validation done by the browser, also can be added to elements with the `form__control` class |
+    | `[data-was-validated]` | attribute for `<form>`, designed to be obtained after going through a data validation process to the server or obtained after data processing using JavaScript, this attribute is used to display the validation elements `valid-feedback` and `invalid-feedback` |
+    | `[data-is-valid]` | this attribute on elements with the `form__control` class indicates that user input validation was successful without any errors |
+    | `[data-is-invalid]` | this attribute on elements with the `form__control` class indicates that user input validation failed because there are errors |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `--form__label--font-weight` | 400 |
+    | `--form__label--font-size` | 1rem |
+    | `--form__label--color` | var(--var-font-color-alt-1) |
+    | `--form__label--margin` | 0 0 .5rem |
+    | `--form__description--font-weight` | 400 |
+    | `--form__description--font-size` | .8em |
+    | `--form__description--color` | var(--var-font-color-alt-2) |
+    | `--form__description--margin` | -.5em auto .5rem |
+    | `--form__control--margin` | auto auto .5rem |
+    |  |
+    | `--feedback--font` | var(--font-style) var(--font-variant) var(--font-weight) var(--font-stretch) var(--font-size) / var(--line-height) var(--font-family) |
+    | `--feedback--margin-bottom` | .25rem |
+    | `--valid-feedback--color` | var(--color-success-80) |
+    | `--invalid-feedback--color` | var(--color-caution-80) |
+    | `--feedback--last-child-margin` | auto auto .5rem |
+    |  |
+    | `--form__control--last-child-border-width` | 1px |
+    |  |
+    | `--form__control--valid-background` | var(--input--background) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='oklch(0.58 0.19 135.24)' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e") right .5em center/1.2em no-repeat |
+    | `--form__control--valid-border-color` | var(--color-success-60) |
+    | `--form__control--valid-padding` | 2.25em |
+    | `--form__control--valid-focus-outline` | 2px solid oklch(from var(--color-success-50) l c h / .5) |
+    | `--form__control--last-child-valid-border-width` | 0 1px 0 0 |
+    |  |
+    | `--form__control--invalid-background` | var(--input--background) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='oklch(0.58 0.15 108.19)'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='oklch(0.58 0.15 108.19)' stroke='none'/%3e%3c/svg%3e") right .5em center/1.25em no-repeat |
+    | `--form__control--invalid-border-color` | var(--color-caution-60) |
+    | `--form__control--invalid-padding` | 2.25em |
+    | `--form__control--invalid-focus-outline` | 2px solid oklch(from var(--color-caution-50) l c h / .5) |
+    | `--form__control--last-child-invalid-border-width` | 0 1px 0 0 |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayFormControl} />
+  <Code code={displayFormControl} lang="html" mark={["form__group", "form__label", "form__control", "form__description"]} />
+</div>
+
+Even if it consists of only one element, it is recommended to put the input control into a container element with the `form__control` class.
+
+
+## Layout
+
+<div class="block-sample">
+  <Fragment set:html={displayLayout} />
+  <Code code={displayLayout} lang="html" />
+</div>
+
+
+## Validation
+
+
+### Comprehensive Validation
+
+Ensure there is a `[novalidate]` attribute on the `<form>` element to prevent default browser validation. To display input validation results, use a new element with the class `valid-feedback` or `invalid-feedback`. This validation effect is only visible if the form element has the `[data-was-validated]` attribute, which is typically applied after going through server-side data validation or the results of JavaScript data processing.
+
+<div class="block-sample">
+  <Fragment set:html={displayFormValidation} />
+  <Code code={displayFormValidation} lang="html" mark={["novalidate", "data-was-validated", "valid-feedback", "invalid-feedback", "feedback"]} />
+</div>
+
+
+### Validation per "form__control"
+
+If you want to display data validation results per `form__group`, add the attribute `[data-is-valid]` or `[data-is-invalid]` to `form__control`.
+
+<div class="block-sample">
+  <Fragment set:html={displayGroupValidation} />
+  <Code code={displayGroupValidation} lang="html" mark={["novalidate", "data-is-invalid", "invalid-feedback", "feedback"]} />
+</div>
+
+
+## Feedback
+
+
+### Feedback Usage
+
+<div class="block-sample">
+  <Fragment set:html={displayFeedback} />
+  <Code code={displayFeedback} lang="html" mark={["novalidate", "data-is-invalid", "valid-feedback", "feedback"]} />
+</div>
+
+Elements with the `feedback` class are not bound to elements with the `invalid-feedback` or `valid-feedback` class, which are intended to display messages for a single specific condition. You can also combine these elements if you want to display a combination of success and failure conditions.
+
+
+### Feedback Icon Only
+
+<div class="block-sample">
+  <Fragment set:html={displayIconOnlyFeedback} />
+  <Code code={displayIconOnlyFeedback} lang="html" mark={["form__control--validation-icon"]} />
+</div>
+
+
+### Feedback Border Color Only
+
+<div class="block-sample">
+  <Fragment set:html={displayBorderOnlyFeedback} />
+  <Code code={displayBorderOnlyFeedback} lang="html" mark={["form__control--validation-border"]} />
+</div>
+
+
+## Native Browser Validation
+
+If you want to directly display the results of user input validation based on rules that have been set on the related element, make sure there is no `[novalidate]` attribute on the `<form>` element.
+
+<div class="block-sample">
+  <Fragment set:html={displayValidationByBrowser} />
+  <Code code={displayValidationByBrowser} lang="html" mark={["required", "novalidate"]} />
+</div>
+
+To prevent browser validation from showing user input as valid even when its value is empty (empty without spaces), ensure the input element has a placeholder attribute `<input type="text" placeholder="Write something in here"/>`.

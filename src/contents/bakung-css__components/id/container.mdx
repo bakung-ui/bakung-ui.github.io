@@ -1,0 +1,262 @@
+---
+title: "Container (+ Row & Col)"
+description: "Digunakan sebagai elemen penampung utama, yang bisa memiliki batasan lebar tertentu"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "CONTAINER / LAYOUT"
+
+
+en-title: "Container (+ Row & Col)"
+en-description: "Used as the primary container element, which can have specific width constraints"
+---
+import { Code } from 'astro-expressive-code/components';
+import ToggleWiderDocumentationComponent from '../../../components/ToggleWiderDocumentation.astro';
+
+export const displayContainers = `
+<div class="container-xs bg-normal-5">
+  <code>container-xs</code> untuk elemen penampung lebar maksimal 670px.
+</div>
+<div class="container-sm bg-normal-5">
+  <code>container-sm</code> untuk elemen penampung lebar maksimal 816px.
+</div>
+<div class="container-md bg-normal-5">
+  <code>container-md</code> untuk elemen penampung lebar maksimal 1280px.
+</div>
+<div class="container-lg bg-normal-5">
+  <code>container-lg</code> untuk elemen penampung lebar maksimal 1536px.
+</div>
+<div class="container-xl bg-normal-5">
+  <code>container-xl</code> untuk elemen penampung lebar maksimal 1920px.
+</div>
+<div class="container bg-normal-5">
+  <code>container</code> tanpa batasan lebar, hanya memberi spasi kiri-kanan.
+</div>
+`;
+
+export const codeContainers = `
+<div class="container-xs"></div>
+<div class="container-sm"></div>
+<div class="container-md"></div>
+<div class="container-lg"></div>
+<div class="container-xl"></div>
+<div class="container"></div>
+`;
+
+export const displayRowCols = `
+<div class="row">
+  <div class="col-1 border">1</div>
+  <div class="col-1 border">2</div>
+  <div class="col-1 border">3</div>
+  <div class="col-1 border">4</div>
+  <div class="col-1 border">5</div>
+  <div class="col-1 border">6</div>
+  <div class="col-1 border">7</div>
+  <div class="col-1 border">8</div>
+  <div class="col-1 border">9</div>
+  <div class="col-1 border">10</div>
+  <div class="col-1 border">11</div>
+  <div class="col-1 border">12</div>
+</div>
+`;
+
+export const codeRowCols = `
+<div class="row">
+  <div class="col-1">1</div>
+  <div class="col-1">2</div>
+  <div class="col-1">3</div>
+  <div class="col-1">4</div>
+  <div class="col-1">5</div>
+  <div class="col-1">6</div>
+  <div class="col-1">7</div>
+  <div class="col-1">8</div>
+  <div class="col-1">9</div>
+  <div class="col-1">10</div>
+  <div class="col-1">11</div>
+  <div class="col-1">12</div>
+</div>
+`;
+
+export const displayContainerRowCols = `
+<div class="container bg-white">
+    <div class="row">
+        <div class="xs-col-12 sm-col-6 md-col-3 col-3 bg-important-5">
+            xs-col-12 sm-col-6 md-col-3 col-3
+        </div>
+        <div class="xs-col-12 md-col-9 col-3 bg-critical-5">
+            xs-col-12 md-col-9 col-3
+        </div>
+        <div class="sm-col-8 md-col-7 col-3 bg-success-5">
+            sm-col-8 md-col-7 col-3
+        </div>
+        <div class="sm-col-4 md-col-5 col-3 bg-low-5">
+            sm-col-4 md-col-5 col-3
+        </div>
+    </div>
+</div>
+`;
+
+export const codeContainerRowCols = `
+<div class="container">
+    <div class="row">
+        <div class="xs-col-12 sm-col-6 md-col-3 col-3"></div>
+        <div class="xs-col-12 md-col-9 col-3"></div>
+        <div class="sm-col-8 md-col-7 col-3"></div>
+        <div class="sm-col-4 md-col-5 col-3"></div>
+    </div>
+</div>
+`;
+
+export const displayAltCols = `
+<div class="container bg-white">
+    <div class="row">
+        <div class="col bg-important-5">
+            col
+        </div>
+        <div class="col-auto bg-critical-5">
+            col-auto
+        </div>
+        <div class="sm-col-4 md-col-5 col-3 bg-low-5">
+          sm-col-4 md-col-5 col-3
+        </div>
+    </div>
+</div>
+`;
+
+export const codeAltCols = `
+<div class="container">
+    <div class="row">
+        <div class="col">
+            col
+        </div>
+        <div class="col-auto">
+            col-auto
+        </div>
+        <div class="sm-col-4 md-col-5 col-3"></div>
+    </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+<ToggleWiderDocumentationComponent />
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `container-xs` | elemen penampung lebar maksimal 670px |
+    | `container-sm` | elemen penampung lebar maksimal 816px |
+    | `container-md` | elemen penampung lebar maksimal 1280px |
+    | `container-lg` | elemen penampung lebar maksimal 1536px |
+    | `container-xl` | elemen penampung lebar maksimal 1920px |
+    | `container` | tanpa batasan lebar, hanya memberi jarak sisi kiri-kanan |
+    |  |
+    | `row` | penampung untuk elemen2 `col*` |
+    | `col-1` | penampung `row` terbagi menjadi 12 bagian dan 'col-1' mewakili 1/12 ruang |
+    | `col-2` | mewakili 2/12 ruang |
+    | `col-3` | mewakili 3/12 ruang |
+    | `col-4` | mewakili 4/12 ruang |
+    | `col-5` | mewakili 5/12 ruang |
+    | `col-6` | mewakili 6/12 ruang |
+    | `col-7` | mewakili 7/12 ruang |
+    | `col-8` | mewakili 8/12 ruang |
+    | `col-9` | mewakili 9/12 ruang |
+    | `col-10` | mewakili 10/12 ruang |
+    | `col-11` | mewakili 11/12 ruang |
+    | `col-12` | mewakili 12/12 ruang atau satu baris penuh |
+    | `col` | mengisi sisa ruang |
+    | `col-auto` | memiliki lebar sesuai kontennya |
+    |  |
+    | `md-col-1` | penampung `row` terbagi menjadi 12 bagian dan 'col-1' mewakili 1/12 ruang |
+    | `md-col-2` | mewakili 2/12 ruang |
+    | `md-col-3` | mewakili 3/12 ruang |
+    | `md-col-4` | mewakili 4/12 ruang |
+    | `md-col-5` | mewakili 5/12 ruang |
+    | `md-col-6` | mewakili 6/12 ruang |
+    | `md-col-7` | mewakili 7/12 ruang |
+    | `md-col-8` | mewakili 8/12 ruang |
+    | `md-col-9` | mewakili 9/12 ruang |
+    | `md-col-10` | mewakili 10/12 ruang |
+    | `md-col-11` | mewakili 11/12 ruang |
+    | `md-col-12` | mewakili 12/12 ruang atau satu baris penuh |
+    | `md-col` | mengisi sisa ruang |
+    | `md-col-auto` | memiliki lebar sesuai kontennya |
+    |  |
+    | `sm-col-1` | penampung `row` terbagi menjadi 12 bagian dan 'col-1' mewakili 1/12 ruang |
+    | `sm-col-2` | mewakili 2/12 ruang |
+    | `sm-col-3` | mewakili 3/12 ruang |
+    | `sm-col-4` | mewakili 4/12 ruang |
+    | `sm-col-5` | mewakili 5/12 ruang |
+    | `sm-col-6` | mewakili 6/12 ruang |
+    | `sm-col-7` | mewakili 7/12 ruang |
+    | `sm-col-8` | mewakili 8/12 ruang |
+    | `sm-col-9` | mewakili 9/12 ruang |
+    | `sm-col-10` | mewakili 10/12 ruang |
+    | `sm-col-11` | mewakili 11/12 ruang |
+    | `sm-col-12` | mewakili 12/12 ruang atau satu baris penuh |
+    | `sm-col` | mengisi sisa ruang |
+    | `sm-col-auto` | memiliki lebar sesuai kontennya |
+    |  |
+    | `xs-col-1` | penampung `row` terbagi menjadi 12 bagian dan 'col-1' mewakili 1/12 ruang |
+    | `xs-col-2` | mewakili 2/12 ruang |
+    | `xs-col-3` | mewakili 3/12 ruang |
+    | `xs-col-4` | mewakili 4/12 ruang |
+    | `xs-col-5` | mewakili 5/12 ruang |
+    | `xs-col-6` | mewakili 6/12 ruang |
+    | `xs-col-7` | mewakili 7/12 ruang |
+    | `xs-col-8` | mewakili 8/12 ruang |
+    | `xs-col-9` | mewakili 9/12 ruang |
+    | `xs-col-10` | mewakili 10/12 ruang |
+    | `xs-col-11` | mewakili 11/12 ruang |
+    | `xs-col-12` | mewakili 12/12 ruang atau satu baris penuh |
+    | `xs-col` | mengisi sisa ruang |
+    | `xs-col-auto` | memiliki lebar sesuai kontennya |
+  </div>
+</details>
+
+## Container
+
+<div class="block-sample">
+  <Fragment set:html={displayContainers} />
+  <Code code={codeContainers} lang="html" />
+</div>
+
+
+## Row + Col* (column)
+
+Sistem kolom Bakung CSS terdiri dari 12 kolom untuk 1 baris, cara penggunaannya, `col-{lebarDigunakan}`, contoh, `col-1, col-2 .. col-12`, jika ingin penggunaan berdasar lebar kontainer penampung `{lebarKontainer}-col-{lebarDigunakan}` dimana `{lebarKontainer}` ialah `xs, sm, md, lg, dan xl`, contoh `xs-col-4`, `md-col-12`, dll.
+
+<div class="block-sample">
+  <Fragment set:html={displayRowCols} />
+  <Code code={codeRowCols} lang="html" />
+</div>
+
+
+## Container + Row + Col*
+
+<div class="block-sample">
+  <Fragment set:html={displayContainerRowCols} />
+  <Code code={codeContainerRowCols} lang="html" />
+</div>
+
+Pada contoh diatas, `xs-col-12 sm-col-6 md-col-3 col-3`, jika lebar row tidak lebih dari 670px, maka elemen akan menggunakan seluruh lebar induk (`xs-col-12`), tetapi jika lebar lebih dari 670px dan tidak lebih dari 816px, maka elemen hanya akan menggunakan setengah lebar (sm-col-6) induk penampung, begitu juga penerapan aturan berikutnya.
+
+
+## "Col" dan Col-auto
+
+<div class="block-sample">
+  <Fragment set:html={displayAltCols} />
+  <Code code={codeAltCols} lang="html" />
+</div>

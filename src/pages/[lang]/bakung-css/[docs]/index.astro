@@ -1,0 +1,198 @@
+---
+import { getCollection, render } from 'astro:content';
+import { languages, bakungCssComponentCategories } from "../../../../i18n/data";
+import { useTranslations, getLocalizedUrl } from "../../../../i18n/utils";
+import HeaderFooterLayout from "../../../../layouts/HeaderFooter.astro";
+import HeaderAsideFooterLayout from "../../../../layouts/HeaderAsideFooter.astro";
+import TableOfContentComponent from '../../../../components/TableOfContent.astro';
+
+/*
+{lang}/bakung-css/{docs}/index/
+
+http://localhost:4321/en/bakung-css/{docs}/index/
+helpers | components | icons | utilities
+*/
+
+export async function getStaticPaths() {
+  const bakungCssComponents = await getCollection("bakungCssComponents");
+  const bakungCssHelpers = await getCollection("bakungCssHelpers");
+  const bakungCssIcons = await getCollection("bakungCssIcons");
+  const bakungCssUtilities = await getCollection("bakungCssUtilities");
+  const langs = Object.keys(languages); // ["en", "id"]
+  
+  let localizedUrl;
+  let oldLang = "";
+  let returnsData = [];
+  let categories = bakungCssComponentCategories;
+  let temp = {};
+  
+  langs.forEach((lang) => {
+    temp[lang] = [];
+
+    Object.entries(categories[lang]).map(function([category, i18nCat]) {
+      temp[lang][i18nCat] = "";
+    });
+  });
+    
+  bakungCssComponents.map((post) => {
+    const [lang, ...fn] = post.id.split("/");
+    
+    if(oldLang != lang) {
+      oldLang = lang;
+      localizedUrl = getLocalizedUrl(lang);
+    }
+
+    if(temp[lang] == undefined) {
+      temp[lang] = [];
+    }
+    
+    if(temp[lang][categories[lang][post.data.category]] == undefined) {
+      temp[lang][categories[lang][post.data.category]] = "";
+    }
+    
+    temp[lang][categories[lang][post.data.category]] += `<section class="card">
+      <div class="card__media">
+      </div>
+      <div class="card__header">
+        <h3>${post.data.title}<a class="stretch" href="${localizedUrl("bakung-css/components/")}${(post.id.split("/"))[1]}/"></a></h3>
+      </div>
+      <div class="card__body">
+        ${post.data.description}
+      </div>
+    </section>`;
+  });
+  
+  langs.forEach((lang) => {
+    let content = "";
+    
+    if(oldLang != lang) {
+      oldLang = lang;
+      localizedUrl = getLocalizedUrl(lang);
+    }
+    
+    Object.entries(temp[lang]).map(function([category, value]) {
+      content += `<section><h2>${category}</h2><div class="cards">${value}</div></section>`
+    });
+    
+    returnsData.push({
+      params: { lang: lang, docs: localizedUrl("bakung-css/components/").slice(0, -1).split("/").slice(-1)[0] },
+      props: { post: content, urlKey: "bakung-css/components/", lang: lang }
+    })
+  });
+  
+  bakungCssHelpers.map((post) => {
+    const [lang, ...fn] = post.id.split("/");
+    if(oldLang != lang) {
+      oldLang = lang;
+      localizedUrl = getLocalizedUrl(lang);
+    }
+    
+    if (fn.length == 0) {
+      returnsData.push({
+        params: { lang: lang, docs: localizedUrl("bakung-css/helpers/").slice(0, -1).split("/").slice(-1)[0] },
+        props: { post: post, urlKey: "bakung-css/helpers/", lang: lang }
+      })
+    }
+  });
+  
+  bakungCssIcons.map((post) => {
+    const [lang, ...fn] = post.id.split("/");
+    if(oldLang != lang) {
+      oldLang = lang;
+      localizedUrl = getLocalizedUrl(lang);
+    }
+    
+    if (fn.length == 0) {
+      returnsData.push({
+        params: { lang: lang, docs: localizedUrl("bakung-css/icons/").slice(0, -1).split("/").slice(-1)[0] },
+        props: { post: post, urlKey: "bakung-css/icons/", lang: lang }
+      })
+    }
+  });
+  
+  bakungCssUtilities.map((post) => {
+    const [lang, ...fn] = post.id.split("/");
+    if(oldLang != lang) {
+      oldLang = lang;
+      localizedUrl = getLocalizedUrl(lang);
+    }
+    
+    if (fn == "all") {
+      returnsData.push({
+        params: { lang: lang, docs: localizedUrl("bakung-css/utilities/").slice(0, -1).split("/").slice(-1)[0] },
+        props: { post: post, urlKey: "bakung-css/utilities/", lang: lang }
+      })
+    }
+  });
+
+  return returnsData;
+}
+
+
+const { post, urlKey, lang } = Astro.props;
+const docsCategory = urlKey.slice(0, -1).split("/").slice(-1)[0];
+const localizedUrl = getLocalizedUrl(lang);
+const t = useTranslations(lang);
+const postId = "bakung-css";
+
+let postClass = "";
+let postTitle;
+let postDescription;
+let Content;
+let headings;
+
+if(urlKey == "bakung-css/components/") {
+  postClass = "documentation-page index-page";
+  postTitle = t("BAKUNG_CSS_COMPONENTS_INDEX_PAGE_TITLE");
+  postDescription = t("BAKUNG_CSS_COMPONENTS_INDEX_PAGE_DESCRIPTION");
+}
+else {
+  postClass = (post.data.postClass == undefined || post.data.postClass.length != '' ? "documentation-page index-page keys-description" : `${post.data.postClass} documentation-page one-page keys-description`);
+  let data = await render(post);
+  Content = data['Content'];
+  headings = data["headings"];
+}
+---
+
+{
+(urlKey == "bakung-css/components/") &&
+  <HeaderFooterLayout lang={lang} postTitle={`${postTitle} | Bakung.css`} postDescription={postDescription} postId={postId} postClass={postClass}>
+    <div class="content-container">
+      <div id="the-content">
+        <main>
+          <h1 class="container-txt-max">
+            {postTitle}
+            <p class="subheader">{postDescription}</p>
+          </h1>
+          <Fragment set:html={post} />
+        </main>
+      </div>
+    </div>
+  </HeaderFooterLayout>
+}
+
+{
+(urlKey == "bakung-css/helpers/" || urlKey == "bakung-css/icons/") &&
+  <HeaderFooterLayout lang={lang} postTitle={`${post.data.title} | Bakung.css`} postDescription={post.data.description} postId={postId} postClass={postClass}>
+    <div class="content-container">
+      <div id="the-content" class="group">
+        <TableOfContentComponent headings={headings} />
+        <main>
+          <Content />
+        </main>
+      </div>
+    </div>
+  </HeaderFooterLayout>
+}
+
+{
+(urlKey == "bakung-css/utilities/") &&
+  <HeaderAsideFooterLayout lang={lang} postTitle={`${post.data.title} | Bakung.css`} postDescription={post.data.description} postId={postId} postClass={postClass}>
+    <div id="the-content" class="group">
+      <TableOfContentComponent headings={headings} />
+      <main>
+        <Content />
+      </main>
+    </div>
+  </HeaderAsideFooterLayout>
+}

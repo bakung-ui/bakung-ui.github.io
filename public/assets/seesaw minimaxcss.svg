@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="280"
+   height="200"
+   viewBox="0 0 74.083332 52.916668"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
+   sodipodi:docname="seesaw minimaxcss.svg"
+   inkscape:export-filename="/media/tri/Documents/Software - Projects/Bakung UI/docs/public/assets/seesaw minimaxcss.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:pageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     showgrid="false"
+     units="px"
+     inkscape:zoom="3.5361574"
+     inkscape:cx="91.342088"
+     inkscape:cy="110.4306"
+     inkscape:window-width="1920"
+     inkscape:window-height="1013"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2">
+    <radialGradient
+       id="bgGlow2"
+       cx="124.86993"
+       cy="99.89595"
+       r="149.84392"
+       gradientTransform="scale(0.84087497,1.1892375)"
+       fx="124.86993"
+       fy="99.89595"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#18182b"
+         id="stop916" />
+      <stop
+         offset="100%"
+         stop-color="#090911"
+         id="stop918" />
+    </radialGradient>
+    <linearGradient
+       id="metalDark2"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0%"
+         stop-color="#27273a"
+         id="stop921" />
+      <stop
+         offset="50%"
+         stop-color="#151521"
+         id="stop923" />
+      <stop
+         offset="100%"
+         stop-color="#0c0c14"
+         id="stop925" />
+    </linearGradient>
+    <linearGradient
+       id="metalLight2"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0%"
+         stop-color="#a1a1aa"
+         id="stop928" />
+      <stop
+         offset="50%"
+         stop-color="#71717a"
+         id="stop930" />
+      <stop
+         offset="100%"
+         stop-color="#3f3f46"
+         id="stop932" />
+    </linearGradient>
+    <linearGradient
+       id="goldAccent2"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0%"
+         stop-color="#fcd34d"
+         id="stop935" />
+      <stop
+         offset="100%"
+         stop-color="#b45309"
+         id="stop937" />
+    </linearGradient>
+    <linearGradient
+       id="beamGrad2"
+       x1="16.329931"
+       y1="1420.7041"
+       x2="114.30952"
+       y2="1420.7041"
+       gradientTransform="scale(6.1237244,0.16329932)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#6366f1"
+         id="stop940" />
+      <stop
+         offset="50%"
+         stop-color="#818cf8"
+         id="stop942" />
+      <stop
+         offset="100%"
+         stop-color="#4f46e5"
+         id="stop944" />
+    </linearGradient>
+    <radialGradient
+       id="sphereLeft"
+       cx="-12"
+       cy="-52"
+       r="51.999996"
+       fx="-12"
+       fy="-52"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#34d399"
+         id="stop947" />
+      <stop
+         offset="40%"
+         stop-color="#059669"
+         id="stop949" />
+      <stop
+         offset="80%"
+         stop-color="#065f46"
+         id="stop951" />
+      <stop
+         offset="100%"
+         stop-color="#022c22"
+         id="stop953" />
+    </radialGradient>
+    <radialGradient
+       id="sphereRight"
+       cx="-15.600001"
+       cy="-67.599998"
+       r="67.599998"
+       fx="-15.600001"
+       fy="-67.599998"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#f472b6"
+         id="stop956" />
+      <stop
+         offset="40%"
+         stop-color="#db2777"
+         id="stop958" />
+      <stop
+         offset="80%"
+         stop-color="#9d174d"
+         id="stop960" />
+      <stop
+         offset="100%"
+         stop-color="#500724"
+         id="stop962" />
+    </radialGradient>
+    <filter
+       id="shadowGround2"
+       x="-0.055384614"
+       y="-0.72000003"
+       width="1.1107692"
+       height="2.8150001">
+      <feGaussianBlur
+         in="SourceAlpha"
+         stdDeviation="12"
+         id="feGaussianBlur965" />
+      <feOffset
+         dx="0"
+         dy="15"
+         id="feOffset967" />
+      <feComponentTransfer
+         id="feComponentTransfer971">
+        <feFuncA
+           type="linear"
+           slope="0.6"
+           id="feFuncA969" />
+      </feComponentTransfer>
+      <feMerge
+         id="feMerge977">
+        <feMergeNode
+           id="feMergeNode973" />
+        <feMergeNode
+           in="SourceGraphic"
+           id="feMergeNode975" />
+      </feMerge>
+    </filter>
+    <filter
+       id="shadowSoft2"
+       x="0"
+       y="0"
+       width="1"
+       height="1">
+      <feDropShadow
+         dx="0"
+         dy="10"
+         stdDeviation="8"
+         flood-color="#000000"
+         flood-opacity="0.5" />
+    </filter>
+    <filter
+       id="glowViolet"
+       x="-0.26499999"
+       y="-0.49687499"
+       width="1.5285395"
+       height="1.9468752">
+      <feGaussianBlur
+         stdDeviation="6"
+         result="blur"
+         id="feGaussianBlur981" />
+      <feMerge
+         id="feMerge987">
+        <feMergeNode
+           in="blur"
+           id="feMergeNode983" />
+        <feMergeNode
+           in="SourceGraphic"
+           id="feMergeNode985" />
+      </feMerge>
+    </filter>
+    <g
+       id="scalePan">
+      <path
+         d="M -90,-25 Q 0,-5 90,-25 90,15 0,15 -90,15 -90,-25 Z"
+         fill="#334155"
+         id="path1160" />
+      <ellipse
+         cx="0"
+         cy="-25"
+         rx="90"
+         ry="10"
+         fill="#475569"
+         id="ellipse1162" />
+    </g>
+    <g
+       id="scalePan-5">
+      <path
+         d="M -90,-25 Q 0,-5 90,-25 90,15 0,15 -90,15 -90,-25 Z"
+         fill="#334155"
+         id="path1210" />
+      <ellipse
+         cx="0"
+         cy="-25"
+         rx="90"
+         ry="10"
+         fill="#475569"
+         id="ellipse1212" />
+    </g>
+    <linearGradient
+       id="bakungGrad"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0%"
+         stop-color="#4F46E5"
+         id="stop1260" />
+      <stop
+         offset="100%"
+         stop-color="#06B6D4"
+         id="stop1262" />
+    </linearGradient>
+    <filter
+       id="dropShadow"
+       x="0"
+       y="0"
+       width="1"
+       height="1">
+      <feDropShadow
+         dx="0"
+         dy="8"
+         stdDeviation="12"
+         flood-color="#000000"
+         flood-opacity="0.15" />
+    </filter>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <use
+       href="#scalePan"
+       x="0"
+       y="-25"
+       id="use1179"
+       width="100%"
+       height="100%"
+       transform="matrix(0.26458333,0,0,0.26458333,5.2916674,30.096354)" />
+    <use
+       href="#scalePan"
+       x="0"
+       y="-25"
+       id="use1185"
+       width="100%"
+       height="100%"
+       transform="matrix(0.26458333,0,0,0.26458333,68.791667,30.096354)" />
+    <path
+       id="rect912"
+       style="fill:#475569;fill-opacity:1;stroke-width:0.283633;stop-color:#000000"
+       d="m 35.349019,25.440992 h 0.80287 c 1.162339,0 2.098085,0.602994 2.098085,1.352005 v 20.511761 l -4.999041,-10e-7 v -20.51176 c 0,-0.749011 0.935746,-1.352005 2.098086,-1.352005 z"
+       sodipodi:nodetypes="sssccss" />
+    <circle
+       cx="35.835861"
+       cy="28.277609"
+       r="2.1166666"
+       fill="#94a3b8"
+       id="circle1171"
+       style="stroke-width:0.264583" />
+    <circle
+       cx="35.835861"
+       cy="28.277609"
+       r="0.79374999"
+       fill="#0f172a"
+       id="circle1173"
+       style="stroke-width:0.264583" />
+    <path
+       id="rect1175"
+       style="fill:#475569;stroke-width:0.264583"
+       transform="rotate(26.473611)"
+       d="M 8.9651033,8.0143852 H 80.402606 c 0.732896,0 1.322917,0.5900208 1.322917,1.3229167 0,0.7328961 -0.590021,1.3229161 -1.322917,1.3229161 H 8.9651033 c -0.7328958,0 -1.3229167,-0.59002 -1.3229167,-1.3229161 0,-0.7328959 0.5900209,-1.3229167 1.3229167,-1.3229167 z" />
+    <path
+       d="M 4.0858592,12.138023 V 8.963025"
+       stroke="#475569"
+       stroke-width="1.32292"
+       stroke-linecap="round"
+       id="path1177"
+       style="stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none" />
+    <path
+       d="M 67.585858,43.888025 V 40.713026"
+       stroke="#475569"
+       stroke-width="1.32292"
+       stroke-linecap="round"
+       id="path1183"
+       style="stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-size:3.70417px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0px;word-spacing:0px;fill:#a1aab7;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+       x="3.0603328"
+       y="5.9463596"
+       id="text7774"
+       inkscape:export-filename="/media/tri/Documents/Software - Projects/Bakung UI/docs/public/assets/text7774.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         id="tspan7772"
+         style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-size:3.70417px;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#a1aab7;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+         x="3.0603328"
+         y="5.9463596">CSS reset</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;line-height:1.25;font-family:Montserrat;-inkscape-font-specification:'Montserrat, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0px;word-spacing:0px;fill:#676d76;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+       x="10.852291"
+       y="10.653778"
+       id="text9680"><tspan
+         sodipodi:role="line"
+         id="tspan9678"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;font-family:Montserrat;-inkscape-font-specification:'Montserrat, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#676d76;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+         x="10.852291"
+         y="10.653778">mini<tspan
+   style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:4.23333px;font-family:Montserrat;-inkscape-font-specification:'Montserrat, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#7374bd;fill-opacity:1;stroke:none;stroke-opacity:1"
+   id="tspan17234">MAX</tspan>.css</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-size:3.70417px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0px;word-spacing:0px;fill:#a1aab7;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+       x="63.111996"
+       y="38.371662"
+       id="text10674"><tspan
+         sodipodi:role="line"
+         id="tspan10672"
+         style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-size:3.70417px;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#a1aab7;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+         x="63.111996"
+         y="38.371662">UI Kit</tspan></text>
+    <path
+       d="M 11.932851,15.686307 V 12.511309"
+       stroke="#475569"
+       stroke-width="1.32292"
+       stroke-linecap="round"
+       id="path46005"
+       style="stroke-width:0.5;stroke-miterlimit:4;stroke-dasharray:none" />
+    <ellipse
+       style="fill:#475569;fill-opacity:1;stroke-width:0.283633;stop-color:#000000"
+       id="path1537"
+       cx="35.750454"
+       cy="47.822926"
+       rx="21.047453"
+       ry="1.7699322" />
+  </g>
+  <style
+     id="style1268">
+    .bg { fill: #0F172A; }
+    .text-title { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; font-size: 64px; fill: #F8FAFC; letter-spacing: -1px; }
+    .text-subtitle { font-family: system-ui, -apple-system, sans-serif; font-weight: 500; font-size: 22px; fill: #38BDF8; letter-spacing: 6px; }
+    .grid-box { fill: none; stroke: url(#bakungGrad); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</svg>

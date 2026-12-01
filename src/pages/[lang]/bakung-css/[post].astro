@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import HeaderAsideFooterLayout from "../../../layouts/HeaderAsideFooter.astro";
+import TableOfContentComponent from '../../../components/TableOfContent.astro';
+import { getLocalizedUrl } from "../../../i18n/utils";
+
+/*
+http://localhost:4321/en/bakung-css/{post}/
+customization | getting-started | index | variables
+
+{lang}/bakung-css/{post}/
+*/
+
+export async function getStaticPaths() {
+  const bakungCss = await getCollection("bakungCss");
+  let localizedUrl;
+  let oldLang = "";
+
+  return bakungCss.map((post) => {
+    const [lang, ...fn] = post.id.split("/");
+    
+    if(oldLang != lang) {
+      oldLang = lang;
+      localizedUrl = getLocalizedUrl(lang);
+    }
+    
+    return { 
+      params: { lang: lang, post: localizedUrl(`bakung-css/${fn[0]}/`).slice(0, -1).split("/").slice(-1)[0]}, 
+      props: { post }
+    };
+  });
+}
+
+const { lang, slug } = Astro.params;
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const postId = "bakung-css";
+const postClass = (post.data.postClass == undefined || post.data.postClass.length == 0 ? "documentation-page" : `${post.data.postClass} documentation-page`);
+---
+
+<HeaderAsideFooterLayout lang={lang} postTitle={`${post.data.title} | Bakung.css`} postDescription={post.data.description} postId={postId} postClass={postClass}>
+  <div id="the-content" class="group">
+    <TableOfContentComponent headings={headings} />
+    <main>
+      <Content />
+    </main>
+  </div>
+</HeaderAsideFooterLayout>

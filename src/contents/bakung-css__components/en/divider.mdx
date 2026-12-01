@@ -1,0 +1,109 @@
+---
+title: "Divider"
+description: "The element separating the two parts being compared"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "OTHER"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<div>
+  <p>
+    Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+  </p>
+  <hr class="divider" aria-label="or" />
+  <p>
+    Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+  </p>
+</div>
+`;
+
+export const codeBasic = `
+<div>
+  <!-- Konten pertama -->
+  <hr class="divider" aria-label="or" />
+  <!-- Konten kedua -->
+</div>
+`;
+
+export const displayVertical = `
+<div class="group">
+  <p>
+    Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+  </p>
+  <hr class="divider divider--vertical" aria-label="or" />
+  <p>
+    Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+  </p>
+</div>
+`;
+
+export const codeVertical = `
+<div class="group">
+  <!-- Konten pertama -->
+  <hr class="divider divider--vertical" aria-label="or" />
+  <!-- Konten kedua -->
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `divider--vertical` | creates a vertical layout |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Specific attributes, classes, and functions:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[aria-label]` | this attribute is used to display text along the border line |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--divider--border-color` | var(--var-boundary--border-color) |
+    | `--divider-label--color` | var(--var-font-color-alt-2) |
+    | `--divider-label--background` | var(--background-color) |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+
+  <Code code={codeBasic} lang="html" mark="divider" />
+</div>
+
+
+## Vertical layout
+<div class="block-sample">
+  <Fragment set:html={displayVertical} />
+
+  <Code code={codeVertical} lang="html" mark="divider--vertical" />
+</div>

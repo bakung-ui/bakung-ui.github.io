@@ -1,0 +1,23 @@
+---
+import SidebarLinkComponent from "../components/SidebarLink.astro";
+import { getLangFromUrl } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<nav class="navbar navbar--vertical documentation-categories">
+  <ul class="nav">
+    <li class="nav__item documentations-for">
+      <a href={`/${lang}/minimax-css`}>miniMAX css</a>
+    </li>
+    <li class="nav__item">
+      <SidebarLinkComponent href="minimax-css/getting-started/" text="GETTING_STARTED" />
+    </li>
+    <li class="nav__item">
+        <SidebarLinkComponent href="minimax-css/variables/" text="VARIABLES" />
+    </li>
+    <li class="nav__item">
+        <SidebarLinkComponent href="minimax-css/customization/" text="CUSTOMIZATION" />
+    </li>
+  </ul>
+</nav>

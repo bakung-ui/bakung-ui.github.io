@@ -1,0 +1,77 @@
+---
+title: "Panel"
+description: "A housing component"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "CONTAINER / LAYOUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="panel">
+  <div class="panel__header">
+    <span>Panel header</span>
+  </div>
+  <div class="panel__body">
+    <p>Panel Body</p>
+  </div>
+</div>
+`;
+
+export const codeBasic1 = `
+<div class="panel">
+  <div class="panel__header">
+    <!-- Judul panel -->
+  </div>
+  <div class="panel__body">
+    <!-- Displays the content -->
+  </div>
+</div>
+`;
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `panel` | component class |
+    | `panel__header` | an element with this class is usually used to contain a title |
+    | `panel__body` | an element with this class is for the main content area |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--panel--background` | initial |
+    | `--panel--border` | 0 var(--var-boundary--border-style) var(--var-boundary--border-color) |
+    | `--panel--border-width` | 0 |
+    | `--panel--border-radius` | .25rem |
+    | `--panel--gap` | 1.25rem |
+    | `--panel--margin` | 0 0 var(--space-level-container) |
+    | `--panel--padding` | 1em |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={codeBasic1} lang="html" />
+</div>

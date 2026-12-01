@@ -1,0 +1,261 @@
+---
+title: "Floater"
+description: "Used to create an element (and its sub elements) that floats on the screen"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "CONTAINER / LAYOUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<button id="toggle-floater-1">
+  <span>Toggle floater</span>
+</button>
+<div id="floater-1" class="floater" style="display: none; background: var(--background-color)">
+  <button id="close-floater-1">
+    Close
+  </button>
+  <p>
+    Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument. Dusty air clung to his throat as he raised his eyes to the cold, carved face of the monolith, taking a slow breath to steady his pulse before uttering the sacred phrase: "Sphinx of black quartz, judge my vow."
+  </p>
+  <p>
+    For a heartbeat, nothing happened. Then, a low frequency thrummed through the stone floor, vibrating in his chest. Veins of pale violet light sputtered to life within the dark crystal, tracing through the ancient runes carved across the creature's chest. The air grew dense with static electricity, pressing against him like a physical weight while the silent guardian peered into his very soul, measuring the absolute truth of his pledge against the dark eternal.
+  </p>
+</div>
+<script>
+  (function () {
+    const btnToggleFloater1 = document.getElementById("toggle-floater-1");
+    const btnCloseFloater1 = document.getElementById("close-floater-1");
+    const floater1 = document.getElementById("floater-1");
+
+    btnToggleFloater1.addEventListener("click", function () {
+      if(floater1.style.display == "none") floater1.style.display = "block";
+      else floater1.style.display = "none";
+    });
+
+    btnCloseFloater1.addEventListener("click", function () {
+      floater1.style.display = "none";
+    });
+  })();
+</script>
+`;
+
+export const codeBasic = `
+<div class="floater">
+  <!-- Displays the content -->
+</div>
+`;
+
+export const displayFloaterPopover = `
+<button popovertarget="static-to-float" popovertargetaction="toggle">
+  <span>Toggle floater</span>
+</button>
+<div id="static-to-float" class="floater popup-fluid" popover>
+  <img class="img-fit-fill" src="/assets/yilei-jerry-bao-_FzUZYliQ1M-unsplash.webp" />
+  <span class="floater-active-invisible screen-bottom-left bg-important-20">Hidden when floating (:popover-open())</span>
+  <span class="floater-active-visible screen-top-right margin-top-1.50 bg-info-20 ">Visible when floating (:popover-open())</span>
+</div>
+`;
+
+export const codeFloaterPopover = `
+<button popovertarget="static-to-float" popovertargetaction="toggle"></button>
+<div id="static-to-float" class="floater" popover>
+  <!-- Displays the content -->
+  <span class="floater-active-invisible"><!-- Displays the content --></span>
+  <span class="floater-active-visible"><!-- Displays the content --></span>
+</div>
+`;
+
+export const displayFloaterNotifications = `
+<button id="toggle-floater-notifications">
+  <span>Toggle floater</span>
+</button>
+<div id="floater-notifications" class="floater screen-bottom-right" style="display: none;">
+  <div class="panel">
+    <div class="panel__header">
+      <button id="close-floater-notifications" class="btn btn--icon float-end" title="Close"><i be-icon="x"></i></button>
+    </div>
+    <div class="panel__body">
+      <div class="notice-alt">
+        <div class="notice__header">
+          Title
+          <button class="btn btn--icon">
+            <i be-icon="x"></i>
+            <span class="invisible">Close</span>
+          </button>
+        </div>
+        <div class="notice__content">
+          <p>
+            The quick brown fox jumps over the lazy dog.
+          </p>
+        </div>
+      </div>
+      <div class="notice-alt">
+        <div class="notice__header">
+          Title
+          <button class="btn btn--icon">
+            <i be-icon="x"></i>
+            <span class="invisible">Close</span>
+          </button>
+        </div>
+        <div class="notice__aside">
+          <i class="visual-aside" be-icon="!"></i>
+        </div>
+        <div class="notice__content">
+          <p>
+            Sphinx of black quartz, judge my vow.
+          </p>
+        </div>
+      </div>
+      <div class="notice-alt">
+        <div class="notice__header">
+          Title
+          <button class="btn btn--icon">
+            <i be-icon="x"></i>
+            <span class="invisible">Close</span>
+          </button>
+        </div>
+        <div class="notice__content">
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </div>
+        <div class="notice__footer">
+          <button>Do something</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  #floater-notifications .panel__body {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+
+    & > * {
+      margin: unset;
+    }
+  }
+</style>
+<script>
+  (function () {
+    const btnToggleFloaterNotifications = document.getElementById("toggle-floater-notifications");
+    const btnCloseFloaterNotifications = document.getElementById("close-floater-notifications");
+    const floaterNotifications = document.getElementById("floater-notifications");
+
+    btnToggleFloaterNotifications.addEventListener("click", function () {
+      if(floaterNotifications.style.display == "none") floaterNotifications.style.display = "block";
+      else floaterNotifications.style.display = "none";
+    });
+    btnCloseFloaterNotifications.addEventListener("click", function () {
+      floaterNotifications.style.display = "none";
+    });
+  })();
+</script>
+`;
+
+export const displayFloaterBox = `
+<div style="border: 1px solid grey; width: 280px; height: 280px;">
+  <div id="floater-popover" class="floater popup-fluid" popover>
+    <img class="img-fit-fill" src="/assets/yilei-jerry-bao-_FzUZYliQ1M-unsplash.webp" />
+    <span class="floater-active-invisible screen-bottom-left bg-important-20">Hidden when floating (:popover-open())</span>
+    <span class="floater-active-visible screen-top-right margin-top-1.50 bg-info-20 ">Visible when floating (:popover-open())</span>
+    <button class="stretch floater-active-invisible" popovertarget="floater-popover" popovertargetaction="toggle"></button>
+  </div>
+</div>
+`;
+
+export const codeFloaterBox = `
+<div style="width: 280px; height: 280px;">
+  <div id="floater-popover" class="floater popup-fluid border" popover>
+    <!-- Displays the content -->
+    <div class="popper-container">
+      <button
+        class="btn btn--icon top-left margin-top-.50 margin-left-.50"
+        popovertarget="floater-popover"
+        popovertargetaction="toggle"
+      >
+        <span class="invisible">Toggle floater</span>
+        <i be-icon="rectangle"></i>
+      </button>
+      <span class="popper popper--tooltip anchor-right-middle popper--pointer" data-popper-active="true">
+        <span class="floater-active-invisible">Set floating</span>
+        <span class="floater-active-visible">Set unfloat</span>
+      </span>
+    </div>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `floater-active-visible` | makes elements with this class only visible during the active state (floating) |
+    | `floater-active-invisible` | makes elements with this class only visible during the inactive state (not floating) |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--floater--max-width` | min(100vw - 2rem, 670px) |
+  </div>
+</details>
+
+
+## Basic usage
+
+Its main function is to float the element (and its sub-elements); its usage and design are not bound to a single concept.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+  <Code code={codeBasic} lang="html" mark="floater"/>
+</div>
+
+
+## Combined with the "[popover]" attribute
+
+Unlike the previous example, with the direct purpose of floating an element from the start, this implementation is very well suited if you want to make a static element located between elements, then make it float; for this, try combining it with the `[popover]` element.
+
+<div class="block-sample">
+  <Fragment set:html={displayFloaterPopover} />
+  <Code code={codeFloaterPopover} lang="html" mark={["popovertarget", "popovertargetaction", "floater", "popover", "floater-active-invisible", "floater-active-visible"]} />
+</div>
+
+
+## Inspiring
+
+
+### Notification container
+
+<div class="block-sample">
+  <Fragment set:html={displayFloaterNotifications} />
+  <Code code={displayFloaterNotifications} lang="html" />
+</div>
+
+
+### Lightbox alternative
+
+<div class="block-sample">
+  <Fragment set:html={displayFloaterBox} />
+  <Code code={codeFloaterBox} lang="html" />
+</div>

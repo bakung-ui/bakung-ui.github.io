@@ -1,0 +1,15 @@
+---
+import { getLangFromUrl, useTranslations, getLocalizedUrl } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const localizedUrl = getLocalizedUrl(lang);
+
+const { href, text } = Astro.props;
+---
+
+{(() => {
+  return (
+		<a href={localizedUrl(href)}>{t(text)}</a>
+ 	);
+})()}

@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import HeaderFooterLayout from "../../../layouts/HeaderFooter.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("bakungCss");
+  let returnsData = [];
+
+  posts.map((post) => {
+    const [lang, ...fn] = post.id.split("/");
+    if (fn.length == 0) {
+      returnsData.push({
+        params: { lang: lang },
+        props: { post }
+      })
+    }
+  });
+
+  return returnsData;
+}
+
+const { lang } = Astro.params;
+const { post } = Astro.props;
+const { Content } = await render(post);
+const postId = "bakung-css";
+const postClass = (post.data.postClass == undefined || post.data.postClass.length == 0 ? "" : `${post.data.postClass}`);
+---
+
+<HeaderFooterLayout lang={lang} postTitle={`Bakung.css - ${post.data.title}`} postDescription={post.data.description} postId={postId} postClass={postClass}>
+  <main>
+    <Content />
+  </main>
+</HeaderFooterLayout>
+

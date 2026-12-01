@@ -1,0 +1,244 @@
+---
+title: "Badge (+ Chip)"
+description: "Komponen yang digunakan untuk menampilkan sebuah data sederhana dengan tampilan khasnya untuk menarik perhatian pengguna"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "DATA"
+
+
+en-title: "Badge (+ Chip)"
+en-description: "A component used to display a single piece of simple data with a distinctive look designed to capture the user's attention"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBadgeBasic1 = `
+<span class="badge">Data</span>
+`;
+
+export const displayBadgeBasic2 = `
+<span class="badge"></span>
+`;
+
+export const displayBadgeLink = `
+<a class="badge" href="#asd">
+  A Link <span class="visual-indicator" be-icon="external-link"></span>
+</a>
+`;
+
+export const codeBadgeLink = `
+<a class="badge">
+  A Link <span class="visual-indicator" be-icon="external-link"></span>
+</a>
+`;
+
+export const displayBadgeColors = `
+<span class="badge badge--accent">Accent</span>
+<span class="badge badge--low">Low</span>
+<span class="badge badge--normal">Normal</span>
+<span class="badge badge--important">Important</span>
+<span class="badge badge--critical">Critical</span>
+<span class="badge badge--info">Info</span>
+<span class="badge badge--success">Success</span>
+<span class="badge badge--caution">Caution</span>
+<span class="badge badge--warning">Warning</span>
+<span class="badge badge--error">Error</span>
+<span class="badge badge--danger">Dangers</span>
+`;
+
+export const displayBadgeChipBasic1 = `
+<span class="badge badge--chip">Data</span>
+`;
+
+export const displayBadgeChipBasic2 = `
+<span class="badge badge--chip"></span>
+`;
+
+export const displayBadgeChipLink = `
+<a class="badge badge--chip" href="#asd">
+  A Link <span class="visual-indicator" be-icon="external-link"></span>
+</a>
+`;
+
+export const codeBadgeChipLink = `
+<a class="badge badge--chip">
+  A Link <span class="visual-indicator" be-icon="external-link"></span>
+</a>
+`;
+
+export const displayBadgeChipInteraction = `
+<span class="badge badge--chip badge--caution">
+    <span class="visual-aside"><span be-icon="rectangle"></span></span>
+    Dengan tombol aksi
+    <button class="btn btn--icon"><span be-icon="x"></span></button>
+</span>
+`;
+
+export const displayBadgeChipColors = `
+<span class="badge badge--chip badge--accent">Accent</span>
+<span class="badge badge--chip badge--low">Low</span>
+<span class="badge badge--chip badge--normal">Normal</span>
+<span class="badge badge--chip badge--important">Important</span>
+<span class="badge badge--chip badge--critical">Critical</span>
+<span class="badge badge--chip badge--info">Info</span>
+<span class="badge badge--chip badge--success">Success</span>
+<span class="badge badge--chip badge--caution">Caution</span>
+<span class="badge badge--chip badge--warning">Warning</span>
+<span class="badge badge--chip badge--error">Error</span>
+<span class="badge badge--chip badge--danger">Dangers</span>
+`;
+
+export const displayDesignForDataInteractions = `
+<a href="#didesain-untuk-interaksi-data" class="badge badge--important">Important</a>
+<a href="#didesain-untuk-interaksi-data" class="badge badge--critical">Critical</a>
+<span class="badge badge--info">Data <button class="btn--icon"><i be-icon="x"></i></button></span>
+<a href="#didesain-untuk-interaksi-data" class="badge badge--chip badge--important">Important</a>
+<a href="#didesain-untuk-interaksi-data" class="badge badge--chip badge--critical">Critical</a>
+<span class="badge badge--chip badge--info">Data <button class="btn--icon"><i be-icon="x"></i></button></span>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `badge--chip` | memberikan variasi tampilan `chip` |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tema warna:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `badge--accent` |  |
+    | `badge--low` |  |
+    | `badge--normal` |  |
+    | `badge--important` |  |
+    | `badge--critical` |  |
+    | `badge--info` |  |
+    | `badge--success` |  |
+    | `badge--caution` |  |
+    | `badge--warning` |  |
+    | `badge--error` |  |
+    | `badge--danger` |  |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--badge--font` | normal normal 600 .75rem / 1 var(--font-family) |
+    | `--badge--color` | var(--color-base-50) |
+    | `--badge--background` | var(--var-background-color-text) |
+    | `--badge--border` | 0 solid var(--var-boundary--border-color) |
+    | `--badge--border-width` | 1px |
+    | `--badge--border-radius` | 1em |
+    | `--badge--min-height` | .5em |
+    | `--badge--min-width` | .5em |
+    | `--badge--gap` | .75em |
+    | `--badge--padding` | .225em .375em .275em |
+    | `--badge--focus-outline` | var(--focus-outline) |
+    | |
+    | `--badge--chip-font` | normal normal 500 .8rem / 1 var(--font-family) |
+    | `--badge--chip-color` | var(--var-font-color-alt-3) |
+    | `--badge--chip-border` | 0 solid var(--controls--border-color) |
+    | `--badge--chip-border-width` | 1px |
+    | `--badge--chip-border-radius` | 1em |
+    | `--badge--chip-padding` | .325em .5em .375em |
+    | `--badge--chip-focus-outline` | var(--controls--focus-outline) |
+  </div>
+</details>
+
+
+## Badge
+
+
+### Penggunaan dasar
+
+Komponen `badge` didesain hanya menampilkan data tanpa menerima interaksi pengguna, terkecuali untuk menampilkan tautan `href`.
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeBasic1} />
+  <Code code={displayBadgeBasic1} lang="html" mark="badge" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeBasic2} />
+  <Code code={displayBadgeBasic2} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeLink} />
+  <Code code={codeBadgeLink} lang="html" />
+</div>
+
+
+### Warna semantik
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeColors} />
+  <Code code={displayBadgeColors} lang="html" mark={["badge--accent", "badge--low", "badge--normal", "badge--important", "badge--critical", "badge--info", "badge--success", "badge--caution", "badge--warning", "badge--error", "badge--danger"]} />
+</div>
+
+
+## Chip
+
+
+### Penggunaan dasar
+
+Merupakan variasi turunan komponen `badge` dengan modifier `badge--chip` didesain dapat menerima interaksi pengguna
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeChipBasic1} />
+  <Code code={displayBadgeChipBasic1} lang="html" mark="badge--chip" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeChipBasic2} />
+  <Code code={displayBadgeChipBasic2} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeChipLink} />
+  <Code code={codeBadgeChipLink} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeChipInteraction} />
+  <Code code={displayBadgeChipInteraction} lang="html" />
+</div>
+
+
+### Warna semantik
+
+<div class="block-sample">
+  <Fragment set:html={displayBadgeChipColors} />
+  <Code code={displayBadgeChipColors} lang="html" mark={["badge--accent", "badge--low", "badge--normal", "badge--important", "badge--critical", "badge--info", "badge--success", "badge--caution", "badge--warning", "badge--error", "badge--danger"]} />
+</div>
+
+
+### Didesain untuk interaksi data
+
+Gunakan keyboard untuk navigasi antar elemen untuk melihat perbedaan-perbedaanya.
+
+<div class="block-sample">
+  <Fragment set:html={displayDesignForDataInteractions} />
+  <Code code={displayDesignForDataInteractions} lang="html" />
+</div>

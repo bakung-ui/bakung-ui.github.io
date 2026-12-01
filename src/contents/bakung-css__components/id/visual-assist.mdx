@@ -1,0 +1,94 @@
+---
+title: "Visual Assist"
+description: "Bantuan visual untuk memperjelas status atau keadaan pada sebuah komponen"
+image:
+    url: ""
+    alt: ""
+toc: ["Kelas, atribut dan elemen penyusun",]
+tags: []
+category: "VISUAL"
+
+en-title: "Visual Assist"
+en-description: "A visual aid to clarify the status or state of a component"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayVisualAside = `
+<span class="visual-aside">
+  <span class="stack">
+    <i class="stack-2x" be-icon="circle"></i>
+    <i class="stack-1x txt-white" be-icon="i"></i>
+  </span>
+</span>
+
+<span class="visual-aside stack">
+    <i class="stack-2x" be-icon="circle"></i>
+    <i class="stack-1x txt-white" be-icon="i"></i>
+</span>
+`;
+
+export const displayVisualIndicator = `
+<span class="visual-indicator">
+  <i be-icon="loading"></i>
+</span>
+
+<span class="visual-indicator" be-icon="loading">
+</span>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `visual-aside` | kelas komponen yang digunakan bersama elemen ikon. fungsinya untuk menambah jelas informasi ditampilkan |
+    | `visual-indicator` | kelas komponen yang digunakan bersama elemen ikon, fungsinya untuk memberi informasi hal yang sedang terjadi atau hasil dari interaksi pengguna  |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--visual-aside--font-size` | 1em |
+    | --visual-indicator--font-size` | 1em |
+  </div>
+</details>
+
+
+## Penggunaan
+
+Kedua komponen ini bisa digunakan didalam satu elemen atau komponen secara bersamaan, dan penggunaan ikonnya tidak harus menggunakan ikon `[be-icon]` dari bakung-ui, perlu diingat **kedua komponen ini didesain untuk tidak berada didalam komponen `btn--icon`**.
+
+
+### Visual aside
+
+`visual-aside`, sifat komponen ini mewarisi warna dari font elemen induknya, sehingga cocok ditampilkan sebagai informasi tambahan keadaan dengan warna tertentu, semisal komponen `notice notice--important` menampilkan informasi dengan warna semantik yang menandakan informasinya sangat penting.
+
+<div class="block-sample">
+  <Fragment set:html={displayVisualAside} />
+  <Code code={displayVisualAside} lang="html" mark="visual-aside" />
+</div>
+
+
+### Visual indicator
+
+Untuk memberi informasi terkait hal yang sedang terjadi atau hasil dari interaksi pengguna, gunakan komponen `visual-indicator`, kelas komponen ini digunakan diseluruh komponen bakung-ui yang menerima interaksi pengguna.
+
+<div class="block-sample">
+  <Fragment set:html={displayVisualIndicator} />
+  <Code code={displayVisualIndicator} lang="html" mark="visual-indicator" />
+</div>

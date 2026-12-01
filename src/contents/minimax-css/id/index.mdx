@@ -1,0 +1,141 @@
+---
+title: "Membantu desainer dan pengembang membangun website dengan pondasi awal yang kokoh secara fleksibel"
+description: "Pustaka CSS reset menyasar teknologi terkini lintas peramban, berfungsi mengatur warna, bentuk, jarak, dan perilaku, dari teks hingga blok elemen-elemen dasar, mudah disesuaikan tanpa mengharuskan menguasai Sass/SCSS/Less bahkan menyentuh berkas CSS aslinya"
+image:
+    url: ""
+    alt: ""
+postClass: "minimax-home"
+---
+import { Code } from "astro-expressive-code/components";
+
+<section id="hero">
+  <div class="hero__container">
+    <h1 class="hero__title logo-minimax header-4">mini<span class="max">max</span>.css</h1>
+    <p class="hero__description">{frontmatter.title}</p>
+    <div class="hero__cta">
+      <a class="btn btn--accent" href="/id/minimax-css/memulai/">Lebih lanjut!</a>
+      <a class="btn" href="https://github.com/bakung-ui/minimax.css" target="_blank">Lihat Github <i be-icon="external-link"></i></a>
+    </div>
+  </div>
+</section>
+<div id="offers" class="content-container container-md">
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12 txt-end xs-txt-start">
+      <b class="offer__header header-8">Modern & stabil</b>
+
+      Penerapan <strong>teknologi terkini lintas peramban</strong> menjadi pondasi yang kokoh untuk membangun sebuah produk.
+    </div>
+    <div class="offer__visual col-5 xs-col-12">
+      <button class="btn" commandFor="popover-offer" command="toggle-popover" title="Tampilkan dialog">Tampilkan dialog</button>
+      <dialog id="popover-offer" popover style="text-wrap: auto;">
+          <b class="offer__header header-8">Dialog + Popover</b>
+
+          <span class="logo-minimax inline-block margin-unset">mini<span class="max">max</span>.css</span> menyediakan aturan untuk penerapan teknologi terbaru yang bisa digunakan lintas peramban.
+
+          <button commandFor="popover-offer" command="toggle-popover" title="Tutup dialog">Tutup dialog</button>
+      </dialog>
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12">
+      <b class="offer__header header-8">Fleksibel</b>
+
+      <strong>Mudah disesuaikan!</strong>, adanya variabel-variable memudahkan desainer dan pengembang menyusun strategi untuk menghasilkan tampilan yang berbeda bahkan tanpa harus menyentuh berkas aslinya.
+    </div>
+    <div class="offer__visual col-5 xs-col-12 order-first xs-order-0">
+      <Code code="
+--radio--accent-color: oklch(0.69 0.07 55.15);
+--radio--border-radius: 20%;
+--radio--before-border-radius: 20%;" lang="css" />
+
+      <div class="sample-elements">
+        <label>Tampilan lama <input type="radio" name="offers-sample-radio" value="option1" checked /></label> &nbsp;
+        <label class="new-radio">Tampilan baru <input type="radio" name="offers-sample-radio" value="option1" checked="true"/></label>
+      </div>
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12 txt-end xs-txt-start">
+      <b class="offer__header header-8">Adaptif</b>
+
+      Dari layar ponsel hingga monitor besar, elemen-elemen seperti <code>dialog</code>, <code>popover</code>, <code>h1</code> sampai <code>h6</code> memiliki <strong>tampilan yang beradaptasi</strong> mengikuti ukuran lebar peramban.
+    </div>
+    <div class="offer__visual col-5 xs-col-12">
+      <div class="notice txt-info-80 border-color-info-80">
+        <div class="notice__header">
+          <h2>Ukuran yang adaptif</h2>
+        </div>
+        <div class="notice__content">
+          Coba perlebar atau perkecil ukuran perambanmu dan perhatikan perubahan ukuran teks judul di tampilan ini.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12">
+      <b class="offer__header header-8">Bukan sekedar reset</b>
+
+      Memposisikan diantara CSS-reset dan css UI library, dengan memaksimalkan elemen bawaan peramban, sehingga <strong>font, warna, bentuk, jarak, dan perilaku tersusun sedari awal</strong>.
+    </div>
+    <div class="offer__visual col-5 xs-col-12 order-first xs-order-0">
+      <img src="/assets/seesaw minimaxcss.png" />
+    </div>
+  </div>
+</div>
+<div id="try-minimax" class="content-container">
+  <div class="browser">
+    <div class="browser__top-bar">
+      <span class="browser__title">Lihat dan coba | miniMAX.css</span>
+      <div class="browser__controls">
+        <span class="badge badge--success"></span>
+        <span class="badge badge--low"></span>
+        <span class="badge badge--caution"></span>
+      </div>
+    </div>
+    <div class="browser__preview">
+      <iframe src="/minimax-see-it/"></iframe>
+    </div>
+  </div>
+  <div class="popper-container">
+    <a class="btn" href="#try-minimax">Kembali mencoba!</a>
+    <div class="popper popper--pointer anchor-top-middle notice notice--accent" data-anim data-popper-active="true">
+      <div class="notice__content">
+        Sudah mencoba navigasi hanya dengan keyboard ?
+      </div>
+    </div>
+  </div>
+</div>
+<section id="next-steps" class="content-container">
+  <h2 class="header-7">Langkah berikutnya</h2>
+
+  <div class="docs">
+    <section class="item">
+      <h3 class="header-8">Memulai</h3>
+
+      Tahap pemasangan melalui terminal atau dikaitkan secara manual, dan penjelasan tipe-tipe berkas yang digunakan.
+
+      <a href="/id/minimax-css/memulai/">Langkah pertama</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Variabel-variabel</h3>
+
+      Mengenali variabel-variabel yang tersedia beserta nilainya.
+
+      <a href="/id/minimax-css/variabel-variabel/">Mengenal variabel-variabel</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Kustomisasi</h3>
+
+      Langkah-langkah disarankan untuk melakukan penyesuaian, baik penyesuaian tanpa mengubah langsung, atau dilakukan perubahan langsung menulis diberkasnya.
+
+      <a href="/id/minimax-css/kustomisasi/">Melakukan kustomisasi</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Github</h3>
+
+      Menemukan kendala, memiliki pertanyaan atau ingin memberikan saran, jangan segan dilakukan melalui repo di github.
+
+      <a href="https://github.com/bakung-ui/minimax.css" target="_blank">Menuju Github <i class="color-inherit" be-icon="external-link"></i></a>
+    </section>
+  </div>
+</section>

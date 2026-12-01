@@ -1,0 +1,95 @@
+---
+title: "Memulai"
+description: "Langkah awal, pengenalan jenis berkas tersedia, pemasangan ke projek melalui perintah terminal atau secara manual di dalam html <head> tag beserta berkas terkait lainnya"
+image:
+    url: ""
+    alt: ""
+---
+
+
+# Memulai
+___
+
+
+## Latar belakang
+
+[**@bakung-ui/minimax.css** <span be-icon="external-link"></span>](https://github.com/bakung-ui/minimax.css) adalah *stylesheet reset* yang sebelumnya adalah bagian dari pustaka [**@bakung-ui/bakung.css** <span be-icon="external-link"></span>](https://github.com/bakung-ui/bakung.css), kemudian diputuskan untuk dipisah, ini dilakukan untuk mentarget web yang tidak memerlukan *pustaka UI* yang kompleks, cukup dengan memaksimalkan penggunaan elemen-elemen HTML bawaan peramban.
+
+
+## Tipe-tipe berkas
+
+Sebelum memulai pemasangan perlu dikenali dahulu jenis berkas yang akan digunakan.
+
+```
+[MAIN FOLDER]
+  ├ css
+  | ├ _styles.css
+  | ├ _variables.css
+  | └ index.css
+  └ dist
+    ├  minimax-lite.min.css
+    ├  minimax.css
+    ├  minimax.min.css
+    └  minimax.min.static.css
+```
+
+Secara garis besar berkas-berkas terpisah di dua folder berbeda `css` dan `dist`. Jika ingin melakukan perubahan secara langsung dan menyeluruh, langsung dilakukan pada berkas-berkas didalam folder `css`, sebaliknya jika ingin langsung digunakan, gunakan berkas-berkas didalam folder `dist`.
+
+Untuk penggunaan tahap akhir, gunakan berkas yang berada didalam folder `dist`, pilih satu berkas sesuai kebutuhanmu:
+
+* `minimax-lite.min.css` hanya berisi aturan-aturan tanpa variabelnya, gunakan ini jika kamu menulis ulang keseluruhan nilai variabel dan meletakkannya di berkas terpisah.
+* `minimax.css` sudah termasuk variabel-variabel didalamnya, tetapi berkasnya belum terkompresi.
+* `minimax.min.css` lengkap dengan variabel-variabel dan terkompresi,  sangat disarankan gunakan berkas ini saat produksi.
+* `minimax.min.static.css` mengubah nilai dari variabel-variabel kedalam bentuk statik, ini membuat ukuran berkasnya lebih kecil, gunakan berkas ini jika kamu yakin tidak perlu adanya perubahan-perubahan lagi.
+
+
+## Pemasangan
+
+Jika ingin menambahkan berkas unduhan secara manual, kunjungi github https://github.com/bakung-ui/minimax.css/releases/ untuk memilih versi diinginkan, khususnya mengunduh versi terbaru.
+
+### Melalui terminal
+
+Untuk menambahkan ke projek yang telah ada, buka terminal arahkan ke folder projek yang diinginkan, masukan dan jalankan perintah
+
+```sh
+npm i @bakung-ui/minimax.css
+```
+
+atau
+
+```sh
+yarn add @bakung-ui/minimax.css
+```
+
+### Penggunaan jaringan pengiriman konten
+
+Penggunaan termudah tanpa harus memasang atau mengunduh adalah dengan menaruh link didalam tag <code>\<head\></code> di berkas html, pilih salah satu dari penyedia *jaringan pengiriman konten* :
+
+* https://app.unpkg.com/@bakung-ui/minimax.css@latest/
+* https://cdn.jsdelivr.net/npm/@bakung-ui/minimax.css@latest/
+
+Untuk cara pemasangan terbaik, lihat dokumentasi di website terkait.
+
+
+## Penyusunan template
+
+Agar dapat memberikan tampilan yang seharusnya, diperlukan beberapa hal seperti font-font dari google dan pustaka `@bakung-ui/minimax.css`.
+
+```html
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Montserrat:wght@100..900&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+    <!--
+      Taruh berkas-berkas css mu disini, sebagai contoh:
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bakung-ui/minimax.css@26.3.0/dist/minimax.min.css">
+    <link rel="stylesheet" href="/public/my-custom-style.min.css">
+  </head>
+  <body>
+  </body>
+</html>
+```

@@ -1,0 +1,810 @@
+---
+title: "Table"
+description: "Displaying data in rows and columns"
+image:
+  url: ""
+  alt: ""
+tags: []
+category: "COLLECTION"
+---
+import { Code } from "astro-expressive-code/components";
+
+export const tableBordered = `
+<table class="table-bordered">
+  <caption>
+    Table title
+  </caption>
+  <tbody>
+    <tr>
+      <th>Person</th>
+      <th>Number</th>
+      <th>Third Column</th>
+    </tr>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+`;
+
+export const tableRowSeparator = `
+<table class="table-row-line">
+  <caption>
+    Table title
+  </caption>
+  <tbody>
+    <tr>
+      <th>Person</th>
+      <th>Number</th>
+      <th>Third Column</th>
+    </tr>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+`;
+
+export const tableRowStrip = `
+<table class="table-row-strip">
+  <caption>
+    Table title
+  </caption>
+  <tbody>
+    <tr>
+      <th>Person</th>
+      <th>Number</th>
+      <th>Third Column</th>
+    </tr>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+`;
+
+export const tableRowHover = `
+<table class="table-row-hover">
+  <caption>
+    Complex table with a
+    <code>thead</code>, multiple
+    <code>tbody</code>
+    elements, and a
+    <code>tfoot</code>.
+  </caption>
+  <thead>
+    <tr>
+      <th></th>
+      <th>2008</th>
+      <th>2007</th>
+      <th>2006</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Net sales</th>
+      <td>$32,479</td>
+      <td>$24,006</td>
+      <td>$19,315</td>
+    </tr>
+    <tr>
+      <th>Cost of sales</th>
+      <td>21,334</td>
+      <td>15,852</td>
+      <td>13,717</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th>Gross margin</th>
+      <td>$11,145</td>
+      <td>$8,154</td>
+      <td>$5,598</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>Gross margin percentage</th>
+      <td>34.3%</td>
+      <td>34.0%</td>
+      <td>29.0%</td>
+    </tr>
+  </tfoot>
+</table>
+`;
+
+export const tableColumnLine = `
+<table class="table-col-line">
+  <caption>
+    Complex table with a
+    <code>thead</code>, multiple
+    <code>tbody</code>
+    elements, and a
+    <code>tfoot</code>.
+  </caption>
+  <thead>
+    <tr>
+      <th></th>
+      <th>2008</th>
+      <th>2007</th>
+      <th>2006</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Net sales</th>
+      <td>$32,479</td>
+      <td>$24,006</td>
+      <td>$19,315</td>
+    </tr>
+    <tr>
+      <th>Cost of sales</th>
+      <td>21,334</td>
+      <td>15,852</td>
+      <td>13,717</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th>Gross margin</th>
+      <td>$11,145</td>
+      <td>$8,154</td>
+      <td>$5,598</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>Gross margin percentage</th>
+      <td>34.3%</td>
+      <td>34.0%</td>
+      <td>29.0%</td>
+    </tr>
+  </tfoot>
+</table>
+`;
+
+export const tableColumnStrip = `
+<table class="table-col-strip">
+  <caption>
+    Table title
+  </caption>
+  <thead>
+    <tr>
+      <th></th>
+      <th>2008</th>
+      <th>2007</th>
+      <th>2006</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Net sales</th>
+      <td>$32,479</td>
+      <td>$24,006</td>
+      <td>$19,315</td>
+    </tr>
+    <tr>
+      <th>Cost of sales</th>
+      <td>21,334</td>
+      <td>15,852</td>
+      <td>13,717</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th>Gross margin</th>
+      <td>$11,145</td>
+      <td>$8,154</td>
+      <td>$5,598</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th>Gross margin percentage</th>
+      <td>34.3%</td>
+      <td>34.0%</td>
+      <td>29.0%</td>
+    </tr>
+  </tfoot>
+</table>
+`;
+
+export const tableVerticalScrollable = `
+<table class="table-vertical-scrollable">
+  <caption>
+    Table title
+  </caption>
+  <thead>
+    <tr>
+      <th>Person</th>
+      <th>Number</th>
+      <th>Third Column</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Someone Lastname</td>
+      <td>900</td>
+      <td>
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#">Person Name</a></td>
+      <td>1200</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Another Person</td>
+      <td>1500</td>
+      <td>
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td>Last One</td>
+      <td>2800</td>
+      <td>
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+`;
+
+export const tableScrollableStickyHeader = `
+<div class="table-container" style="max-width: 500px;">
+  <table class="table-scrollable-sticky-header">
+    <caption>
+      Table title
+    </caption>
+    <thead>
+      <tr>
+        <th style="width: 170px;">Person</th>
+        <th style="width: 100px;">Number</th>
+        <th style="width: 300px;">Third Column</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Someone Lastname</td>
+        <td>900</td>
+        <td>
+          <p>The quick brown fox jumps over the lazy dog.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><a href="#">Person Name</a></td>
+        <td>1200</td>
+        <td>
+            <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Another Person</td>
+        <td>1500</td>
+        <td>
+            <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Last One</td>
+        <td>2800</td>
+        <td>
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>Someone Lastname</td>
+        <td>900</td>
+        <td>
+          <p>The quick brown fox jumps over the lazy dog.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><a href="#">Person Name</a></td>
+        <td>1200</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Another Person</td>
+        <td>1500</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Last One</td>
+        <td>2800</td>
+        <td>
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>Someone Lastname</td>
+        <td>900</td>
+        <td>
+          <p>The quick brown fox jumps over the lazy dog.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><a href="#">Person Name</a></td>
+        <td>1200</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Another Person</td>
+        <td>1500</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Last One</td>
+        <td>2800</td>
+        <td>
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>Someone Lastname</td>
+        <td>900</td>
+        <td>
+          <p>The quick brown fox jumps over the lazy dog.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><a href="#">Person Name</a></td>
+        <td>1200</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Another Person</td>
+        <td>1500</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Last One</td>
+        <td>2800</td>
+        <td>
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>Someone Lastname</td>
+        <td>900</td>
+        <td>
+          <p>The quick brown fox jumps over the lazy dog.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><a href="#">Person Name</a></td>
+        <td>1200</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Another Person</td>
+        <td>1500</td>
+        <td>
+          <p>Sphinx of black quartz, judge my vow.</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Last One</td>
+        <td>2800</td>
+        <td>
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+`;
+
+export const tableCardView = `
+<table class="xs-table-card">
+  <caption>
+    Table title
+  </caption>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Score</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="" data-title="Name">Someone Lastname</td>
+      <td class="" data-title="Score">900</td>
+      <td class="" data-title="Description">
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="" data-title="Name"><a href="#">Person Name</a></td>
+      <td class="" data-title="Score">1200</td>
+      <td class="" data-title="Description">
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="" data-title="Name">Another Person</td>
+      <td class="" data-title="Score">1500</td>
+      <td class="" data-title="Description">
+        <p>Sphinx of black quartz, judge my vow.</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="" data-title="Name">Last One</td>
+      <td class="" data-title="Score">2800</td>
+      <td class="" data-title="Description">
+        <p>The quick brown fox jumps over the lazy dog.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+`;
+
+
+{/* #########################
+START OF DOCUMENTATION
+######################### */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent Elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `table-container` | the element class used as a table container `table-scrollable-sticky-header` |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `table-bordered` | adds a divider line |
+    | `table-row-line` | provides a bottom dividing line per row |
+    | `table-row-strip` | applies alternating background colors to rows based on odd and even indices |
+    | `table-row-hover` | highlights row background on hover (`:hover`)|
+    | `table-col-line` | applies vertical borders between columns |
+    | `table-col-strip` | applies alternating background colors to columns based on odd and even indices |
+    | `table-vertical-scrollable` | fixes the header row in place while making the remaining content scrollable |
+    | `table-scrollable-sticky-header` | fixes both the header row and the first column in place, allowing the remaining table cells to scroll vertically and horizontally  |
+    | `sm-table-card` | transforms the table into a two-column key-value layout—placing headers in the first column and values in the second—when the container width is 816px or less |
+    | `xs-table-card` | transforms the table into a two-column key-value layout—placing headers in the first column and values in the second—when the container width is 670px or less |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--table--border: 0 solid var(--var-boundary--border-color)` | |
+    | `--table--border-width` | 1px |
+    | `--table--a-side-border` | 1px solid var(--var-boundary--border-color) |
+    | `--th-td--border` | 1px solid var(--var-boundary--border-color) |
+    | --th-td--border-width` | 1px|
+    |  |
+    | `--table-highlight--background` | var(--var-background-color-text)  |
+    | `--table-row-hover--background` | var(--var-background-color-text) |
+    | `--table-row-hover--filter` | brightness(1.03) |
+    |  |
+    | `--table-vertical-scrollable--max-height` | 80vh |
+    | `--table-scrollable-sticky-header--max-height` | 80vh |
+    |  |
+    | `--table-card--font-color` | var(--th--color) |
+    | `--table-card--font-size` | calc(1rem / 1.618) |
+    | `--table-card--font-weight` | 400 |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={tableBordered} />
+  <Code code={tableBordered} lang="html" />
+</div>
+
+
+## Row bottom borders
+
+<div class="block-sample">
+  <Fragment set:html={tableRowSeparator} />
+  <Code code={tableRowSeparator} lang="html" />
+</div>
+
+
+## Alternating row background colors
+
+<div class="block-sample">
+  <Fragment set:html={tableRowStrip} />
+  <Code code={tableRowStrip} lang="html" />
+</div>
+
+
+## Row hover background color
+
+<div class="block-sample">
+  <Fragment set:html={tableRowHover} />
+  <Code code={tableRowHover} lang="html" />
+</div>
+
+
+## Vertical column borders
+
+<div class="block-sample">
+  <Fragment set:html={tableColumnLine} />
+  <Code code={tableColumnLine} lang="html" />
+</div>
+
+
+## Alternating column background colors
+
+<div class="block-sample">
+  <Fragment set:html={tableColumnStrip} />
+  <Code code={tableColumnStrip} lang="html" />
+</div>
+
+
+## Vertically scrollable table with a sticky header row
+
+<div class="block-sample">
+  <Fragment set:html={tableVerticalScrollable} />
+  <Code code={tableVerticalScrollable} lang="html" />
+</div>
+
+
+## Vertically and horizontally scrollable table with a sticky header row and fixed first column
+
+<div class="block-sample">
+  <Fragment set:html={tableScrollableStickyHeader} />
+  <Code code={tableScrollableStickyHeader} lang="html" />
+</div>
+
+
+## Dynamic layout
+
+Change the browser width size, small-large, with the smallest size at least 670px.
+
+<div class="block-sample">
+  <Fragment set:html={tableCardView} />
+  <Code code={tableCardView} lang="html" />
+</div>

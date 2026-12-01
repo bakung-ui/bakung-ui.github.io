@@ -1,0 +1,74 @@
+---
+import { languages } from "../i18n/data";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const { headings } = Astro.props;
+
+const recMenu = function (arr) {
+  const defaultDepth = 2;
+  let prevDepth = 0;
+  let closeDepthTags = '';
+  let menu = "<ul>";
+  
+  arr.forEach((val, key) => {
+    if(prevDepth != 0 && prevDepth == val.depth) {
+      menu += `</li>`;
+    }
+    else if(val.depth < prevDepth) {
+      closeDepthTags = "";
+      for (let i = 0; i < (prevDepth - val.depth); i++) { closeDepthTags += "</li></ul></li>"; }
+      menu += closeDepthTags;
+    }
+    
+    if(val.depth == defaultDepth || val.depth == prevDepth) {
+      prevDepth = val.depth;
+      menu += `<li><a href="#${val.slug}">${val.text}</a>`;
+    }
+    else if(val.depth > prevDepth) {
+      prevDepth = val.depth;
+      menu += `<ul><li><a href="#${val.slug}">${val.text}</a>`;
+    }
+    else if(val.depth < prevDepth) {
+      prevDepth = val.depth;
+      menu += `<li><a href="#${val.slug}">${val.text}</a>`;
+    }
+  });
+  
+  if(defaultDepth == prevDepth) {
+    menu += `</li>`;
+  }
+  else if(defaultDepth < prevDepth) {
+    closeDepthTags = "";
+    for (let i = 0; i < (prevDepth - defaultDepth); i++) {
+      closeDepthTags += "</li></ul></li>";
+    }
+    menu += closeDepthTags;
+  }
+  
+  menu += "</ul>";
+  
+  return menu;
+};
+---
+
+<section id="table-of-content" class="position-sticky">
+  <div id="toc-vmd-view" class="visible vsm-invisible">
+    <h2 class="header-8">{t("TOC")}</h2>
+    
+    <Fragment set:html={(() => {return recMenu(headings.slice(1))})()} />
+  </div>
+  
+  <div class="invisible vsm-visible popper-container">
+    <button class="btn btn--icon" popovertarget="reading-bookmark" popovertargetaction="toggle" title={t("OPEN_TOC")}><span be-icon="burger-menu"></span></button>
+    <div id="reading-bookmark" class="popper popper--pointer anchor-top-right" popover="auto">
+      <div class="popper__content">
+        <h2 class="header-8">{t("TOC")}</h2>
+  
+        <Fragment set:html={(() => {return recMenu(headings.slice(1))})()} />
+      </div>
+    </div>
+  </div>
+</section>

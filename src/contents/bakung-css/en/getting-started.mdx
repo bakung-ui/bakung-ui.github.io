@@ -1,0 +1,171 @@
+---
+title: "Getting started"
+description: "Getting started: overview of available file types, installation into your project via terminal commands or manual inclusion in the HTML <head> tag alongside other required assets"
+image:
+    url: ""
+    alt: ""
+postId: ""
+---
+
+
+# Getting started
+___
+
+**Bakung.css is ready for production out of the box**. However, if you want a custom look, consider customizing the colors—especially semantic color tokens. Other parameters like typography, border radius, sizing, and spacing can be left as default.
+
+Class names follow the BEM (Block, Element, Modifier) convention. However, prior knowledge is not required to use Bakung.css. If you'd like to learn more about BEM, you can start by reading articles from csswizardry.com: [MindBEMding – getting your head ’round BEM syntax <span be-icon="external-link"></span>](https://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/), cssguidelin.es: [BEM-like Naming <span be-icon="external-link"></span>](https://cssguidelin.es/#naming-conventions), and [getbem.com <span be-icon="external-link"></span>](https://getbem.com/). Alternatively, if you prefer video explanations, check out Kevin Powell's guide: [Why I use the BEM naming convention for my CSS <span be-icon="external-link"></span>](https://www.youtube.com/watch?v=SLjHSVwXYq4&amp;pp=ygURa2V2aW4gcG93ZWxsbCBiZW0%3D).
+
+
+## File types
+
+Before proceeding with installation, familiarize yourself with the available file formats to choose the right one for your setup.
+
+```
+[MAIN FOLDER]
+  ├ css
+  | ├ _components.css
+  | ├ _helpers.css
+  | ├ _icons.css
+  | ├ _utilities.css
+  | ├ _variables.css
+  | └ index.css
+  └ dist
+    ├  bakung.css
+    ├  bakung-lite-utils.min.css
+    ├  bakung-lite-utils.static.min.css
+    ├  bakung-lite-vars.min.css
+    ├  bakung-lite.min.css
+    ├  bakung-lite.static.min.css
+    ├  bakung.min.css
+    └  bakung.static.min.css
+```
+
+At a glance, the source files are split across two main directories: `css` and `dist`. To customize or override styles core-wide, edit the source files in the `css` directory. For immediate, ready to use production builds, use the compiled assets in the `dist` directory.
+
+For production use, select the appropriate file from the `dist` directory based on your project requirements:
+
+* `bakung-lite-utils.min.css` excludes `_variables.css`.
+* `bakung-lite-vars.min.css` excludes `_utilities.css`.
+* `bakung-lite.min.css` excludes `_variables.css` dan `_utilities.css`.
+* `bakung.css` bundles all core source files in an unminified format.
+* `bakung.min.css` bundles all core source files in an minified format.
+
+Builds containing the `static` keyword have their internal variables resolved to static values, resulting in a smaller file size. Use this version if you are certain you won't need to make further customizations.
+
+
+## Instalation
+
+To manually download and include the assets, visit the GitHub releases page at https://github.com/bakung-ui/bakung.css/releases/ to select and download your preferred version—ideally the latest release.
+
+
+### Via terminal
+
+To integrate Bakung into an existing project, open your terminal, navigate to your project directory, and run the following command:
+
+```sh
+npm i @bakung-ui/bakung.css
+```
+
+atau
+
+```sh
+yarn add @bakung-ui/bakung.css
+```
+
+### Content Delivery Network (CDN) Usage
+
+The easiest way to get started without downloading or installing any packages is by adding a `<link>` tag to your HTML `<head>`. Choose any of the following CDN providers:
+
+* https://app.unpkg.com/@bakung-ui/bakung.css@latest/
+* https://cdn.jsdelivr.net/npm/@bakung-ui/bakung.css@latest/
+
+For detailed installation instructions and best practices, refer to the official documentation on their respective websites.
+
+
+## Template Layout & Structure
+
+To ensure the UI renders correctly, a few core dependencies are required, such as Google Fonts and the `@bakung-ui/bakung.css` library, which serves as the foundational stylesheet. Refer to the recommended HTML template structure below:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+      <!-- Required meta tags -->
+      <meta charset="utf-8">
+      <meta name="view port" content="width=device-width, initial-scale=1">
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Montserrat:wght@100..900&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+      <!--
+      `@bakung-ui/minimax.css` is already bundled into `@bakung-ui/bakung.css`.
+      Unless you are working with an unreleased or refactored version of the library,
+      simply import or link it by adding:
+
+        <link rel="stylesheet" href="./minimax/dist/minimax.css" />
+
+      alternatively, if you prefer to build or refactor both libraries from source, use the following:
+
+        <link rel="stylesheet" href="./minimax/css/index.css" />
+        <link rel="stylesheet" href="./bakung/css/index.css" />
+
+      When you are at the production stage, you only need one file.
+
+        <link rel="stylesheet" href="./dist/bakung.css" />
+      -->
+
+      <title>Hello, world!</title>
+  </head>
+  <body>
+      <h1>Hello, world!</h1>
+
+  </body>
+</html>
+```
+
+
+## Breakpoints
+
+There are 3 breakpoints:
+
+* `1280px` represents the medium breakpoint, abbreviated as `md`.
+* `816px` represents the medium breakpoint, abbreviated as `sm`.
+* `670px` represents the medium breakpoint, abbreviated as `xs`.
+
+Unlike standard CSS frameworks that use a mobile-first ("min-width") approach—where classes like `col-12 sm-col-5` set a default width of 12 columns and switch to 5 columns for viewports 816px and wider—Bakung.css utilizes desktop-first or max-width boundary rules.
+
+In Bakung.css, `col-12 sm-col-5` applies a 5-column layout for viewports up to 816px, and automatically scales up to 12 columns once the viewport exceeds 816px.
+
+Please note that not all components support every breakpoint. Where available, responsive behaviors are modularized and applied based on specific requirements, scaling relative to either the container width or the browser viewport.
+
+Components or elements featuring viewport-based modifier classes are prefixed with the letter `v` (e.g., `vsm-navbar--compact`), whereas container-width-based variants omit the prefix (e.g., `sm-navbar--compact`).
+
+This distinction is designed to optimize user interaction across different devices and input methods. Because components vary in function, capability, and layout, responsive design must account for how users interact with them whether using a desktop mouse, a stylus on larger mobile screens (> 816px), or touch gestures with fingers on smaller displays (< 816px).
+
+The `navbar` component is typically displayed as a full-width horizontal bar, relying on mouse hover states to reveal nested sub-menus. While component layout changes can theoretically be tied to parent container widths, viewports as wide as 1280px may still house narrow containers (e.g., 670px or less).
+
+Binding navbar responsiveness strictly to container width would compromise its functionality. Therefore, navbar transformations are bound directly to the viewport width. For instance, `vsm-navbar--compact` transitions into a compact vertical layout whenever the browser viewport drops below 816px.
+
+For the accordion component using the `sm-accordions--vertical` modifier class, changes in screen size or input device type do not alter the primary user interaction. Therefore, binding its layout behavior directly to the parent container size is the optimal approach.
+
+
+## Semantic colors
+
+Bakung.css provides a set of semantic colors for UI elements and components, specifically tailored to indicate distinct states and status levels.
+
+Priority & status colors:
+
+* <span class="inline-block bg-low-50" style="height: 1rem; width: 3rem"></span> Low
+* <span class="inline-block bg-normal-50" style="height: 1rem; width: 3rem"></span> Normal
+* <span class="inline-block bg-important-50" style="height: 1rem; width: 3rem"></span> Important
+* <span class="inline-block bg-critical-50" style="height: 1rem; width: 3rem"></span> Critical
+
+Status & condition colors:
+
+* <span class="inline-block bg-info-50" style="height: 1rem; width: 3rem"></span> Info
+* <span class="inline-block bg-success-50" style="height: 1rem; width: 3rem"></span> Success
+* <span class="inline-block bg-caution-50" style="height: 1rem; width: 3rem"></span> Caution
+* <span class="inline-block bg-warning-50" style="height: 1rem; width: 3rem"></span> Warning
+* <span class="inline-block bg-error-50" style="height: 1rem; width: 3rem"></span> Error
+* <span class="inline-block bg-danger-50" style="height: 1rem; width: 3rem"></span> Danger

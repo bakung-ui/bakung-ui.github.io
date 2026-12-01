@@ -1,0 +1,89 @@
+---
+import { languages } from "../i18n/data";
+import { getLangFromUrl, useTranslations, getLocalizedUrl } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const localizedUrl = getLocalizedUrl(lang);
+---
+
+<nav id="top-nav" class="navbar vsm-navbar--compact">
+  <div class="navbar__brand">
+      <a href={`/${lang}/`}>Bakung-UI</a>
+  </div>
+  <label title="Toggle menu" for="toggle-navbar-checkbox" class="navbar__toggle btn btn--icon">
+      <input type="checkbox" id="toggle-navbar-checkbox" class="invisible" data-toggle-navbar-handler="" name="toggle-navbar-checkbox">
+
+      <span class="active-invisible" be-icon="burger-menu">
+      </span>
+      <span class="active-visible" be-icon="x">
+      </span>
+  </label>
+  <ul class="nav ignore-visited">
+      <li class="nav__item">
+          <a href={localizedUrl("minimax-css/")}>miniMAX.css</a>
+
+          <ul class="nav">
+              <li class="nav__item">
+                  <a href={localizedUrl("minimax-css/getting-started/")}>{t("GETTING_STARTED")}</a>
+              </li>
+              <li class="nav__item">
+                  <a href={localizedUrl("minimax-css/variables/")}>{t("VARIABLES")}</a>
+              </li>
+              <li class="nav__item">
+                  <a href={localizedUrl("minimax-css/customization/")}>{t("CUSTOMIZATION")}</a>
+              </li>
+          </ul>
+      </li>
+
+      <li class="nav__item">
+          <a href={localizedUrl("bakung-css/")}>Bakung.css</a>
+
+          <ul class="nav">
+            <li class="nav__item">
+                <a href={localizedUrl("bakung-css/getting-started/")}>{t("GETTING_STARTED")}</a>
+            </li>
+            <li class="nav__item">
+                <a href={localizedUrl("bakung-css/variables/")}>{t("VARIABLES")}</a>
+            </li>
+            <li class="nav__item">
+                <a href={localizedUrl("bakung-css/customization/")}>{t("CUSTOMIZATION")}</a>
+            </li>
+            <li class="nav__item">
+              <a href=#>{t("DOCUMENTATION")}</a>
+
+                <ul class="nav">
+                  <li class="nav__item">
+                      <a href={localizedUrl("bakung-css/helpers/")}>{t("HELPERS")}</a>
+                  </li>
+                  <li class="nav__item">
+                      <a href={localizedUrl("bakung-css/components/")}>{t("COMPONENTS")}</a>
+                  </li>
+                  <li class="nav__item">
+                      <a href={localizedUrl("bakung-css/icons/")}>{t("ICONS")}</a>
+                  </li>
+                  <li class="nav__item">
+                      <a href={localizedUrl("bakung-css/utilities/")}>{t("UTILITIES")}</a>
+                  </li>
+                </ul>
+            </li>
+          </ul>
+      </li>
+
+      <li id="lang-chooser" class="nav__item">
+        <a href="#"><span class="visual-aside">
+          <img src="/assets/world-svgrepo-com.svg" /></span>
+        </a>
+
+        <ul class="nav">
+          {
+            Object.entries(languages).map(([lang, label]) => (
+              <li class="nav__item">
+                <a href={`/${lang}/`}>{label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+  </ul>
+</nav>

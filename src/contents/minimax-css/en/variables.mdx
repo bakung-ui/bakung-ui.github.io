@@ -1,0 +1,29 @@
+---
+title: "Exploring available variables and their default values"
+description: "Understanding the available variables simplifies customizing the library for each project"
+image:
+    url: ""
+    alt: ""
+---
+import MinimaxCssVariables from "../minimax-css-variables.css?raw"
+import { Code } from 'astro-expressive-code/components';
+
+
+# Variables, Values, and Their Roles
+___
+
+
+## Naming Conventions
+
+The general variable format is `--{element}--{property}` (e.g., `--btn--font`), clearly indicating it holds the `font` value for a `button`. For states like `:focus`, it adapts to `--btn--focus-outline`.
+
+Some variables use property names without elements (e.g., `--font-color`) because they are shared across multiple elements.
+
+Following the same naming pattern, element names are excluded to target common element groups: `--space-level-container` defines spacing for containers like `form`, and `--controls--border-color` formats control elements such as `input`, `select`, and `textarea`.
+
+The final variable type uses the `--var-*` prefix; these are non-standard and may change or be removed, acting purely as reusable storage for other variables rather than direct element styling.
+
+
+## Variables and Their Values
+
+<Code code={MinimaxCssVariables} lang="html"/>

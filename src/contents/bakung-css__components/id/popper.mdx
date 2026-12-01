@@ -1,0 +1,385 @@
+---
+title: "Popper (+ Tooltip)"
+description: "Jendela munculan yang melayang bebas dilayar atau terikat elemen pemicunya"
+image:
+    url: ""
+    alt: ""
+toc: ["Kelas, atribut dan elemen penyusun",]
+tags: []
+category: "FEEDBACK"
+
+
+en-title: "Popper (+ Tooltip)"
+en-description: "A free-floating pop-up window, either screen-positioned or relative to its trigger element"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayFloating = `
+<input type="text" value="Please set me :focus or hover over me! " size="35">
+<div class="popper popper--focus popper--hover">
+  <div class="popper__content">
+    Hi i'm a <code>popper</code>, by default floating free on screen center.
+  </div>
+</div>
+`;
+
+export const codeFloating = `
+<input type="text" value="Please set me :focus or hover over me! " size="35">
+<div class="popper popper--focus popper--hover">
+  <div class="popper__content">
+    <!-- Konten ditampilkan -->
+  </div>
+</div>
+`;
+
+export const displayFloatingPopoverAuto = `
+<button popovertarget="popover-top-middle" popovertargetaction="toggle">
+  Top middle
+</button>
+<div id="popover-top-middle" class="popper screen-top-middle" popover="auto">
+  <div class="popper__content">
+    I am auto close.
+  </div>
+</div>
+`;
+
+export const codeFloatingPopoverAuto = `
+<button popovertarget="popover-top-middle" popovertargetaction="toggle"></button>
+<div id="popover-top-middle" class="popper screen-top-middle" popover="auto">
+  <div class="popper__content">
+    <!-- Konten ditampilkan -->
+  </div>
+</div>
+`;
+
+export const displayFloatingPopoverManual = `
+<button popovertarget="popover-popper" popovertargetaction="toggle">
+  Top right
+</button>
+<div id="popover-popper" class="popper screen-top-right" popover="manual">
+  <div class="popper__content">
+    Toggle popover="manual", so close me manually.
+  </div>
+</div>
+`;
+
+export const codeFloatingPopoverManual = `
+<button popovertarget="popover-popper" popovertargetaction="toggle"></button>
+<div id="popover-popper" class="popper screen-top-right" popover="manual">
+  <div class="popper__content">
+    <!-- Konten ditampilkan -->
+  </div>
+</div>
+`;
+
+export const displayFloatingDataPopperActive = `
+<button id="popper-trigger">
+  [data-popper-active]
+</button>
+<div id="popper-data-trigger" class="popper" data-popper-active="false">
+  <div class="popper__content">
+    Called by <code>Javascript</code>
+  </div>
+</div>
+<script is:inline>
+  const btnShowPopperData = document.getElementById('popper-trigger');
+  const popperData = document.getElementById('popper-data-trigger');
+  btnShowPopperData.addEventListener('click', function() {
+    if(popperData.getAttribute('data-popper-active') == "true")
+      popperData.setAttribute('data-popper-active', "false");
+    else
+      popperData.setAttribute('data-popper-active', "true");
+  });
+</script>
+`;
+
+export const codeFloatingDataPopperActive = `
+<div id="popper-data-trigger" class="popper" data-popper-active="true">
+  <div class="popper__content">
+    <!-- Konten ditampilkan -->
+  </div>
+</div>
+`;
+
+export const displayAnchor = `
+<input type="text" value="Please set me :focus or hover over me! " size="35">
+<div class="popper popper--focus popper--hover anchor-top-middle">
+  <div class="popper__content">
+    Hi i'm am anchored <code>popper</code>, floating on the trigger elemen.
+  </div>
+</div>
+`;
+
+export const codeAnchor = `
+<input type="text" value="Please set me :focus or hover over me!" size="35">
+<div class="popper popper--focus popper--hover anchor-top-middle">
+  <div class="popper__content">
+    <!-- Konten ditampilkan -->
+  </div>
+</div>
+`;
+
+export const displayAnchorPopoverAuto = `
+<div class="popper-container">
+  <button popovertarget="anchor-popover-bottom-right" popovertargetaction="toggle">
+    Anchor bottom right
+  </button>
+  <div id="anchor-popover-bottom-right" class="popper anchor-bottom-right" popover="auto">
+    <div class="popper__content">
+      I am auto close.
+    </div>
+  </div>
+</div>
+`;
+
+export const codeAnchorPopoverAuto = `
+<div class="popper-container">
+  <button popovertarget="anchor-popover-bottom-right" popovertargetaction="toggle"></button>
+  <div id="anchor-popover-bottom-right" class="popper anchor-bottom-right" popover="auto">
+    <div class="popper__content">
+      <!-- Konten ditampilkan -->
+    </div>
+  </div>
+</div>
+`;
+
+export const displayAnchorPopoverManual = `
+<div class="popper-container">
+  <button popovertarget="anchor-popover-popper" popovertargetaction="toggle">
+    Anchor top left
+  </button>
+  <div id="anchor-popover-popper" class="popper anchor-top-left" popover="manual">
+    <div class="popper__content">
+      Toggle popover="manual", so close me manually.
+    </div>
+  </div>
+</div>
+`;
+
+export const codeAnchorPopoverManual = `
+<div class="popper-container">
+  <button popovertarget="anchor-popover-popper" popovertargetaction="toggle"></button>
+  <div id="anchor-popover-popper" class="popper anchor-top-left" popover="manual">
+    <div class="popper__content">
+      <!-- Konten ditampilkan -->
+    </div>
+  </div>
+</div>
+`;
+
+export const displayAnchorPointerAndListMenu = `
+<div class="popper-container">
+  <button popovertarget="anchor-popover-popper-2" popovertargetaction="toggle">
+    Popup menu
+  </button>
+  <div id="anchor-popover-popper-2" class="popper popper--pointer popper--list anchor-bottom-middle" popover="auto">
+    <div class="popper__content">
+      <button class="popper__item">Button</button>
+      <button class="popper__item btn btn--low">Button</button>
+      <a class="popper__item btn" href="#asd">
+        Link
+      </a>
+      <div class="popper__line"></div>
+      <div class="popper__item">
+        Plain text
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayAnchorTooltip = `
+  <button>
+    Please set me :focus or hover over me
+  </button>
+  <div class="popper popper--tooltip popper--focus popper--hover popper--pointer anchor-top-middle">
+    <div class="popper__content">
+      Hi i am a tooltip
+    </div>
+  </div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `popper` | kelas komponen |
+    | `popper-container` | kelas yang diberikan ke induk elemen penampung jika mode yang digunakan adalah melayang terikat dengan elemen pemicunya |
+    | `popper__content` | kelas elemen yang digunakan sebagai penampung konten |
+    | `popper__item` | kelas sub elemen, untuk menseragamkan tampilan jika ingin menampilkan sebagai deret menu dengan bantuan kelas `popper--list` |
+    | `popper__line` | kelas sub elemen yang digunakan sebagai pemisan antar sub menu, jika menggunakan `popper--list` |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Atribut, kelas aktivasi:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `popper--hover` | ini membuat agar bisa diaktivasikan melalui interaksi :hover |
+    | `popper--focus` | ini membuat aktif saat interaksi :focus |
+    | `[data-popper-active="true"]` | attribute ini untuk membuat komponen popper muncul |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `popper--pointer` | ini memberikan tampilan sudut penunjuk ke elemen pemicu |
+    | `popper--list` | ini membuat tampilan deret menu tegak lurus |
+    |  |
+    | `popper--tooltip` | ini memberi variasi tampilan tooltip |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait posisi tampil:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `screen-*` | untuk `popper` dengan mode fungsi melayang bebas dilayar, lihat ke kelas-kelas bantuan dibawah kategori `helpers` dengan bentuk penamaan kelas `screen-*` |
+    |  |
+    | `anchor-*` | untuk `popper` dengan mode fungsi melayang terikat elemen pemicunya, lihat ke kelas-kelas bantuan dibawah kategori `helpers` dengan bentuk penamaan kelas `anchor-*` |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `--popper--font` | var(--font-style) var(--font-variant) var(--font-weight) var(--font-stretch) var(--font-size) / var(--line-height) var(--font-family) |
+    | `--popper--background` | var(--background-color) |
+    | `--popper--border` | 0 solid var(--var-boundary--border-color-alt-1) |
+    | `--popper--border-width` | 1px |
+    | `--popper--border-radius` | .25em |
+    | `--popper--max-width` | min(100vw - 3rem, 992px) |
+    | `--popper--padding` | 1em |
+    | `--popper--starting-filter` | opacity(0) |
+    | `--popper--starting-transform` | translate(0) scale(.85) |
+    | `--popper--transition-filter` | opacity(0) |
+    | `--popper--transition-transform` | scale(.85) |
+    | `--popper--filter` | opacity(1) var(--var-shadow-float--filter) |
+    | `--popper--transform` | translate(0, 0) scale(1) |
+    |  |
+    | `--popper--pointer-filter` | drop-shadow(0px 0px 0px oklch(0.63 0 0)) |
+    | `--popper--firefox-pointer-filter` | drop-shadow(0px 0px 0px oklch(0.63 0 0 / .2)) |
+    |  |
+    | `--popper--tooltip-background` | var(--background-color-off) |
+    | `--popper--tooltip-border-radius` | .5em |
+    | `--popper--tooltip-padding` | .25em .5em |
+    |  |
+    | `--popper--list_-popper__content-padding` | .25em |
+    | `--popper__item--padding` | .25em 1em |
+    | `--popper__item--text-align` | left |
+    | `--popper__line--border` | 0 solid var(--var-boundary--border-color) |
+    | `--popper__line--border-width` | 0 0 1px |
+  </div>
+</details>
+
+
+## Penggunaan
+
+Penggunaanya tidak seharusnya terikat hanya pada satu konsep atau satu desain, idenya dasarnya adalah jendela munculan, konten, tata letak dan penggunaannya bebas disesuaikan berdasar keinginan pengembang.
+
+
+## Melayang bebas dilayar
+
+
+### Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayFloating} />
+  <Code code={codeFloating} lang="html" mark="popper popper--hover" mark={["popper--hover", "popper--focus"]} />
+</div>
+
+
+### Memanggil dengan atribut "popover='auto'"
+
+Untuk mengatur letak munculnya, gunakan kelas bantuan yang ada di bawah kategori `helper` salah satunya kelas `screen-top-middle` atau kelas sejenisnya yang berawalan `screen-*`.
+
+<div class="block-sample">
+  <Fragment set:html={displayFloatingPopoverAuto} />
+  <Code code={codeFloatingPopoverAuto} lang="html" mark={['popovertarget', 'popovertargetaction', 'screen-top-middle', 'popover="auto"']} />
+</div>
+
+
+### Memanggil dengan atribut "popover='manual'"
+
+<div class="block-sample">
+  <Fragment set:html={displayFloatingPopoverManual} />
+  <Code code={codeFloatingPopoverManual} lang="html" mark={['popovertarget', 'popovertargetaction', 'screen-top-right', 'popover="manual"']} />
+</div>
+
+
+### Menggunakan atribut "[data-popper-active='true']" dengan javascript
+
+<div class="block-sample">
+  <Fragment set:html={displayFloatingDataPopperActive} />
+  <Code code={codeFloatingDataPopperActive} lang="html" mark={['data-popper-active']} />
+</div>
+
+
+## Melayang terikat dengan elemen pemicunya
+
+
+### Penggunaan dasar
+
+Untuk mengatur letak munculnya, gunakan kelas bantuan yang ada di bawah kategori helper salah satunya kelas `anchor-top-middle` atau kelas sejenisnya yang berawalan `anchor-*`.
+
+<div class="block-sample">
+  <Fragment set:html={displayAnchor} />
+  <Code code={codeAnchor} lang="html" mark="popper popper--hover" mark={["popper--hover", "popper--focus", "anchor-top-middle"]} />
+</div>
+
+
+### Memanggil dengan "popover='auto'"
+
+Sangat dianjurkan untuk ditaruh kedalam elemen dengn kelas `popper-container` khususnya saat digabung dengan atribut `popover`, ini memastikan keterikatan antar kedua elemen dan menjamin halusnya pergerakan muncul-menghilang.
+
+<div class="block-sample">
+  <Fragment set:html={displayAnchorPopoverAuto} />
+  <Code code={codeAnchorPopoverAuto} lang="html" mark="popper popper--hover" mark={['popper-container', 'popovertarget', 'popovertargetaction', 'anchor-bottom-right', 'popover="auto"']} />
+</div>
+
+
+### Memanggil dengan "popover='manual'"
+
+<div class="block-sample">
+  <Fragment set:html={displayAnchorPopoverManual} />
+  <Code code={codeAnchorPopoverManual} lang="html" mark="popper popper--hover" mark={['popper-container', 'popovertarget', 'popovertargetaction', 'anchor-top-left', 'popover="manual"']} />
+</div>
+
+
+### Menampilkan deret sub menu dengan penunjuk ke elemen pemicunya ("popper--pointer" + "popper--list")
+
+<div class="block-sample">
+  <Fragment set:html={displayAnchorPointerAndListMenu} />
+  <Code code={displayAnchorPointerAndListMenu} lang="html" mark="popper popper--hover" mark={["popper--pointer", "popper--list"]} />
+</div>
+
+
+### Tooltip
+
+<div class="block-sample">
+  <Fragment set:html={displayAnchorTooltip} />
+  <Code code={displayAnchorTooltip} lang="html" mark="popper popper--hover" mark={["popper--focus", "popper--hover", "popper--tooltip"]} />
+</div>

@@ -1,0 +1,184 @@
+---
+title: "Level"
+description: "Komponen yang digunakan untuk memilih salah satu dari sejumlah pilihan, dan data dipilih dianggap mengikut sertakan data sebelumnya"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "INPUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="level">
+  <input type="radio" class="level__item badge" name="level1" data-state-handler aria-label="Data 1" checked>
+  <input type="radio" class="level__item badge" name="level1" data-state-handler aria-label="Data 2">
+  <input type="radio" class="level__item badge" name="level1" data-state-handler aria-label="Data 3">
+  <input type="radio" class="level__item badge" name="level1" data-state-handler aria-label="Data 4">
+  <input type="radio" class="level__item badge" name="level1" data-state-handler aria-label="Data 5">
+</div>
+`;
+
+export const displayBasic2 = `
+<div class="level">
+  <label class="level__item badge">
+    <input type="radio" name="level2" data-state-handler checked>
+    Data 1
+  </label>
+  <label class="level__item badge">
+    <input type="radio" name="level2" data-state-handler>
+    Data 2
+  </label>
+  <label class="level__item badge">
+    <input type="radio" name="level2" data-state-handler>
+    Data 3
+  </label>
+  <label class="level__item badge">
+    <input type="radio" name="level2" data-state-handler>
+    Data 4
+  </label>
+  <label class="level__item badge">
+    <input type="radio" name="level2" data-state-handler>
+    Data 5
+  </label>
+</div>
+`;
+
+export const displayRating = `
+<div class="level level--rating">
+  <input type="radio" class="level__item" name="rating1" data-state-handler="" checked>
+  <input type="radio" class="level__item" name="rating1" data-state-handler="">
+  <input type="radio" class="level__item" name="rating1" data-state-handler="">
+  <input type="radio" class="level__item" name="rating1" data-state-handler="">
+  <input type="radio" class="level__item" name="rating1" data-state-handler="">
+</div>
+`;
+
+export const displayLevelBenefit = `
+<div class="level">
+  <div class="level__item">
+    <label class="badge">
+      <input type="radio" name="levelBenefit" data-state-handler checked>
+      Level 1
+    </label>
+    <table class="table-bordered">
+      <tbody>
+        <tr>
+          <th>Health</th>
+          <th>100</th>
+        </tr>
+        <tr>
+          <th>Stamina</th>
+          <th>80</th>
+        </tr>
+        <tr>
+          <th>Strength</th>
+          <th>99</th>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="level__item">
+    <label class="badge">
+      <input type="radio" name="levelBenefit" data-state-handler>
+      Level 2 (+ Level 1)
+    </label>
+    <table class="table-bordered">
+      <tbody>
+        <tr>
+          <th>Weapons</th>
+          <th>Sword</th>
+        </tr>
+        <tr>
+          <th>Potion</th>
+          <th>Health potion +1, mana potion +3</th>
+        </tr>
+        <tr>
+          <th>Attire</th>
+          <th>Begginner attire</th>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="level__item">
+    <label class="badge">
+      <input type="radio" name="levelBenefit" data-state-handler>
+      Level 3 (+ Level 2)
+    </label>
+    <table class="table-bordered">
+      <tbody>
+        <tr>
+          <th>Stamina</th>
+          <th>+40</th>
+        </tr>
+        <tr>
+          <th>Strength</th>
+          <th>+30</th>
+        </tr>
+        <tr>
+          <th>Weapons</th>
+          <th>Bow, short sword</th>
+        </tr>
+        <tr>
+          <th>Attire</th>
+          <th>GLoves, adventure boots, shoulder armor</th>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--level--gap` | .25rem |
+    | `--level__item--transition` | filter calc(150ms * sibling-index()) ease-in-out |
+    | `--level__item--data-state-handler-not-checked-filter` | opacity(0.5) grayscale(.5) |
+    | `--level--rating-background-color` | var(--accent-color) |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" />
+</div>
+
+
+## Rating
+
+<div class="block-sample">
+  <Fragment set:html={displayRating} />
+  <Code code={displayRating} lang="html" />
+</div>
+
+
+## Menginspirasi
+
+<div class="block-sample">
+  <div class="overflow-auto">
+    <Fragment set:html={displayLevelBenefit} />
+  </div>
+  <Code code={displayLevelBenefit} lang="html" />
+</div>

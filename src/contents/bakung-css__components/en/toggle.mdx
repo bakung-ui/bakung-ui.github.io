@@ -1,0 +1,218 @@
+---
+title: "Toggle"
+description: "A component configured to assume a specific value or no value (on-off), or to take on two distinct values, with changes in value indicated by a change in the position of an indicator"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "INPUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<input type="checkbox" data-toggle-handler-off-on class="toggle" value="flight-on"> Mode terbang
+`;
+
+export const displayBasic2 = `
+<span class="toggle">
+  <input type="checkbox" data-toggle-handler-off-on name="flight-mode" value="true">
+</span>
+Flight mode
+`;
+
+export const displayBasic3 = `
+<div class="toggle-container">
+  <fieldset class="toggle">
+    <input type="checkbox" data-toggle-handler-off-on name="flight-mode" value="true">
+  </fieldset>
+  Flight mode
+</div>
+`;
+
+export const displayBasic4 = `
+<div class="toggle-container">
+  <fieldset class="toggle">
+    <input type="radio" data-toggle-handler-off name="flight-mode" value="false" checked>
+    <input type="radio" data-toggle-handler-on name="flight-mode" value="true">
+  </fieldset>
+  Flight mode
+</div>
+`;
+
+export const displayVertical = `
+<div class="toggle-container">
+  <fieldset class="toggle toggle--vertical">
+    <input type="radio" data-toggle-handler-off name="toggle-vertical" value="false" checked>
+    <input type="radio" data-toggle-handler-on name="toggle-vertical" value="true">
+  </fieldset>
+</div>
+`;
+
+export const displayMutual = `
+Dominant hand:
+<div class="toggle-container">
+  Left
+  <fieldset class="toggle toggle--mutual">
+    <input type="radio" data-toggle-handler-off name="toggle-mutual" value="left" checked>
+    <input type="radio" data-toggle-handler-on name="toggle-mutual" value="right">
+  </fieldset>
+  Right
+</div>
+`;
+
+export const displayVisibility = `
+<div class="toggle-container">
+  <fieldset class="toggle">
+    <input type="radio" data-toggle-handler-off name="toggle-visibility" value="false" checked>
+    <input type="radio" data-toggle-handler-on name="toggle-visibility" value="true">
+  </fieldset>
+  <span class="active-invisible">False</span>
+  <span class="active-visible">True</span>
+</div>
+`;
+
+export const displayStyled1 = `
+<div class="toggle-container" style="--toggle__path--height: .25rem;">
+  <fieldset class="toggle toggle--vertical">
+    <input type="radio" data-toggle-handler-off name="toggle-style1" value="false" checked>
+    <input type="radio" data-toggle-handler-on name="toggle-style1" value="true">
+  </fieldset>
+  <span class="active-invisible">False</span>
+  <span class="active-visible">True</span>
+</div>
+`;
+
+export const displayStyled2 = `
+<div class="toggle-container" style="--toggle--width: 2.5rem; --toggle__indicator--dimension: 1.5rem; --toggle__path--height: calc(1.5rem + 4px); --toggle__path--width: calc(100% + 4px); --toggle__path--border-radius: calc(1.5rem + 4px);">
+  <fieldset class="toggle">
+    <span class="visual-indicator">
+      <span class="active-visible txt-white">On</span>
+      <span class="active-invisible">Off</span>
+    </span>
+    <input type="checkbox" data-toggle-handler-off-on value="on-off">
+  </fieldset>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `toggle-container` | component class |
+    | `toggle` | an element with this class acts as a wrapper and provides the control layout interface |
+    | `visual-indicator` | an element with this class is optional and serves as an alternative to the default indicator with fixed, immutable content |
+    | `[data-toggle-handler-off-on]` | an input element with this attribute is used when handling single-option selection |
+    | `[data-toggle-handler-off]` | an input element with this attribute manages the 'off' state value and is used alongside input elements with the `[data-toggle-handler-on]` attribute |
+    | `[data-toggle-handler-on]` | an input element with this attribute manages the 'on' state value and is used alongside input elements with the `[data-toggle-handler-off]` attribute  |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `toggle--mutual` | visually indicates that all available options share an equivalent value or hierarchy level |
+    | `toggle--vertical` | applies a vertical layout orientation |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--toggle-container--gap` | .25em |
+    | `--toggle--selected-focus-outline` | var(--controls--focus-outline-accent) |
+    | `--toggle--selected_-indicator-background` | var(--accent-color) |
+    | `--toggle--width` | 1.5em |
+    | `--toggle__indicator--dimension` | .75em |
+    | `--toggle__path--height` | .5em |
+    | `--toggle__path--width` | 100% |
+    | `--toggle__path--translate` | unset |
+    | `--toggle__path--border-radius` | 1em |
+    | `--toggle--vertical--margin` | 0 1rem |
+  </div>
+</details>
+
+
+## Basic usage
+
+The toggle component serves as an alternative to `<input [type="checkbox"]>`. When two distinct values are required—such as an initial state (off) versus an active state (on)—use `<input [type="radio"]>` elements instead.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" mark='input type="checkbox" data-toggle-handler-off-on class="toggle"' />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" mark={['toggle', 'input type="checkbox" data-toggle-handler-off-on']} />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic3} />
+  <Code code={displayBasic3} lang="html" mark={['toggle-container', 'toggle', 'input type="checkbox" data-toggle-handler-off-on']} />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic4} />
+  <Code code={displayBasic4} lang="html" mark={['toggle-container', 'toggle', 'input type="radio"', 'data-toggle-handler-off', 'data-toggle-handler-on']} />
+</div>
+
+
+## Vertical Layout
+
+<div class="block-sample">
+  <Fragment set:html={displayVertical} />
+  <Code code={displayVertical} lang="html" mark='toggle--vertical' />
+</div>
+
+
+## Equivalent value Options
+
+<div class="block-sample">
+  <Fragment set:html={displayMutual} />
+  <Code code={displayMutual} lang="html" mark='toggle--mutual' />
+</div>
+
+
+## Element Visibility
+
+<div class="block-sample">
+  <Fragment set:html={displayVisibility} />
+  <Code code={displayVisibility} lang="html" mark={['active-invisible', 'active-visible']} />
+</div>
+
+
+## Inspiring
+
+
+### Slender appearance
+
+<div class="block-sample">
+  <Fragment set:html={displayStyled1} />
+  <Code code={displayStyled1} lang="html" mark='style' />
+</div>
+
+
+### Large sized with text inside the indicator
+
+<div class="block-sample">
+  <Fragment set:html={displayStyled2} />
+  <Code code={displayStyled2} lang="html" mark='style' />
+</div>

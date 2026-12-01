@@ -1,0 +1,39 @@
+---
+import { getLangFromUrl, useTranslations, getLocalizedUrl } from "../i18n/utils";
+
+const currentPath = Astro.url.pathname;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const localizedUrl = getLocalizedUrl(lang);
+
+const { href, text, strictCurrent } = Astro.props;
+
+let localedUrl = localizedUrl(href);
+let isCurrent = false;
+
+// ex: /id/bakung-css/components/accordions/ => ['id', 'bakung-css', 'components', 'accordions']
+let tempCurrentPath = currentPath.slice(1, -1).split("/");
+// ex: bakung-css/customization/ => ['bakung-css', 'customization']
+let tempHref = href.slice(0, -1).split("/");
+
+let ttlRestArr = 0;
+let translatedHref = "";
+
+if (currentPath == localedUrl) {
+  isCurrent = true;
+}
+else if ((href == "bakung-css/utilities/" || href == "bakung-css/utilities/all/") && (currentPath == localizedUrl("bakung-css/utilities/") || currentPath == (localizedUrl("bakung-css/utilities/") + "all/")) ) {
+  isCurrent = true;
+}
+else {
+  localedUrl = localizedUrl(tempHref.slice(0, 2).join("/") + "/");
+  
+  if(tempHref.length > 2)
+    localedUrl += tempHref.slice(((tempHref.length - 2) * -1)).join("/") + "/";
+  
+  if(currentPath == localedUrl)
+    isCurrent = true;
+}
+---
+
+<a class:list={[{ 'active-url': isCurrent }]}  href={localedUrl}>{t(text)}</a>

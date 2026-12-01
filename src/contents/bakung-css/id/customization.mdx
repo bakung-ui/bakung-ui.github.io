@@ -1,0 +1,128 @@
+---
+title: "Kustomisasi"
+description: "Penyesuaian pustaka dan langkah-langkah disarankan, baik penyesuaian sekedar mengganti nilai-nilai variabel tersedia tanpa menyentuh berkas pustaka, atau langsung dilakukan perubahan diberkasnya."
+image:
+    url: ""
+    alt: ""
+postId: ""
+---
+
+
+# Kustomisasi
+___
+
+
+## Lingkup aturan
+
+```css
+body {
+  color: green;
+}
+
+h2 {
+  color: red;
+}
+
+fieldset h2 {
+  color: blue;
+}
+```
+
+Cara kerja penggunaan variabel sama seperti aturan css, memiliki lingkup umum atau lingkup khusus, seperti contoh sebelumnya, contoh berikut ini akan menghasilkan tampilan yang sama dengan contoh pertama.
+
+```css
+body {
+  --font-color: green;
+  --h--color: red;
+}
+
+fieldset h2 {
+  --h--color: blue;
+}
+```
+
+Selain menaruh variabel yang bersifat umum di dalam elemen `<body>` juga dapat ditaruh didalam `:root`, lebih dianjurkan untuk menaruh disini jika variabelnya bersifat menyeluruh.
+
+```css
+:root {
+  --font-color: green;
+  --h--color: red;
+}
+```
+
+
+## Memulai penyesuaian
+
+Perlu diingat [miniMAX.css](https://github.com/bakung-ui/minimax.css) adalah pondasi dasar Bakung.css, jadi kamu mungkin perlu melakukan penyesuaian `minimax/css/_styles.css`, khususnya `minimax/css/_variables.css`.
+
+
+### Perubahan ringan
+
+Jika kamu tidak mengetahui atau lupa tentang tipe-tipe berkas sebaiknya kembali membaca [**Tipe-tipe berkas**](/id/bakung-css/memulai/#tipe-tipe-berkas), untuk mengetahui berkas mana yang terbaik untuk digunakan pada projekmu.
+
+Untuk perubahan kecil seperti sekedar mengganti warna, font untuk elemen `button`, penggunaan berkas pustaka `dist/bakung.min.css` sudah tepat, dan penulisan nilai variabel baru bisa kamu taruh langsung didalam berkas html didalam elemen `<head>` atau ditaruh diberkas terpisah kemudian dikaitkan seperti berkas pustaka lainnya, sebagai contoh:
+
+```html
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Montserrat:wght@100..900&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bakung-ui/bakung.css@26.3.0/dist/bakung.min.css">
+    <link rel="stylesheet" href="/public/my-custom-style.min.css">
+
+    <style>
+    :root {
+      <!--
+      Semua variabel dengan nilai barunya, ditulis disini
+      -->
+    }
+    </style>
+  </head>
+  <body>
+  </body>
+</html>
+```
+
+Jika kamu ingin menulis ulang semua nilai variabel, gunakan berkas `dist/bakung-lite.min.css` atau `dist/bakung-lite-utils.min.css` yang tidak menyertakan berkas yang berisi variable-variabel.
+
+
+### Mengganti di sumbernya
+
+Untuk perubahan secara tetap, langsung ubah isi berkas-berkas yang berada didalam folder `css/`, tetapi jika ingin mudah mengelola perubahan apa saja yang dilakukan, sebaiknya variabel-variabel dan aturan css yang kamu lakukan dibuat di berkas berbeda, kemudian pastikan tulis lokasi berkas tambahan yang kamu buat pada berkas `css/index.css`, contoh:
+
+```css
+@charset "UTF-8";
+
+@layer base, ui;
+
+@import "@bakung-ui/minimax.css/css/_variables.css";
+@import "./_variables.css";
+@import "./my-variables.css";
+@import "@bakung-ui/minimax.css/css/_styles.css";
+@import "./_components.css";
+@import "./_helpers.css";
+@import "./_icons.css";
+@import "./_utilities.css";
+@import "./my-styles.css";
+```
+
+Ketika sudah selesai melakukan penambahan atau perubahan, ketik dan jalankan diterminal, perintah:
+
+```sh
+npm run build
+```
+
+Kamu tidak perlu khawatir akan ada variabel dan aturan yang ditulis ulang lebih dari 1, karena setelah kamu menjalankan perintah tadi, [PostCSS <span be-icon="external-link"></span>](https://postcss.org) mengeliminasi aturan yang sama dengan membuat aturan terakhir menjadi sah dan menghapus aturan sebelumnya.
+
+
+## Tips perubahan
+
+Jika ingin melakukan perubahan dan bingung harus memulai dari mana, coba saja lakukan langkah-langkah, seperti:
+
+* Awali dengan pemilihan jenis font utama yang akan digunakan, `--font-family` dan atribut terkait.
+* Pilih 3 warna dasar, warna aksen `--accent-color`, warna font `--font-color`, dan untuk warna halaman (latar belakang)`--background-color`.
+* Tentukan nilai jarak antar elemen dengan mengisi nilai variabel `--space-level-block-element` dan `--space-level-container`, pastikan variabel terakhir memiliki nilai yang lebih besar, atau setidaknya sama besar.
+
+Dari perubahan yang disarankan diatas sudah terlihat jelas karakteristik tampilan yang diinginkan, berikutnya lihat isi berkas `css/_variables.css`, lakukan penyesuaian nilai-nilai variabel dari deret variabel teratas hingga kebawah, didalam berkas tersebut juga diselipkan informasi seperti dimana variabel itu digunakan, dan jangan lupa gunakan fitur pencarian untuk melihat dimana saja variabel itu digunakan.

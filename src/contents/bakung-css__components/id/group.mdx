@@ -1,0 +1,163 @@
+---
+title: "Group"
+description: "Digunakan untuk mengelompokkan elemen dan komponen menjadi sebuah tampilan bahkan komponen baru"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "CONTAINER / LAYOUT"
+
+
+en-title: "Group"
+en-description: "Used to group elements and components into a view or even a new component"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="group">
+  <span>I'm label</span>
+  <input type="text" placeholder="I'm input">
+  <button>I am Button</button>
+</div>
+`;
+
+export const displayBasic2 = `
+<div class="group">
+  <span class="group__label">I'm label</span>
+  <input class="group__input" type="text" placeholder="I'm input">
+  <button class="group__action">I am Button</button>
+</div>
+`;
+
+export const displayInheritProperties = `
+<div class="group-vertical group--border group--border-radius" style="border-width: 3px; border-radius: .75rem; display: inline-flex;">
+  <button class="btn btn--normal">I am a button</button>
+  <button class="btn btn--important">I am too</button>
+  <button class="btn btn--critical">I am three</button>
+</div>
+`;
+
+export const displayControlsBorder = `
+<div class="group group--controls-border">
+  <span class="group__label">I'm label</span>
+  <input class="group__input" type="text" placeholder="I'm input">
+  <button class="group__action btn btn--normal">I am Button</button>
+</div>
+`;
+
+export const displayButtonsBorder = `
+<div class="group group--buttons-border">
+  <span class="group__label">I'm label</span>
+  <input class="group__input" type="text" placeholder="I'm input">
+  <button class="group__action btn btn--normal">I am Button</button>
+</div>
+`;
+
+export const displayGroupInGroup = `
+<div class="group" style="gap:.50rem;">
+  <button class="">Prev</button>
+  <div class="group group--buttons-border">
+    <button class="group__action">1</button>
+    <button class="group__action">2</button>
+    <button class="group__action">3</button>
+    <span class="group__action">...</span>
+    <button class="group__action">8</button>
+    <button class="group__action">9</button>
+    <button class="group__action">10</button>
+  </div>
+  <button class="">Next</button>
+</div>
+`;
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `group` | kelas komponen |
+    | `group-vertical` | elemen pengganti `group` mengelompokkan sub elemen secara tegak |
+    | `group__label` | elemen dengan kelas ini digunakan sebagai label |
+    | `group__input` | elemen dengan kelas ini digunakan sebagai input |
+    | `group__action` | elemen dengan kelas ini digunakan sebagai tombol aksi |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `group--border` | membuat sub elemen mewarisi nilai-nilai properti garis batas elemen induk |
+    | `group--border-radius` | membuat sub elemen pertama dan terakhir mewarisi nilai `border-radius` elemen induk |
+    | `group--controls-border` | seperti gabungan kelas `group--border` dan `group--border-radius`, tetapi berdasar nilai dari variabel-variabel `var(--controls--border-*)` |
+    | `group--buttons-border` | seperti gabungan kelas `group--border` dan `group--border-radius`, tetapi berdasar nilai dari variabel-variabel `var(--btn--border-*)` |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--group__label--padding` | .125em .5em .375em |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" mark="group-vertical" />
+</div>
+
+
+## "group--border" dan "group--border-radius"
+
+Tambahkan kelas `group--border` untuk dapat mengatur warna-pembatas, ukuran-pembatas, tebal-pembatas, dan kelas `group--border-radius` untuk properti `border-radius`, kedua kelas ini membuat nilai properti terkait diinduk akan diwariskan ke sub-elemennya.
+
+<div class="block-sample">
+  <Fragment set:html={displayInheritProperties} />
+  <Code code={displayInheritProperties} lang="html" mark={["group--border", "group--border-radius", 'style="border-width: 3px; border-radius: .75rem; display: inline-flex;']} />
+</div>
+
+
+## Pembatas "controls"
+
+<div class="block-sample">
+  <Fragment set:html={displayControlsBorder} />
+  <Code code={displayControlsBorder} lang="html" mark="group--controls-border" />
+</div>
+
+
+## Pembatas "button"
+
+<div class="block-sample">
+  <Fragment set:html={displayButtonsBorder} />
+  <Code code={displayButtonsBorder} lang="html" mark="group--buttons-border" />
+</div>
+
+
+## Group dalam group
+
+<div class="block-sample">
+  <Fragment set:html={displayGroupInGroup} />
+  <Code code={displayGroupInGroup} lang="html" />
+</div>

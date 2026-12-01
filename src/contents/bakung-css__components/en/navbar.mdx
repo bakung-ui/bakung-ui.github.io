@@ -1,0 +1,502 @@
+---
+title: "Navbar (+ Breadcrumb)"
+description: "A horizontal navigation component with sub-menus, used to navigate between addresses under the same or different domains"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "MENU"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<nav class="navbar">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <ul class="nav">
+    <li class="nav__item">
+        <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <span class="visual-indicator" be-icon="chevron"></span>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item-line"></li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <input type="checkbox" data-toggle-nav-handler>
+      <label>menu item 3</label>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 3-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 3-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <label>
+        <input type="checkbox" data-toggle-nav-handler>
+        menu item 4
+      </label>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 4-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 4-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 5</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 5-1</a>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 5-1-1</a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 5-2</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayBasicVertical = `
+<div style="background: #eceff1; width: 200px;">
+  <nav class="navbar navbar--vertical">
+    <div class="navbar__brand">
+      <a href="#link">Brand</a>
+    </div>
+    <ul class="nav">
+      <li class="nav__item">
+          <a href="#link">menu item 1</a>
+      </li>
+      <li class="nav__item">
+          <a href="#link">menu item 2</a>
+          <span class="visual-indicator" be-icon="chevron"></span>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 2-1</a>
+            </li>
+          </ul>
+      </li>
+      <li class="nav__item">
+          <a href="#link">menu item 3</a>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 3-1</a>
+            </li>
+          </ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+`;
+
+export const displayCompact = `
+<nav class="navbar navbar--compact">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <label for="navbar-compact-toggle" class="navbar__toggle btn btn--icon">
+    <input type="checkbox" id="navbar-compact-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </label>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayCompactExpand = `
+<nav class="navbar navbar--compact-expand">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <label for="navbar-toggle" class="navbar__toggle btn btn--icon">
+    <input type="checkbox" id="navbar-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </label>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 1-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 1-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <input type="checkbox" data-toggle-nav-handler>
+      <label>menu item 2</label>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <label>
+        <input type="checkbox" data-toggle-nav-handler>
+        menu item 3
+      </label>
+      <span class="visual-indicator" be-icon="chevron"></span>
+      <ul class="nav">
+        <li class="nav__item">
+          <label>
+            <input type="checkbox" data-toggle-nav-handler>
+            menu item 3-1
+          </label>
+          <span class="visual-indicator" be-icon="chevron"></span>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 3-1-1</a>
+            </li>
+            <li class="nav__item">
+              <a href="#link">menu item 3-1-2</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 4</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <i be-icon="circle"></i> <a href="#link">menu item 4-1</a>
+        </li>
+        <li class="nav__item">
+          <i be-icon="rectangle"></i> <a href="#link">menu item 4-2</a>
+          <ul class="nav">
+            <li class="nav__item">
+              <i be-icon="triangle"></i> <a href="#link">menu item 4-2-1</a>
+            </li>
+            <li class="nav__item">
+              <i be-icon="i"></i> <a href="#link">menu item 4-2-2</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayVsmCompact = `
+<nav class="navbar vsm-navbar--compact">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <label for="vsm-navbar-compact-toggle" class="navbar__toggle btn btn--icon">
+    <input type="checkbox" id="vsm-navbar-compact-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </label>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayDataNavbarExpanded = `
+<nav class="navbar navbar--compact-expand" data-navbar-expanded="true">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <button class="navbar__toggle btn--icon">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </button>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayAriaExpanded = `
+<nav class="navbar navbar--compact-expand">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <button class="navbar__toggle btn--icon">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </button>
+  <ul class="nav" aria-expanded="true">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayBreadcrumb = `
+<nav class="navbar navbar--breadcrumb">
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item-line"></li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-3</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `navbar` | component class |
+    | `navbar__brand` | elements with this class are usually used as containers for logos or brands displayed as the primary item among other menu items |
+    | `nav` | container class for menu items. |
+    | `nav__item` | a class applied to individual menu item elements |
+    | `nav__item-line` | a class applied to elements that render a divider line between menu items |
+    | `visual-indicator` | elements with this class serve as an alternative indicator for toggling sub-menus |
+    | `navbar__toggle` | elements with this class are usually used as controls for toggling the `navbar`. |
+    | `[data-toggle-navbar-handler]` | an attribute applied to `<input type="checkbox" />` elements to manage `navbar` toggle interactions |
+    | `[data-toggle-nav-handler]` | attribute for `<input type="checkbox" />` elements, used as an alternative to `:hover` or `:focus` interactions that trigger sub-menu opening and closing |
+    |  |
+    | `active-visible` | makes elements with this class visible only when the `navbar` is in an active (open) state |
+    | `active-invisible` | makes elements with this class visible only when the `navbar` is in an inactive (closed) state |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `navbar--vertical` | changes the layout to vertical |
+    | `navbar--compact` | collapses the view, and when open, makes menu items float without affecting the layout of surrounding elements |
+    | `vmd-navbar--compact` | same as `navbar--compact`, but only when the browser width is no more than 1280px |
+    | `vsm-navbar--compact` | same as `navbar--compact`, but only when the browser width is no more than 816px |
+    | `navbar--compact-expand` | same as `navbar--compact`, but its nature is static, and its opening and closing affects surrounding elements |
+    | `vmd-navbar--compact-expand` | same as `navbar--compact-expand`, but only when the browser width is no more than 1280px |
+    | `vsm-navbar--compact-expand` | same as `navbar--compact-expand`, but only when the browser width is no more than 816px |
+    | `navbar--select-collapse` | makes the sub-menu open only when the `<input data-toggle-nav-handler>` element is selected |
+    |  |
+    | `navbar--breadcrumb` | provides a display variation for the `breadcrumb` |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Specific attributes, classes, and functions:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[data-navbar-expanded]` | add this attribute to the `navbar` component if you want to display `navbar--*compact` in an open position; make sure there is no `<input data-toggle-navbar-handler/>` |
+    | `[aria-expanded]` | add this attribute to the element with the `nav` class if you want to display `navbar--*compact` in an open position; make sure there is no `<input data-toggle-navbar-handler/>` |
+    | `[data-breadcrumb-divider]` | add this attribute to elements with the `navbar--breadcrumb` class and set its value with a specific character to replace the default separator character ( / ) |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--navbar__toggle--margin` | .25rem |
+    | `--navbar--items-padding` | .5rem 1rem |
+    | `--navbar_-visual-indicator--transform` | rotate(90deg) scaleX(1) |
+    | `--navbar_-visual-indicator--transition` | transform 350ms ease-in-out |
+    | `--navbar_-visual-indicator--interaction-transform` | rotate(90deg) scaleX(-1) |
+    |  |
+    | `--nav--background` | var(--background-color) |
+    | `--nav_-nav--border-radius` | .25rem |
+    | `--nav_-nav--filter` | var(--var-shadow-float--filter-alt-1) |
+    |  |
+    | `--nav__item--gap` | 0 1em |
+    | `--nav__item-line--border` | 0 solid var(--var-boundary--border-color) |
+    | `--nav__item_-indicator--color` | oklch(0.47 0.02 285.26) |
+    | `--nav__item_-indicator--margin` | auto 0 auto auto |
+    | `--nav__item--focus-background` | var(--controls--clickable-background-color) |
+    | `--nav__item--focus-border-radius` | .25rem |
+    | `--nav__item--focus-inset` | .25rem |
+    | `--nav__item--focus-height` | calc(1em * 1.5 + .5em) |
+    | `--nav__item--focus-width` | calc(100% - .5em) |
+    |  |
+    | `--navbar--compact_-nav-border-radius` | 0 0 .25em .25em |
+    | `--navbar--compact_-nav_-nav-margin` | 0 -1rem -.5rem 0 |
+    |  |
+    | `--navbar--vertical_-visual-indicator-transform` | scaleX(1) |
+    | `--navbar--vertical_-visual-indicator-interaction-transform` | scaleX(-1) |
+    |  |
+    | `--navbar--breadcrumb-divider` | attr(data-breadcrumb-divider, '/') |
+    | `--navbar--breadcrumb-divider-color` | var(--var-font-color-alt-2) |
+    | `--navbar--breadcrumb-divider-inset` | auto auto auto -.65em |
+    | `--navbar--breadcrumb-gap` | .5em 1em |
+    | `--navbar--breadcrumb_-top-nav__item-padding` | .125em .5em .25em |
+    | `--navbar--breadcrumb_-top-nav__item-focus-background` | var(--nav__item--focus-background) |
+    | `--navbar--breadcrumb_-top-nav__item-focus-height` | calc(1em * 1.5) |
+    | `--navbar--breadcrumb_-top-nav__item-focus-width` | calc(100% - .5em) |
+  </div>
+</details>
+
+
+## Navbar
+
+
+### Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+  <Code code={displayBasic} lang="html" />
+</div>
+
+
+### Vertical layout
+
+Make sure to adjust the width of the component to achieve the desired display.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasicVertical} />
+  <Code code={displayBasicVertical} lang="html" mark={["navbar--vertical", "width"]} />
+</div>
+
+
+### Compact floating layout
+
+<div class="block-sample">
+  <Fragment set:html={displayCompact} />
+  <Code code={displayCompact} lang="html" mark="navbar--compact" />
+</div>
+
+
+### Compact-expanding layout
+
+<div class="block-sample">
+  <Fragment set:html={displayCompactExpand} />
+  <Code code={displayCompactExpand} lang="html" mark="navbar--compact-expand" />
+</div>
+
+
+### Responsive layout based on browser viewport width
+
+Resize the browser from small to large, with a minimum width of at least `816px`.
+
+<div class="block-sample">
+  <Fragment set:html={displayVsmCompact} />
+  <Code code={displayVsmCompact} lang="html" mark="vsm-navbar--compact" />
+</div>
+
+
+### Using the attribute "[data-navbar-expanded='true']" with JavaScript
+
+<div class="block-sample">
+  <Fragment set:html={displayDataNavbarExpanded} />
+  <Code code={displayDataNavbarExpanded} lang="html" mark='data-navbar-expanded="true"' />
+</div>
+
+
+### Using the attribute "[aria-expanded='true']" with JavaScript
+
+<div class="block-sample">
+  <Fragment set:html={displayAriaExpanded} />
+  <Code code={displayAriaExpanded} lang="html" mark='aria-expanded="true"' />
+</div>
+
+
+## Breadcrumb
+
+<div class="block-sample">
+  <Fragment set:html={displayBreadcrumb} />
+  <Code code={displayBreadcrumb} lang="html" mark="navbar--breadcrumb" />
+</div>

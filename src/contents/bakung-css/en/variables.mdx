@@ -1,0 +1,31 @@
+---
+title: "Exploring available variables and their default values"
+description: "Understanding the available variables simplifies customizing the library for each project"
+image:
+    url: ""
+    alt: ""
+postId: ""
+---
+import BakungCssVariables from "../bakung-css-variables.css?raw"
+import { Code } from 'astro-expressive-code/components';
+
+
+# Variables, Values, and Their Roles
+___
+
+Please keep in mind that [miniMAX.css](https://github.com/bakung-ui/minimax.css) is the basic foundation of Bakung.css, so you might need adjustments in its default variables as well, if you don't know them yet you can read [miniMAX.css variables](/en/minimax-css/variables/).
+
+## Naming Conventions
+
+The general variable format is `--{element}--{property}` (e.g., `--btn--font`), clearly indicating it holds the `font` value for a `button`. For states like `:focus`, it adapts to `--btn--focus-outline`.
+
+Some variables use property names without elements (e.g., `--font-color`) because they are shared across multiple elements.
+
+Following the same naming pattern, element names are excluded to target common element groups: `--space-level-container` defines spacing for containers like `form`, and `--controls--border-color` formats control elements such as `input`, `select`, and `textarea`.
+
+The final variable type uses the `--var-*` prefix; these are non-standard and may change or be removed, acting purely as reusable storage for other variables rather than direct element styling.
+
+
+## Variables and Their Values
+
+<Code code={BakungCssVariables} lang="html"/>

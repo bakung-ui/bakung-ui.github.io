@@ -1,0 +1,757 @@
+---
+title: "Cards"
+description: "Kelompok data yang ditampilkan dengan tata letak tertentu"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "COLLECTION"
+
+
+en-title: "Cards"
+en-description: "A group of datas displayed with a specific layout"
+---
+import { Code } from 'astro-expressive-code/components';
+import ToggleWiderDocumentationComponent from '../../../components/ToggleWiderDocumentation.astro';
+
+export const displayCard = `
+<article class="card">
+  <div class="card__media">
+    <img src="/assets/imagination.jpg" />
+  </div>
+  <header class="card__header">
+    <span class="header-7">
+      Some teks for title
+      <span class="subheader">
+        Some teks for its subheader
+      </span>
+    </span>
+  </header>
+  <div class="card__body">
+    <p>
+      Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+    </p>
+  </div>
+</article>
+`;
+
+export const codeCard = `
+<article class="card">
+  <div class="card__media">
+    <!-- Taruh media gambar, suara atau video disini -->
+  </div>
+  <header class="card__header">
+    <!-- Judul dan biasanya sub-judul -->
+  </header>
+  <div class="card__body">
+    <!-- Konten yang ingin ditampilkan -->
+  </div>
+</article>
+`;
+
+export const displayCards = `
+<div class="cards">
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/alexis-presa-OCvXQfLHHx0-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/christian-lue-NozWWLzEb0E-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title for second card
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/jean-carlo-emer-PPk5cX78qys-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+</div>
+`;
+
+export const codeCards = `
+<div class="cards">
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+</div>
+`;
+
+export const displayCardsCover = `
+<div class="cards cards--cover">
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/vasilis-karkalas-i8cDJOiIvTo-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/yilei-jerry-bao-_FzUZYliQ1M-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title for second card
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/christian-lue-NozWWLzEb0E-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+</div>
+`;
+
+export const codeCardsCover = `
+<div class="cards cards--cover">
+  <article class="card">
+    ...
+  </article>
+
+  <article class="card">
+    ...
+  </article>
+
+  <article class="card">
+    ...
+  </article>
+</div>
+`;
+
+export const displayCardsHorizontal = `
+<div class="cards cards--horizontal">
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/alexis-presa-OCvXQfLHHx0-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title for middle card
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+    <div class="card__media">
+      <img src="/assets/christian-lue-NozWWLzEb0E-unsplash.webp" />
+    </div>
+  </article>
+
+  <article class="card">
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+    <div class="card__media">
+      <img src="/assets/jean-carlo-emer-PPk5cX78qys-unsplash.webp" />
+    </div>
+  </article>
+</div>
+`;
+
+export const codeCardsHorizontal = `
+<div class="cards cards--horizontal">
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+
+  <article class="card">
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+  </article>
+
+  <article class="card">
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+  </article>
+</div>
+`;
+
+export const displayHorizontalScrollable = `
+<div class="cards cards--scrollable cards--horizontal-odd-even">
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/aaron-burden-XxvXRmsH860-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <small class="subheader">
+          Some teks for its subheader
+        </small>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>The quick brown fox jumps over the lazy dog.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/adam-kool-ndN00KmbJ1c-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <p class="subheader">
+          Some teks for its subheader
+        </p>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/dan-aragon-n20DUSVsUk8-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <p class="subheader">
+          Some teks for its subheader
+        </p>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/enrico-bet-IicyiaPYGGI-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        The quick brown fox jumps over the lazy dog
+        <p class="subheader">
+          Sphinx of black quartz, judge my vow
+        </p>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian, the acolyte sank to his knees before the towering monument.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/ishan-seefromthesky-CDgwSKg4Ues-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <small class="subheader">
+          Some teks for its subheader
+        </small>
+      </span>
+    </header>
+    <div class="card__body">
+      <p><code>card__media</code> shall on left.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/ishan-seefromthesky-rj8fMHNPXbg-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        The quick brown fox jumps over the lazy dog
+        <p class="subheader">
+          Some teks for its subheader
+        </p>
+      </span>
+    </header>
+    <div class="card__body">
+      <p><code>card__media</code> shall on right.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/jean-carlo-emer-PPk5cX78qys-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        The quick brown fox jumps over the lazy dog
+        <p class="subheader">
+          Some teks for its subheader
+        </p>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/luca-bravo-lWAOc0UuJ-A-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <small class="subheader">
+          Some teks for its subheader
+        </small>
+      </span>
+    </header>
+    <div class="card__body">
+      <p><code>card__media</code> shall on right.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/philipp-torres-LNYdZutqsi0-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Sphinx of black quartz, judge my vow.
+        <p class="subheader">
+          Deep within the subterranean sanctuary, where shadows pooled like liquid obsidian
+        </p>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        For a heartbeat, nothing happened. Then, a low frequency thrummed through the stone floor, vibrating in his chest.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/rodion-kutsaiev-Qdi8UvGd1Ww-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <p class="subheader">
+          Some teks for its subheader
+        </p>
+      </span>
+    </header>
+    <div class="card__body">
+      <p><code>card__media</code> shall on right.</p>
+    </div>
+  </article>
+</div>
+`;
+
+export const codeHorizontalScrollable = `
+<div class="cards cards--scrollable cards--horizontal-odd-even">
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <!-- Taruh media gambar, suara atau video disini -->
+    </div>
+    <header class="card__header">
+      <!-- Judul dan biasanya sub-judul -->
+    </header>
+    <div class="card__body">
+      <!-- Konten yang ingin ditampilkan -->
+    </div>
+  </article>
+</div>
+`;
+
+export const displayCardsFillWidth = `
+<div class="cards cards--auto-fit cards--media-sticks-to-border">
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/alexis-presa-OCvXQfLHHx0-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/christian-lue-NozWWLzEb0E-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title for second card
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card__media">
+      <img src="/assets/jean-carlo-emer-PPk5cX78qys-unsplash.webp" />
+    </div>
+    <header class="card__header">
+      <span class="header-7">
+        Some teks for title
+        <span class="subheader">
+          Some teks for its subheader
+        </span>
+      </span>
+    </header>
+    <div class="card__body">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </article>
+</div>
+`;
+
+export const codeCardsFillWidth = `
+<div class="cards cards--auto-fit cards--media-sticks-to-border">
+  <article class="card">
+    ...
+  </article>
+
+  <article class="card">
+    ...
+  </article>
+
+  <article class="card">
+    ...
+  </article>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+<ToggleWiderDocumentationComponent />
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `cards--cover` | membuat sub elemen `card__media` melingkupi semua area grid |
+    | `cards--horizontal` | mengubah tataletak menjadi mendatar |
+    | `cards--horizontal-odd-even` | mengubah tataletak menjadi mendatar dan membuat elemen `card__media` berada diawal atau diakhir elemen berdasar indeks ganjil-genap |
+    | `cards--scrollable` | mengubah tata letak elemen mendatar dan dapat digulung |
+    | `cards--media-sticks-to-border` | jika elemen `card__media` merupakan elemen pertama atau terakhir, elemennya akan menempel dengan pembatas (tidak berpengaruh untuk cards--cover) |
+    | `cards--auto-fit` | membuat penyesuaian lebar komponen `card` memenuhi lebar induk penampungnya, ini hanya berlaku selama komponen nya tidak lebih dari 3 |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--card--background` | var(--background-color) |
+    | `--card--border` | unset |
+    | `--card--border-width` | unset |
+    | `--card--border-radius` | var(--controls--border-radius) |
+    | `--card--filter` | var(--var-shadow-border--filter) |
+    | `--card--gap` | 1rem |
+    | `--card--padding` | 1em |
+    | `--card__media--first-child-margin-bottom` | .25em |
+    | |
+    | `--cards--gap` | 1rem 1.25rem |
+    | |
+    | `--cards--horizontal-gap` | 1.25rem |
+    | `--cards--horizontal_-card-gap` | 1rem 1.25rem |
+    | |
+    | `--cards--media-sticks-to-border_-card__media-first-child-margin` | calc(1em * -1)  calc(1em * -1) .25em |
+    | `--cards--media-sticks-to-border_-card__media-last-child-margin` | 0 calc(1em * -1) calc(1em * -1) |
+    | `--cards--media-sticks-to-border-cards-horizontal_-card__media-first-child-margin` | calc(1em * -1) -.5em calc(1em * -1) calc(1em * -1) |
+    | `--cards--media-sticks-to-border-cards-horizontal_-card__media-last-child-margin` | calc(1em * -1) calc(1em * -1) calc(1em * -1) -.5em |
+    | `--cards--media-sticks-to-border-cards-horizontal_-card-even_-card__media-margin` | calc(1em * -1) calc(1em * -1) calc(1em * -1) -.5em |
+    | `--cards--media-sticks-to-border-cards-horizontal_-card__media-els-before-margin` | 0 .5em 0 0 |
+    | `--cards--media-sticks-to-border-cards-horizontal_-card__media-els-after-margin` | 0 0 0 .5em |
+  </div>
+</details>
+
+
+## Penggunaan dasar "card"
+
+Komponen `card` digunakan untuk menampilkan satu kelompok jenis data yang sama, dengan memanfaatkan fungsi grid untuk memberikan tata letak tampilan 3 baris dan 1 kolom.
+
+<div class="block-sample">
+  <Fragment set:html={displayCard} />
+  <Code code={codeCard} lang="html" mark={["card", "card__media", "card__header", "card__body"]}/>
+</div>
+
+
+## Memaksimalkan dengan "cards"
+
+Kemampuan `card` akan terlihat jika ada lebih dari 1 komponen dibawah induk penampung dengan kelas `cards`, tata letak, ukuran dan jarak, semuanya dibuat seragam.
+
+`cards` menampilkan sub elemennya secara mendatar, dan jika total lebar sub komponen-komponennya beserta jarak kosong diantaranya tidak cukup ditampilkan dalam satu baris, maka sub komponen yang tidak muat akan ditampilkan di baris baru, begitu seterusnya.
+
+<div class="block-sample">
+  <Fragment set:html={displayCards} />
+  <Code code={codeCards} lang="html" mark="cards" />
+</div>
+
+
+## Variasi tampilan "cards--cover"
+
+Untuk menampilkan dengan media melingkup keseluruhan area tambahkan kelas `cards--cover`.
+
+<div class="block-sample">
+  <Fragment set:html={displayCardsCover} />
+  <Code code={codeCardsCover} lang="html" mark="cards--cover" />
+</div>
+
+
+## Variasi tampilan "cards--horizontal"
+
+Untuk mendapatkan tata letak mendatar tambahkan kelas `cards--horizontal`.
+
+<div class="block-sample">
+  <Fragment set:html={displayCardsHorizontal} />
+  <Code code={codeCardsHorizontal} lang="html" mark="cards--horizontal" />
+</div>
+
+
+## Variasi tampilan "cards--scrollable"
+
+Untuk ditampilkan dengan menggulung layar secara mendatar (tidak membuat baris baru), tambahkan kelas `cards--scrollable`.
+
+Tidak perlu secara manual untuk membuat variasi tampilan letak elemen `card__media` diawal atau diakhir elemen, cukup tambahkan kelas `cards--horizontal-odd-even` akan dibuat variasi tampilan berdasar indeksnya ganjil-genap.
+
+<div class="block-sample">
+  <Fragment set:html={displayHorizontalScrollable} />
+  <Code code={codeHorizontalScrollable} lang="html" mark={["cards--horizontal-odd-even", "cards--scrollable"]} />
+</div>
+
+
+## Mengisi lebar induk penampung dan meniadakan ruang kosong untuk tampilan media dengan pembatas terluar
+
+`cards--auto-fit` membuat lebar komponen `card` memenuhi lebar induk penampungnya, ini hanya berlaku selama komponen nya tidak lebih dari 3.
+
+`cards--media-sticks-to-border` membuat meniadakan jarak `card__media` dengan pembatas terluar.
+
+<div class="block-sample">
+  <Fragment set:html={displayCardsFillWidth} />
+  <Code code={codeCardsFillWidth} lang="html" mark={["cards--auto-fit", "cards--media-sticks-to-border"]} />
+</div>

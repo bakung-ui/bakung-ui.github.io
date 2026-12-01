@@ -1,0 +1,548 @@
+---
+title: "Utility classes"
+description: "Collection of utility classes"
+image:
+    url: ""
+    alt: ""
+---
+import { Code } from "astro-expressive-code/components";
+
+
+
+{/* #########################
+START OF DOCUMENTATION
+######################### */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Dimension
+
+
+### Auto size
+
+| Class | Description |
+| --- | --- |
+| `textarea-autogrow` |  |
+
+
+### Aspect ratio
+
+Adjusting the size (dimensions) of an element.
+
+| Class | Description |
+| --- | --- |
+| `aspect-widescreen` |  |
+| `aspect-standar` |  |
+| `aspect-vertical` |  |
+| `aspect-square` |  |
+| `aspect-photo-horizontal` |  |
+| `aspect-photo-vertical` |  |
+| `aspect-cinematic` |  |
+
+
+### Image (+ Picture)
+
+| Class | Description |
+| --- | --- |
+| `img-fluid` |  |
+| `img-thumbnail` |  |
+| `img-fit-cover` |  |
+| `img-fit-contain` |  |
+| `img-fit-fill` |  |
+
+
+### Video
+
+| Class | Description |
+| --- | --- |
+| `video-fluid` |  |
+| `video-scale-4-3` |  |
+| `video-scale-1-1` |  |
+
+
+### Text Containers
+
+Restricts the maximum width of text containers based on optimal reading length per line, utilizing root character (`rch`) units.
+
+| Class | Description |
+| --- | --- |
+| `container-txt-max` | restricts line length to a maximum of 80 characters |
+| `container-txt-mid` | restricts line length to a maximum of 65 characters |
+| `container-txt-min` | restricts line length to a maximum of 50 characters |
+
+
+## Displays
+
+
+### Displays
+
+
+#### Mode
+
+Set `display` value.
+
+| Class | Description |
+| --- | --- |
+| `block` |  |
+| `inline` |  |
+| `inline-block` |  |
+| `inline-flex` |  |
+| `inline-grid` |  |
+
+
+#### Flex
+
+| Class | Description |
+| --- | --- |
+| `flex-row` |  |
+| `flex-row-reverse` |  |
+| `flex-column` |  |
+| `flex-column-reverse` |  |
+| `flex-wrap` |  |
+| `flex-wrap-reverse` |  |
+| `flex-nowrap` |  |
+| `flex-childs-auto` |  |
+| `flex-grow-none` |  |
+| `flex-shrink-none` |  |
+
+
+#### Alignment
+
+| Class | Description |
+| --- | --- |
+| `align-content-center` |  |
+| `align-content-flex-start` |  |
+| `align-content-flex-end` |  |
+| `align-content-stretch` |  |
+| `align-items-center` |  |
+| `align-items-flex-start` |  |
+| `align-items-flex-end` |  |
+| `align-items-stretch` |  |
+| `align-self-center` |  |
+| `align-self-flex-start` |  |
+| `align-self-flex-end` |  |
+| `align-self-stretch` |  |
+
+
+### Overflow
+
+| Class | Description |
+| --- | --- |
+| `overflow-auto` |  |
+| `overflow-clip` |  |
+| `overflow-hidden` |  |
+| `overflow-y-auto` |  |
+
+
+### Clearfix
+
+| Class | Description |
+| --- | --- |
+| `clearfix` |  |
+
+
+### Positions
+
+
+### Float-*
+
+| Class | Description |
+| --- | --- |
+| `float-start` |  |
+| `float-end` |  |
+| `float-center` |  |
+
+
+### Position-*
+
+| Class | Description |
+| --- | --- |
+| `position-relative` |  |
+| `position-absolute` |  |
+| `position-fixed` |  |
+| `position-sticky` |  |
+
+
+#### Location
+
+| Class | Description |
+| --- | --- |
+| `top` |  |
+| `right` |  |
+| `bottom` |  |
+| `left` |  |
+| `mid-horizontal` |  |
+| `mid-vertical` |  |
+
+
+### Spaces
+
+
+#### Gap
+
+| Class | Description |
+| --- | --- |
+| `gap-unset` |  |
+| `gap-.25` |  |
+| `gap-.50` |  |
+| `gap-.75` |  |
+| `gap-1` |  |
+| `gap-1.25` |  |
+| `gap-1.50` |  |
+| `column-gap-.25` |  |
+| `column-gap-.50` |  |
+| `column-gap-.75` |  |
+| `column-gap-1` |  |
+| `column-gap-1.25` |  |
+| `column-gap-1.50` |  |
+| `row-gap-.25` |  |
+| `row-gap-.50` |  |
+| `row-gap-.75` |  |
+| `row-gap-1` |  |
+| `row-gap-1.25` |  |
+| `row-gap-1.50` |  |
+
+
+#### Margin
+
+| Class | Description |
+| --- | --- |
+| `margin-unset` |  |
+| `margin-auto` |  |
+| `margin-block-auto` |  |
+| `margin-inline-auto` |  |
+| `margin-top-auto` |  |
+| `margin-right-auto` |  |
+| `margin-bottom-auto` |  |
+| `margin-left-auto` |  |
+| `margin-.50` |  |
+| `margin-.75` |  |
+| `margin-1` |  |
+| `margin-1.25` |  |
+| `margin-1.50` |  |
+| `margin-top-.50` |  |
+| `margin-top-.75` |  |
+| `margin-top-1` |  |
+| `margin-top-1.25` |  |
+| `margin-top-1.50` |  |
+| `margin-right-.50` |  |
+| `margin-right-.75` |  |
+| `margin-right-1` |  |
+| `margin-right-1.25` |  |
+| `margin-right-1.50` |  |
+| `margin-bottom-.50` |  |
+| `margin-bottom-.75` |  |
+| `margin-bottom-1` |  |
+| `margin-bottom-1.25` |  |
+| `margin-bottom-1.50` |  |
+| `margin-left-.50` |  |
+| `margin-left-.75` |  |
+| `margin-left-1` |  |
+| `margin-left-1.25` |  |
+| `margin-left-1.50` |  |
+
+
+#### Padding
+
+| Class | Description |
+| --- | --- |
+| `padding-unset` |  |
+| `padding-.50` |  |
+| `padding-.75` |  |
+| `padding-1` |  |
+| `padding-1.25` |  |
+| `padding-1.50` |  |
+| `padding-top-.50` |  |
+| `padding-top-.75` |  |
+| `padding-top-1` |  |
+| `padding-top-1.25` |  |
+| `padding-top-1.50` |  |
+| `padding-right-.50` |  |
+| `padding-right-.75` |  |
+| `padding-right-1` |  |
+| `padding-right-1.25` |  |
+| `padding-right-1.50` |  |
+| `padding-bottom-.50` |  |
+| `padding-bottom-.75` |  |
+| `padding-bottom-1` |  |
+| `padding-bottom-1.25` |  |
+| `padding-bottom-1.50` |  |
+| `padding-left-.50` |  |
+| `padding-left-.75` |  |
+| `padding-left-1` |  |
+| `padding-left-1.25` |  |
+| `padding-left-1.50` |  |
+
+
+#### Grid
+
+| Class | Description |
+| --- | --- |
+| `grid-row-span-2` |  |
+| `grid-row-span-3` |  |
+| `grid-column-span-2` |  |
+| `grid-column-span-3` |  |
+
+
+### Z-Index
+
+| Class | Description |
+| --- | --- |
+| `z-index-layover` |  |
+| `z-index-dropdown` |  |
+| `z-index-sticky` |  |
+| `z-index-fixed` |  |
+| `z-index-offcanvas-backdrop` |  |
+| `z-index-offcanvas` |  |
+| `z-index-modal-backdrop` |  |
+| `z-index-modal` |  |
+| `z-index-popover` |  |
+| `z-index-tooltip` |  |
+
+
+## Behaviour
+
+
+### Cursors
+
+| Class | Description |
+| --- | --- |
+| `cursor-default` |  |
+| `cursor-help` |  |
+| `cursor-pointer` |  |
+| `cursor-progress` |  |
+| `cursor-wait` |  |
+| `cursor-alias` |  |
+| `cursor-not-allowed` |  |
+
+
+### Link
+
+| Class | Description |
+| --- | --- |
+| `ignore-visited` |  |
+| `no-focus-outline` |  |
+
+
+### Stretch
+
+| Class | Description |
+| --- | --- |
+| `stretch` |  |
+
+
+### User Interactions
+
+| Class | Description |
+| --- | --- |
+| `pointer-events-none` |  |
+| `user-select-all` |  |
+| `user-select-none` |  |
+
+
+### Scroll
+
+| Class | Description |
+| --- | --- |
+| `overscroll-behavior-contain` |  |
+| `lazy-render` |  |
+
+
+## Typography & Font
+
+
+### Header
+
+| Class | Description |
+| --- | --- |
+| `header-1` |  |
+| `header-2` |  |
+| `header-3` |  |
+| `header-4` |  |
+| `header-5` |  |
+| `header-6` |  |
+| `header-7` |  |
+| `header-8` |  |
+
+
+### Subheader & sub Teks
+
+| Class | Description |
+| --- | --- |
+| `subheader` |  |
+| `subtext` |  |
+
+
+### Font size, weight, style
+
+| Class | Description |
+| --- | --- |
+| `font-size-.50` |  |
+| `font-size-.75` |  |
+| `font-size-1` |  |
+| `font-size-1.50` |  |
+| `font-size-2` |  |
+| `font-size-3` |  |
+| `font-weight-100` |  |
+| `font-weight-200` |  |
+| `font-weight-300` |  |
+| `font-weight-400` |  |
+| `font-weight-500` |  |
+| `font-weight-600` |  |
+| `font-weight-700` |  |
+| `font-weight-800` |  |
+| `font-weight-900` |  |
+| `bold` |  |
+| `italic` |  |
+
+
+### Line height
+
+| Class | Description |
+| --- | --- |
+| `line-height-1` |  |
+| `line-height-1\.1` |  |
+| `line-height-1\.125` |  |
+| `line-height-1\.25` |  |
+| `line-height-1\.5` |  |
+
+
+### Drop cap
+
+| Class | Description |
+| --- | --- |
+| `cap-1` |  |
+
+
+### Text align, transform, decoration
+
+| Class | Description |
+| --- | --- |
+| `txt-start` |  |
+| `txt-end` |  |
+| `txt-center` |  |
+| `txt-justify` |  |
+| `txt-lowercase` |  |
+| `txt-uppercase` |  |
+| `txt-capitalize` |  |
+| `decoration-none` |  |
+| `txt-underline` |  |
+| `txt-line-through` |  |
+|  |
+| `md-txt-start` |  |
+| `md-txt-end` |  |
+| `md-txt-center` |  |
+| `md-txt-justify` |  |
+| `sm-txt-start` |  |
+| `sm-txt-end` |  |
+| `sm-txt-center` |  |
+| `sm-txt-justify` |  |
+| `xs-txt-start` |  |
+| `xs-txt-end` |  |
+| `xs-txt-center` |  |
+| `xs-txt-justify` |  |
+
+
+### Text wrap, truncate
+
+| Class | Description |
+| --- | --- |
+| `txt-nowrap` |  |
+| `text-wrap-balance` |  |
+| `truncate-sentence` |  |
+| `truncate-paragraph` |  |
+
+
+## Appearance
+
+
+### Border
+
+
+#### Radius
+
+| Class | Description |
+| --- | --- |
+| `radius-unset` |  |
+| `radius-.25` |  |
+| `radius-.50` |  |
+| `radius-.75` |  |
+| `radius-1` |  |
+| `radius-50%` |  |
+
+
+#### width
+
+| Class | Description |
+| --- | --- |
+| `border-width-unset` |  |
+| `border-width-.25` |  |
+| `border-width-.50` |  |
+| `border-width-.75` |  |
+| `border-width-1` |  |
+| `border-width-1.25` |  |
+| `border-width-1.50` |  |
+| `border-top-width-.25` |  |
+| `border-top-width-.50` |  |
+| `border-top-width-.75` |  |
+| `border-top-width-1` |  |
+| `border-top-width-1.25` |  |
+| `border-top-width-1.50` |  |
+| `border-right-width-.25` |  |
+| `border-right-width-.50` |  |
+| `border-right-width-.75` |  |
+| `border-right-width-1` |  |
+| `border-right-width-1.25` |  |
+| `border-right-width-1.50` |  |
+| `border-bottom-width-.25` |  |
+| `border-bottom-width-.50` |  |
+| `border-bottom-width-.75` |  |
+| `border-bottom-width-1` |  |
+| `border-bottom-width-1.25` |  |
+| `border-bottom-width-1.50` |  |
+| `border-left-width-.25` |  |
+| `border-left-width-.50` |  |
+| `border-left-width-.75` |  |
+| `border-left-width-1` |  |
+| `border-left-width-1.25` |  |
+| `border-left-width-1.50` |  |
+
+
+### Visibilities
+
+| Class | Description |
+| --- | --- |
+| `invisible` |  |
+| `visible` |  |
+|  |
+| `vmd-invisible` |  |
+| `vmd-visible` |  |
+| `vsm-invisible` |  |
+| `vsm-visible` |  |
+
+
+### Scrollbar
+
+| Class | Description |
+| --- | --- |
+| `scrollbar-none` |  |
+| `transparent-scrollbar` |  |
+
+
+### Etc
+
+| Class | Description |
+| --- | --- |
+| `fade` |  |
+| `shadow-none` |  |
+| `shadow-float` |  |
+| `shadow-float-alt-1` |  |
+| `shadow-clickable` |  |
+| `shadow-border` |  |
+| `flip-horizontal` |  |
+| `flip-vertical` |  |
+| `rotate-45` |  |
+| `rotate-90` |  |
+| `rotate-135` |  |
+| `rotate-180` |  |

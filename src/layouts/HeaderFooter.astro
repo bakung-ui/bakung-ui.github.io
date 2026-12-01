@@ -1,0 +1,34 @@
+---
+import HeadComponent from "../components/Head.astro";
+import TopNavComponent from "../components/TopNav.astro";
+import FooterComponent from "../components/Footer.astro";
+
+const { lang, postTitle, postDescription, postId, postClass } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <HeadComponent>
+    <title>{postTitle}</title>
+    <meta name="description" content={postDescription} />
+  </HeadComponent>
+  <body id={postId} class={postClass}>
+    <div id="header-footer-layout">
+      <header id="header-container">
+        <div id="header" class="container-lg">
+          <TopNavComponent />
+        </div>
+      </header>
+
+      <div id="body-container" class="container-lg">
+        <slot />
+      </div>
+
+      <div id="footer-container">
+        <div id="footer" class="container-lg">
+          <FooterComponent />
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

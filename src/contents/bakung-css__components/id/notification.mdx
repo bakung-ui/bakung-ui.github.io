@@ -1,0 +1,100 @@
+---
+title: "Notification"
+description: "Peringatan tingkat sistem atau tingkat aplikasi yang memberi tahu pengguna tentang suatu peristiwa, pembaruan, atau pengingat"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "FEEDBACK"
+
+
+en-title: "Notification"
+en-description: "A system-level or app-level alert that informs a user about an event, update, or reminder"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<button id="toggle-notification-1">
+  Saklar notification
+</button>
+<div id="notification-1" class="popper notice-alt notice--important screen-top-right popup-xs-fluid" data-popper-active="false">
+  <div class="notice__header">
+    <b>
+      I am going to tell you something
+    </b>
+    <button id="close-notification-1" class="btn--icon"><i be-icon="x" title="close"></i></button>
+  </div>
+  <div class="notice__aside">
+    <span class="visual-aside stack">
+      <span class="stack-2x" be-icon="circle"></span>
+      <span class="stack-1x txt-white" be-icon="!"></span>
+    </span>
+  </div>
+  <div class="notice__content">
+    <p>
+      Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+    </p>
+  </div>
+  <div class="notice__footer">
+    <button class="btn--bordered btn--important">Do something</button>
+    <button class="btn--ghost">Ignore</button>
+  </div>
+</div>
+<script>
+  (function () {
+    const btnToggleNotification1 = document.getElementById("toggle-notification-1");
+    const btnCloseNotification1 = document.getElementById("close-notification-1");
+    const notification1 = document.getElementById("notification-1");
+    btnToggleNotification1.addEventListener("click", function () {
+      if(notification1.getAttribute("data-popper-active") == "true") notification1.setAttribute("data-popper-active", false);
+      else notification1.setAttribute("data-popper-active", true);
+    });
+    btnCloseNotification1.addEventListener("click", function () {
+      notification1.setAttribute("data-popper-active", false);
+    });
+  })();
+</script>
+`;
+
+export const codeBasic = `
+<div id="notification-1" class="popper notice-alt notice--important screen-top-right popup-xs-fluid" data-popper-active="true">
+  <div class="notice__header">
+    <b>
+      I am going to tell you something
+    </b>
+    <button id="close-notification-1" class="btn--icon"><i be-icon="x" title="close"></i></button>
+  </div>
+  <div class="notice__aside">
+    <span class="visual-aside stack">
+      <span class="stack-2x" be-icon="circle"></span>
+      <span class="stack-1x txt-white" be-icon="!"></span>
+    </span>
+  </div>
+  <div class="notice__content">
+    <p>
+      Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+    </p>
+  </div>
+  <div class="notice__footer">
+    <button class="btn--bordered btn--important">Do something</button>
+    <button class="btn--ghost">Ignore</button>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Penggunaan dasar
+
+Ini adalah gabungan dari komponen `popper` dan `notice-alt`, juga kelas-kelas dibawah kategori `helpers` yakni `screen-top-right` menentukan posisi dilayar, dan `popup-xs-fluid` mengatur ukuran jendela munculan.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+  <Code code={codeBasic} lang="html" mark="popper notice-alt notice--important screen-top-right popup-xs-fluid" />
+</div>

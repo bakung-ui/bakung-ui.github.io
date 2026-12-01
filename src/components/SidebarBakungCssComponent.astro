@@ -1,0 +1,43 @@
+---
+import { bakungCssComponentCategories } from "../i18n/data";
+import { getLangFromUrl } from "../i18n/utils";
+import SidebarLinkComponent from "../components/SidebarLink.astro";
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('bakungCssComponents');
+const lang = getLangFromUrl(Astro.url);
+const postCategories = bakungCssComponentCategories[lang];
+let postsPerCategory = {};
+let path;
+
+Object.entries(postCategories).map(function([key, val]) {
+  postsPerCategory[key] = {};
+});
+
+posts.map(function(post) {
+  if(post.id.split("/")[0] == lang)
+    postsPerCategory[post.data.category][post.id] = {title: post.data.title, description: post.data.description}
+})
+---
+
+    {
+    Object.entries(postsPerCategory).map(([category, vals]) => (
+      <nav class="navbar navbar--compact-expand navbar--select-collapse" data-navbar-expanded="true">
+        <ul class="nav">
+          <li class="nav__item nav__item--category">
+            <label>
+              <input type="checkbox" class="invisible" data-toggle-nav-handler checked>
+              {`${postCategories[category]}`}
+            </label>
+
+            <ul class="nav">
+              {Object.entries(vals).map(([key, val]) => (
+                path = key.split("/"),
+                <li class="nav__item"><SidebarLinkComponent href={`bakung-css/components/${path[1]}/`} text={val.title} strictCurrent={true}/></li>
+              ))}
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    ))
+    }

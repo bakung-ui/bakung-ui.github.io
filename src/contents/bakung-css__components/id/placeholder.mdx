@@ -1,0 +1,58 @@
+---
+title: "Placeholder"
+description: "Elemen blok dengan animasi warna latarbelakang untuk merepresentasikan data konten yang sedang dimuat"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "VISUAL"
+
+
+en-title: "Placeholder"
+en-description: "A block element with a background color animation to represent content data that is currently loading"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="placeholder" style="height: 2rem; width: 50%; margin-bottom: 1.25rem;"></div>
+<div class="placeholder"></div>
+<div class="placeholder"></div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `placeholder` | tambahkan kelas ini ke block elemen |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--placeholder--background` | repeating-linear-gradient(to right, oklch(from var(--background-color-off) .95 c h) 0%, oklch(from var(--background-color-off) .85 c h) 50%, oklch(from var(--background-color-off) .95 c h) 100%) |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" />
+</div>

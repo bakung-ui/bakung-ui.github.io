@@ -1,0 +1,203 @@
+---
+import { getCollection } from 'astro:content';
+import { bakungCssComponentCategories, i18nUrl } from "../i18n/data";
+import { getLangFromUrl, useTranslations, getLocalizedUrl } from "../i18n/utils";
+import HeadComponent from "../components/Head.astro";
+import TopNavComponent from "../components/TopNav.astro";
+import FooterComponent from "../components/Footer.astro";
+import SidebarMinimaxCssComponent from "../components/SidebarMinimaxCss.astro";
+import SidebarLinkComponent from "../components/SidebarLink.astro";
+
+const currentPath = Astro.url.pathname;
+const comparedUrl = ("/" + currentPath.slice(1, -1).split("/").slice(0, 3).join("/") + "/")
+const { lang, postTitle, postDescription, postId, postClass } = Astro.props;
+const localizedUrl = getLocalizedUrl(lang);
+const t = useTranslations(lang);
+const componentsPost = await getCollection('bakungCssComponents');
+const postCategories = bakungCssComponentCategories[lang];
+const utitlitiesPost = await getCollection('bakungCssUtilities');
+
+let postsPerCategory = {};
+let path;
+let pageContent = [];
+let postPrev = [];
+let postCurrent = [];
+let postNext = [];
+let foundCurrent = false;
+
+if (comparedUrl == localizedUrl("bakung-css/components/")) {
+  Object.entries(postCategories).map(function([key, val]) {
+    postsPerCategory[key] = {};
+  });
+  
+  componentsPost.map(function(post) {
+    if(post.id.split("/")[0] == lang) {
+      postsPerCategory[post.data.category][post.id] = post;
+    }
+  })
+}
+else if (comparedUrl == localizedUrl("bakung-css/utilities/")) {
+  utitlitiesPost.map(function(post) {
+    if(post.id.split("/")[0] == lang) {
+      if(foundCurrent == false) {
+        postPrev = postCurrent;
+        postCurrent = post;
+      }
+      else if(foundCurrent && postNext.length == 0) {
+        postNext = post;
+      }
+      
+      if ((localizedUrl("bakung-css/utilities/")+`${post.id.split("/")[1]}/`) == currentPath)
+        foundCurrent = true
+      
+      pageContent.push(post);
+    }
+  })
+}
+---
+
+<!doctype html>
+<html lang={lang}>
+  <HeadComponent>
+    <title>{postTitle}</title>
+    <meta name="description" content={postDescription} />
+  </HeadComponent>
+  <body id={postId} class={postClass}>
+    <div id="header-aside-footer-layout">
+      <header id="header-container">
+        <div id="header" class="container-lg">
+          <TopNavComponent />
+        </div>
+      </header>
+
+      <div id="body-container" class="container-lg">
+        <aside id="aside-panel" class="appear-fix vsm-appear--offcanvas appear--left">
+          <div id="aside-panel-toggle-handler" class="invisible" data-appear-handler data-reverse popover="manual"></div>
+          <div class="appear__overflow">
+            <div class="appear__content">
+              <div id="aside-menu">
+                {
+                  ((currentPath.split("/")[2]) == "minimax-css") &&
+                    <SidebarMinimaxCssComponent />
+                }
+                
+                {
+                  ((currentPath.split("/")[2]) == "bakung-css" && comparedUrl != localizedUrl("bakung-css/components/") && comparedUrl != localizedUrl("bakung-css/utilities/")) &&
+                  <nav class="navbar navbar--vertical documentation-categories">
+                    <ul class="nav">
+                      <li class="nav__item documentations-for">
+                        <a href={`/${lang}/bakung-css`}>bakung.css</a>
+                      </li>
+                      <li class="nav__item">
+                        <SidebarLinkComponent href="bakung-css/getting-started/" text="GETTING_STARTED" />
+                      </li>
+                      <li class="nav__item">
+                          <SidebarLinkComponent href="bakung-css/variables/" text="VARIABLES" />
+                      </li>
+                      <li class="nav__item">
+                          <SidebarLinkComponent href="bakung-css/customization/" text="CUSTOMIZATION" />
+                      </li>
+                    </ul>
+                  </nav>
+                }
+                
+                {
+                  (comparedUrl == localizedUrl("bakung-css/components/")) &&
+                    Object.entries(postsPerCategory).map(([category, vals]) => (
+                      <nav class="navbar navbar--compact-expand navbar--select-collapse" data-navbar-expanded="true">
+                        <ul class="nav">
+                          <li class="nav__item nav__item--category">
+                            <label>
+                              <input type="checkbox" class="invisible" data-toggle-nav-handler checked>
+                              {`${postCategories[category]}`}
+                            </label>
+                              
+                            <ul class="nav">
+                              {Object.entries(vals).map(([postId, post]) => (
+                                (() => {
+                                  if(foundCurrent == false) {
+                                    postPrev = postCurrent;
+                                    postCurrent = post;
+                                  }
+                                  else if(foundCurrent && postNext.length == 0) {
+                                    postNext = post;
+                                  }
+                                  
+                                  if ((localizedUrl("bakung-css/components/")+`${post.id.split("/")[1]}/`) == currentPath)
+                                    foundCurrent = true
+                                })(),
+                                <li class="nav__item"><SidebarLinkComponent href={`bakung-css/components/${postId.split("/")[1]}/`} text={post.data.title} strictCurrent={true}/></li>
+                              ))}
+                            </ul>
+                          </li>
+                        </ul>
+                      </nav>
+                    ))
+                }
+
+                {
+                  (comparedUrl == localizedUrl("bakung-css/utilities/")) &&
+                    <nav class="navbar navbar--vertical documentation-categories">
+                      <ul class="nav">
+                        {pageContent.map((post) => (
+                          <li class="nav__item"><SidebarLinkComponent href={`bakung-css/utilities/${post.id.split("/")[1]}/`} text={post.data.title} strictCurrent={true}/></li>
+                        ))}
+                      </ul>
+                    </nav>
+                }
+              </div>
+            </div>
+          </div>
+          <button class="appear__toggle" commandFor="aside-panel-toggle-handler" command="toggle-popover"></button>
+        </aside>
+        <div class="appear-side content-container">
+          <!-- Main content -->
+          <button
+            id="aside-panel-toggler"
+            class="btn btn--icon top-left position-sticky"
+            commandFor="aside-panel-toggle-handler"
+            command="toggle-popover"
+            title="Alihkan menu"><i be-icon="burger-menu"></i></button
+          >
+
+          <slot />
+          
+          {
+            ((postPrev.length != 0) || (postNext.length != 0)) &&
+              <hr class="divider" aria-label={`${t("WHAT_IS_NEXT")}`} style="margin: auto; width:95%;" />
+              
+              <div id="articles-bottom-nav" class="steps">
+                {(postPrev.length != 0) &&
+                  <article id="prev-article"  class="step position-relative txt-start">
+                    <div class="step__body">
+                      <a href={`${localizedUrl("bakung-css/components/")+postPrev.id.split("/")[1]+"/"}`}><i class="visual-aside" be-icon="chevron"></i> {t("PREV_ARTICLE")}</a>
+                    </div>
+                    <div class="step__header">
+                      <h2 class="header-8">{postPrev.data.title}<p class="subheader">{postPrev.data.description}</p></h2>
+                    </div>
+                  </article>
+                }
+                {(postNext.length != 0) &&
+                  <article id="next-article"  class="step position-relative txt-end">
+                    <div class="step__body">
+                      <a href={`${localizedUrl("bakung-css/components/")+postNext.id.split("/")[1]+"/"}`}>{t("NEXT_ARTICLE")} <i class="visual-aside flip-horizontal" be-icon="chevron"></i></a>
+                    </div>
+                    <div class="step__header">
+                      <h2 class="header-8">{postNext.data.title}<p class="subheader">{postNext.data.description}</p></h2>
+                    </div>
+                  </article>
+                }
+              </div>
+          }
+          
+        </div>
+      </div>
+
+      <div id="footer-container">
+        <div id="footer" class="container-lg">
+          <FooterComponent />
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

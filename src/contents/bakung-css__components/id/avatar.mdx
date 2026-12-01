@@ -1,0 +1,140 @@
+---
+title: "Avatar"
+description: "Komponen yang digunakan untuk menampilkan pengguna secara digital"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "DATA"
+
+
+en-title: "Avatar"
+en-description: "The component used to digitally represent the user"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<span class="avatar" aria-label="John Kosack">
+  <img src="/assets/potrait.png" />
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const codeBasic1 = `
+<span class="avatar" aria-label="John Kosack">
+  <img src="..." />
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const displayBasic2 = `
+<span class="avatar" aria-label="John Kosack">
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const codeBasic2 = `
+<span class="avatar" aria-label="John Kosack">
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const displayFontSize = `
+<span class="avatar" aria-label="John" style="font-size: 2rem;">
+</span>
+`;
+
+export const codeFontSize = `
+<span class="avatar" aria-label="John" style="font-size: 2rem;">
+</span>
+`;
+
+export const displayCircle = `
+<span class="avatar avatar--circle" aria-label="John Kosack" style="font-size: 2rem;">
+  <img src="/assets/potrait.png" />
+  <span class="avatar__indicator bg-caution-50"></span>
+</span>
+`;
+
+export const codeCircle = `
+<span class="avatar avatar--circle" aria-label="John Kosack" style="font-size: 2rem;">
+  <img src="..." />
+  <span class="avatar__indicator bg-caution-50"></span>
+</span>
+`;
+
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `avatar--circle` | membuat tampilan lingkaran |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Atribute, kelas, fungsi tertentu:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `[aria-label]` | attribut yang digunakan untuk menampilkan nama profil pengguna |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--avatar--font` | 500 .75rem var(--font-family) |
+    | `--avatar--background` | var(--var-background-color-text) |
+    | `--avatar--border-radius` | .125em |
+    | `--avatar--dimension` | 2.5em |
+    | `--avatar--label-font-size` | .75em |
+    | `--avatar--label-color` | var(--font-color) |
+    | `--avatar__indicator--box-shadow` | 0 0 0 1px var(--color-base-5) |
+    | `--avatar__indicator--dimension` | clamp(10px, .5em, 1rem) |
+    | `--avatar__indicator--inset` | 0 -.25em auto auto |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={codeBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={codeBasic2} lang="html" />
+</div>
+
+## Mengubah ukuran
+
+<div class="block-sample">
+  <Fragment set:html={displayFontSize}/>
+  <Code code={codeFontSize} lang="html" mark="font-size: 2rem" />
+</div>
+
+## Tampilan bulat
+
+<div class="block-sample">
+  <Fragment set:html={displayCircle} />
+  <Code code={codeCircle} lang="html" mark="avatar avatar--circle" />
+</div>

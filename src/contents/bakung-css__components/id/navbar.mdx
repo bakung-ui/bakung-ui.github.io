@@ -1,0 +1,506 @@
+---
+title: "Navbar (+ Breadcrumb)"
+description: "Komponen navigasi melintang dengan sub-menu, digunakan untuk berpindah antar alamat di bawah domain yang sama atau berbeda"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "MENU"
+
+
+en-title: "Navbar (+ Breadcrumb)"
+en-description: "A horizontal navigation component with sub-menus, used to navigate between addresses under the same or different domains"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<nav class="navbar">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <ul class="nav">
+    <li class="nav__item">
+        <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <span class="visual-indicator" be-icon="chevron"></span>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item-line"></li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <input type="checkbox" data-toggle-nav-handler>
+      <label>menu item 3</label>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 3-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 3-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <label>
+        <input type="checkbox" data-toggle-nav-handler>
+        menu item 4
+      </label>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 4-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 4-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 5</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 5-1</a>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 5-1-1</a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 5-2</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayBasicVertical = `
+<div style="background: #eceff1; width: 200px;">
+  <nav class="navbar navbar--vertical">
+    <div class="navbar__brand">
+      <a href="#link">Brand</a>
+    </div>
+    <ul class="nav">
+      <li class="nav__item">
+          <a href="#link">menu item 1</a>
+      </li>
+      <li class="nav__item">
+          <a href="#link">menu item 2</a>
+          <span class="visual-indicator" be-icon="chevron"></span>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 2-1</a>
+            </li>
+          </ul>
+      </li>
+      <li class="nav__item">
+          <a href="#link">menu item 3</a>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 3-1</a>
+            </li>
+          </ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+`;
+
+export const displayCompact = `
+<nav class="navbar navbar--compact">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <label for="navbar-compact-toggle" class="navbar__toggle btn btn--icon">
+    <input type="checkbox" id="navbar-compact-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </label>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayCompactExpand = `
+<nav class="navbar navbar--compact-expand">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <label for="navbar-toggle" class="navbar__toggle btn btn--icon">
+    <input type="checkbox" id="navbar-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </label>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 1-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 1-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <input type="checkbox" data-toggle-nav-handler>
+      <label>menu item 2</label>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <label>
+        <input type="checkbox" data-toggle-nav-handler>
+        menu item 3
+      </label>
+      <span class="visual-indicator" be-icon="chevron"></span>
+      <ul class="nav">
+        <li class="nav__item">
+          <label>
+            <input type="checkbox" data-toggle-nav-handler>
+            menu item 3-1
+          </label>
+          <span class="visual-indicator" be-icon="chevron"></span>
+          <ul class="nav">
+            <li class="nav__item">
+              <a href="#link">menu item 3-1-1</a>
+            </li>
+            <li class="nav__item">
+              <a href="#link">menu item 3-1-2</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 4</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <i be-icon="circle"></i> <a href="#link">menu item 4-1</a>
+        </li>
+        <li class="nav__item">
+          <i be-icon="rectangle"></i> <a href="#link">menu item 4-2</a>
+          <ul class="nav">
+            <li class="nav__item">
+              <i be-icon="triangle"></i> <a href="#link">menu item 4-2-1</a>
+            </li>
+            <li class="nav__item">
+              <i be-icon="i"></i> <a href="#link">menu item 4-2-2</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayVsmCompact = `
+<nav class="navbar vsm-navbar--compact">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <label for="vsm-navbar-compact-toggle" class="navbar__toggle btn btn--icon">
+    <input type="checkbox" id="vsm-navbar-compact-toggle" data-toggle-navbar-handler name="toggle-checkbox-2">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </label>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayDataNavbarExpanded = `
+<nav class="navbar navbar--compact-expand" data-navbar-expanded="true">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <button class="navbar__toggle btn--icon">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </button>
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayAriaExpanded = `
+<nav class="navbar navbar--compact-expand">
+  <div class="navbar__brand">
+    <a href="#link">Brand</a>
+  </div>
+  <button class="navbar__toggle btn--icon">
+    <span class="active-invisible" be-icon="burger-menu"></span>
+    <span class="active-visible" be-icon="x"></span>
+  </button>
+  <ul class="nav" aria-expanded="true">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+export const displayBreadcrumb = `
+<nav class="navbar navbar--breadcrumb">
+  <ul class="nav">
+    <li class="nav__item">
+      <a href="#link">menu item 1</a>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 2</a>
+      <ul class="nav">
+        <li class="nav__item">
+          <a href="#link">menu item 2-1</a>
+        </li>
+        <li class="nav__item-line"></li>
+        <li class="nav__item">
+          <a href="#link">menu item 2-3</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav__item">
+      <a href="#link">menu item 3</a>
+    </li>
+  </ul>
+</nav>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `navbar` | kelas komponen |
+    | `navbar__brand` | elemen dengan kelas ini biasa digunakan sebagais penampung logo atau brand yang ditampilkan sebagai item utama diantara item menu lainnya |
+    | `nav` | kelas untuk elemen penampung item-item menu |
+    | `nav__item` | kelas untuk elemen item menu |
+    | `nav__item-line` | kelas untuk elemen yang menampilkan garis pemisah antar menu |
+    | `visual-indicator` | elemen dengan kelas ini sebagai alternatif indikator buka tutup sub menu |
+    | `navbar__toggle` | elemen dengan kelas ini biasa digunakan sebagai kontrol kendali buka-tutup `navbar` |
+    | `[data-toggle-navbar-handler]` | atribut untuk elemen `<input type="checkbox" />` yang menangani interaksi buka-tutup `navbar` |
+    | `[data-toggle-nav-handler]` | atribut untuk elemen `<input type="checkbox" />` digunakan sebagai alternatif dari interaksi :hover atau :focus yang memicu buka-tutup sub menu |
+    |  |
+    | `active-visible` | membuat elemen dengan kelas ini hanya terlihat saat `navbar` dalam keadaan aktif (terbuka) |
+    | `active-invisible` | membuat elemen dengan kelas ini hanya terlihat saat `navbar` dalam keadaan tidak aktif (tidak terbuka) |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `navbar--vertical` | mengubah tataletak menjadi tegak |
+    | `navbar--compact` | meringkaskan tampilan, dan saat terbuka akan membuat item-item menu melayang tanpa mempengaruhi tata letak elemen disekitarnya |
+    | `vmd-navbar--compact` | sama seperti `navbar--compact` tetapi hanya saat lebar peramban tidak lebih 1280px |
+    | `vsm-navbar--compact` | sama seperti `navbar--compact` tetapi hanya saat lebar peramban tidak lebih 816px |
+    | `navbar--compact-expand` | sama seperti `navbar--compact` tetapi sifatnya statis dan buka tutupnya mempengaruhi elemen disekitarnya |
+    | `vmd-navbar--compact-expand` | sama seperti `navbar--compact-expand` tetapi hanya saat lebar peramban tidak lebih 1280px |
+    | `vsm-navbar--compact-expand` | sama seperti `navbar--compact-expand` tetapi hanya saat lebar peramban tidak lebih 816px |
+    | `navbar--select-collapse` | membuat sub menu hanya terbuka saat elemen `<input data-toggle-nav-handler>` terpilih |
+    |  |
+    | `navbar--breadcrumb` | memberikan variasi tampilan `breadcrumb` |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Atribute, kelas, fungsi tertentu:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `[data-navbar-expanded]` | tambahkan attribut ini di komponen `navbar` jika ingin menampilkan navbar--*compact dalam posisi terbuka, pastikan tidak ada elemen `<input data-toggle-navbar-handler/>` |
+    | `[aria-expanded]` | tambahkan attribut ini di elemen dengan kelas `nav` jika ingin menampilkan navbar--*compact dalam posisi terbuka, pastikan tidak ada elemen `<input data-toggle-navbar-handler/>` |
+    | `[data-breadcrumb-divider]` | tambahkan attribute ini pada elemen kelas `navbar--breadcrumb` beri nilai dengan karakter tertentu, untuk mengganti karakter pemisah bawaan ( / ) |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--navbar__toggle--margin` | .25rem |
+    | `--navbar--items-padding` | .5rem 1rem |
+    | `--navbar_-visual-indicator--transform` | rotate(90deg) scaleX(1) |
+    | `--navbar_-visual-indicator--transition` | transform 350ms ease-in-out |
+    | `--navbar_-visual-indicator--interaction-transform` | rotate(90deg) scaleX(-1) |
+    |  |
+    | `--nav--background` | var(--background-color) |
+    | `--nav_-nav--border-radius` | .25rem |
+    | `--nav_-nav--filter` | var(--var-shadow-float--filter-alt-1) |
+    |  |
+    | `--nav__item--gap` | 0 1em |
+    | `--nav__item-line--border` | 0 solid var(--var-boundary--border-color) |
+    | `--nav__item_-indicator--color` | oklch(0.47 0.02 285.26) |
+    | `--nav__item_-indicator--margin` | auto 0 auto auto |
+    | `--nav__item--focus-background` | var(--controls--clickable-background-color) |
+    | `--nav__item--focus-border-radius` | .25rem |
+    | `--nav__item--focus-inset` | .25rem |
+    | `--nav__item--focus-height` | calc(1em * 1.5 + .5em) |
+    | `--nav__item--focus-width` | calc(100% - .5em) |
+    |  |
+    | `--navbar--compact_-nav-border-radius` | 0 0 .25em .25em |
+    | `--navbar--compact_-nav_-nav-margin` | 0 -1rem -.5rem 0 |
+    |  |
+    | `--navbar--vertical_-visual-indicator-transform` | scaleX(1) |
+    | `--navbar--vertical_-visual-indicator-interaction-transform` | scaleX(-1) |
+    |  |
+    | `--navbar--breadcrumb-divider` | attr(data-breadcrumb-divider, '/') |
+    | `--navbar--breadcrumb-divider-color` | var(--var-font-color-alt-2) |
+    | `--navbar--breadcrumb-divider-inset` | auto auto auto -.65em |
+    | `--navbar--breadcrumb-gap` | .5em 1em |
+    | `--navbar--breadcrumb_-top-nav__item-padding` | .125em .5em .25em |
+    | `--navbar--breadcrumb_-top-nav__item-focus-background` | var(--nav__item--focus-background) |
+    | `--navbar--breadcrumb_-top-nav__item-focus-height` | calc(1em * 1.5) |
+    | `--navbar--breadcrumb_-top-nav__item-focus-width` | calc(100% - .5em) |
+  </div>
+</details>
+
+
+## Navbar
+
+
+### Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+  <Code code={displayBasic} lang="html" />
+</div>
+
+
+### Tampilan tegak lurus
+
+Pastikan mengatur lebar komponen agar mendapat tampilan yang diinginkan.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasicVertical} />
+  <Code code={displayBasicVertical} lang="html" mark={["navbar--vertical", "width"]} />
+</div>
+
+
+### Tampilan padat melayang
+
+<div class="block-sample">
+  <Fragment set:html={displayCompact} />
+  <Code code={displayCompact} lang="html" mark="navbar--compact" />
+</div>
+
+
+### Tampilan padat-meluas
+
+<div class="block-sample">
+  <Fragment set:html={displayCompactExpand} />
+  <Code code={displayCompactExpand} lang="html" mark="navbar--compact-expand" />
+</div>
+
+
+### Tampilan responsive berdasar lebar peramban
+
+Ubah ukuran peramban dari kecil-besar, dan setidaknya ukuran terkecilnya adalah `816px`.
+
+<div class="block-sample">
+  <Fragment set:html={displayVsmCompact} />
+  <Code code={displayVsmCompact} lang="html" mark="vsm-navbar--compact" />
+</div>
+
+
+### Mengunakan atribut "[data-navbar-expanded='true']" dengan javascript
+
+<div class="block-sample">
+  <Fragment set:html={displayDataNavbarExpanded} />
+  <Code code={displayDataNavbarExpanded} lang="html" mark='data-navbar-expanded="true"' />
+</div>
+
+
+### Mengunakan atribut "[aria-expanded='true']" dengan javascript
+
+<div class="block-sample">
+  <Fragment set:html={displayAriaExpanded} />
+  <Code code={displayAriaExpanded} lang="html" mark='aria-expanded="true"' />
+</div>
+
+
+## Breadcrumb
+
+<div class="block-sample">
+  <Fragment set:html={displayBreadcrumb} />
+  <Code code={displayBreadcrumb} lang="html" mark="navbar--breadcrumb" />
+</div>

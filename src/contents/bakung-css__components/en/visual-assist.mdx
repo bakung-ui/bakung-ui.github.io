@@ -1,0 +1,90 @@
+---
+title: "Visual Assist"
+description: "A visual aid to clarify the status or state of a component"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "VISUAL"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayVisualAside = `
+<span class="visual-aside">
+  <span class="stack">
+    <i class="stack-2x" be-icon="circle"></i>
+    <i class="stack-1x txt-white" be-icon="i"></i>
+  </span>
+</span>
+
+<span class="visual-aside stack">
+    <i class="stack-2x" be-icon="circle"></i>
+    <i class="stack-1x txt-white" be-icon="i"></i>
+</span>
+`;
+
+export const displayVisualIndicator = `
+<span class="visual-indicator">
+  <i be-icon="loading"></i>
+</span>
+
+<span class="visual-indicator" be-icon="loading">
+</span>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `visual-aside` | a component class used alongside icon elements to enhance the clarity of displayed information |
+    | `visual-indicator` | component class used together with icon elements, its function is to provide information about things that are happening or the results of user interaction  |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--visual-aside--font-size` | 1em |
+    | --visual-indicator--font-size` | 1em |
+  </div>
+</details>
+
+
+## Usage
+
+Both of these components can be used inside one element or component at the same time, and the icon usage does not have to use the '[be-icon]' icon from bakung-ui, keep in mind **both of these components are designed to not be inside the 'btn--icon' component**.
+
+
+### Visual aside
+
+`visual-aside`: This component inherits its text color from its parent element, making it ideal for displaying supplementary status information in a specific theme color. For example, within a `notice notice--important` component, it inherits the semantic color that signals high-priority information.
+
+<div class="block-sample">
+  <Fragment set:html={displayVisualAside} />
+  <Code code={displayVisualAside} lang="html" mark="visual-aside" />
+</div>
+
+
+### Visual indicator
+
+To provide feedback on active processes or the outcome of user interactions, use the `visual-indicator` component. This class is applied across all Bakung-UI components that accept user interaction.
+
+<div class="block-sample">
+  <Fragment set:html={displayVisualIndicator} />
+  <Code code={displayVisualIndicator} lang="html" mark="visual-indicator" />
+</div>

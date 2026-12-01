@@ -1,0 +1,358 @@
+---
+title: "Slide"
+description: "Komponen untuk mengelompokkan konten ke sebuah panel yang ditampilkan menggeser ke sisi (kiri-kanan) dan sebaliknya"
+image:
+    url: ""
+    alt: ""
+toc: ["Classes, Attributes, and Constituent Elements",]
+tags: []
+category: "COLLECTION"
+
+
+en-title: "Slide"
+en-description: "A component for grouping content into a panel that slides in from the side (left or right) and back out"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="slide">
+  <div class="cards">
+    <article class="card">
+      <input type="radio" id="card-slide-1" data-slide-select-handler name="card-slide" checked />
+      <div class="card__media">
+        <img src="/assets/alexis-presa-OCvXQfLHHx0-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            1. Title text
+            <small>
+              The quick brown fox jumps over the lazy dog
+            </small>
+          </b>
+        </header>
+        <div class="card__body">
+          <p>
+            Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+          </p>
+        </div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-2" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/christian-lue-NozWWLzEb0E-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            2. Title text
+            <small>
+              Has element card__content
+            </small>
+          </b>
+        </header>
+        <div class="card__body">
+          <p>
+            Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+          </p>
+        </div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-3" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/imagination.jpg" />
+      </div>
+      <header class="card__header">
+        <b>
+          3. Title text
+          <small>
+            No card__content
+          </small>
+        </b>
+      </header>
+      <div class="card__body">
+        <p>
+          Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+        </p>
+      </div>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-4" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/ishan-seefromthesky-CDgwSKg4Ues-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            4. Title text
+            <small>
+              The quick brown fox jumps over the lazy dog
+            </small>
+          </b>
+        </header>
+        <div class="card__body"></div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-5" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/ishan-seefromthesky-rj8fMHNPXbg-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            5. Title text
+            <small>
+              The quick brown fox jumps over the lazy dog
+            </small>
+          </b>
+        </header>
+        <div class="card__body"></div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-6" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/jean-carlo-emer-PPk5cX78qys-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            6. Title text
+            <small>
+              The quick brown fox jumps over the lazy dog
+            </small>
+          </b>
+        </header>
+        <div class="card__body"></div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-7" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/luca-bravo-lWAOc0UuJ-A-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            7. Title text
+            <small>
+              The quick brown fox jumps over the lazy dog
+            </small>
+          </b>
+        </header>
+        <div class="card__body"></div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-8" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/yilei-jerry-bao-_FzUZYliQ1M-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            8. Title text
+            <small>
+              The quick brown fox jumps over the lazy dog
+            </small>
+          </b>
+        </header>
+        <div class="card__body"></div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-9" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <img src="/assets/rodion-kutsaiev-Qdi8UvGd1Ww-unsplash.webp" />
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <b>
+            9. Title text
+            <small>
+              The quick brown fox jumps over the lazy dog
+            </small>
+          </b>
+        </header>
+        <div class="card__body"></div>
+      </article>
+    </article>
+  </div>
+  <div class="slide__indicators">
+    <label class="slide__indicator-item" for="card-slide-1"></label>
+    <label class="slide__indicator-item" for="card-slide-2"></label>
+    <label class="slide__indicator-item" for="card-slide-3"></label>
+    <label class="slide__indicator-item" for="card-slide-4"></label>
+    <label class="slide__indicator-item" for="card-slide-5"></label>
+    <label class="slide__indicator-item" for="card-slide-6"></label>
+    <label class="slide__indicator-item" for="card-slide-7"></label>
+    <label class="slide__indicator-item" for="card-slide-8"></label>
+    <label class="slide__indicator-item" for="card-slide-9"></label>
+  </div>
+  <button class="slide__navigator-prev btn btn--icon">
+    <i be-icon="chevron"></i>
+  </button>
+  <button class="slide__navigator-next btn btn--icon">
+    <i class="flip-horizontal" be-icon="chevron"></i>
+  </button>
+</div>
+`;
+
+export const codeBasic1 = `
+<div class="slide">
+  <div class="cards">
+    <article class="card">
+      <input type="radio" id="card-slide-1" data-slide-select-handler name="card-slide" checked />
+      <div class="card__media">
+        <!-- Content media -->
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <!-- Displays the content -->
+        </header>
+        <div class="card__body">
+          <!-- Displays the content -->
+        </div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-2" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <!-- Content media -->
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <!-- Displays the content -->
+        </header>
+        <div class="card__body">
+          <!-- Displays the content -->
+        </div>
+      </article>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-3" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <!-- Content media -->
+      </div>
+      <header class="card__header">
+        <!-- Displays the content -->
+      </header>
+      <div class="card__body">
+        <!-- Displays the content -->
+      </div>
+    </article>
+    <article class="card">
+      <input type="radio" id="card-slide-4" data-slide-select-handler name="card-slide" />
+      <div class="card__media">
+        <!-- Content media -->
+      </div>
+      <article class="card__content">
+        <header class="card__header">
+          <!-- Displays the content -->
+        </header>
+        <div class="card__body">
+          <!-- Displays the content -->
+        </div>
+      </article>
+    </article>
+  </div>
+  <div class="slide__indicators">
+    <label class="slide__indicator-item" for="card-slide-1"></label>
+    <label class="slide__indicator-item" for="card-slide-2"></label>
+    <label class="slide__indicator-item" for="card-slide-3"></label>
+    <label class="slide__indicator-item" for="card-slide-4"></label>
+  </div>
+  <button class="slide__navigator-prev btn btn--icon">
+    <i be-icon="chevron"></i>
+  </button>
+  <button class="slide__navigator-next btn btn--icon">
+    <i class="flip-horizontal" be-icon="chevron"></i>
+  </button>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `slide` | component class |
+    | `[data-slide-select-handler]` | an `<input type="radio">` element with this attribute handles user interactions to display the active panel bar |
+    | `slide__indicators` | an element with this class holds the buttons for selecting which panel bar to display |
+    | `slide__indicator-item` | an element with this class is used to select which panel bar to display |
+    | `slide__navigator-prev` | an element with this class is used to hold controls for sliding to the previous panel |
+    | `slide__navigator-next` | an element with this class is used to hold controls for sliding to the next panel |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--slide--gap` | 1.25rem |
+    | `--slide_-cards--height` | clamp(50vh, 75%, 75vh) |
+    | `--slide_-cards--padding` | .25rem |
+    | `--slide_-cards--gap` | 1rem 1.25rem |
+    |  |
+    | `--slide_-card__content--background` | var(--var-transparent-color) |
+    | `--slide_-card__content--backdrop-filter` | blur(.25rem) |
+    | `--slide_-card__content--margin` | auto 1rem 1rem |
+    | `--slide_-card__content--padding` | 1rem |
+    | `--slide_-card__content--width` | clamp(280px, 100% - 2rem, 50rch) |
+    |  |
+    | `--slide_-card__header-card__body--width` | clamp(280px, 100% - 2rem, 65rch) |
+    |  |
+    | `--slide_-card__header--margin` | auto 1rem auto |
+    |  |
+    | `--slide_-card__body--height` | calc(100% - 1rem) |
+    |  |
+    | `--slide_-card--selected-outline` | 0.25rem solid oklch(from var(--accent-color) l c h / .15) |
+    |  |
+    | `--slide_-scroll-horizontal-nav--scroll-button-left-inset` | 50% auto auto .5rem |
+    | `--slide_-scroll-horizontal-nav--scroll-button-right-inset` | 50% .5rem auto auto |
+    |  |
+    | `--slide__navigator-prev--inset` | 40% auto auto .5rem |
+    | `--slide__navigator-next--inset` | 40% .5rem auto auto |
+    |  |
+    | `--slide__indicators--gap` | .5rem |
+    | `--slide__indicator-item--background` | var(--controls--clickable-background-color) |
+    | `--slide__indicator-item--border` | 0 solid var(--var-boundary--border-color) |
+    | `--slide__indicator-item--border-width` | 1px |
+    | `--slide__indicator-item--border-radius` | .25rem |
+    | `--slide__indicator-item--min-height` | .45rem |
+    | `--slide__indicator-item--min-width` | 1.75rem |
+    | `--slide__indicator-item--padding` | 0 |
+    | `--slide__indicator-item--selected-background` | var(--accent-color) |
+    | `--slide__indicator-item--selected-border` | 0 solid var(--var-boundary--border-color) |
+    | `-slide__indicator-item--selected-border-width` | 0px |
+    | `--slide__indicator-item--selected-outline` | var(--controls--focus-outline-accent) |
+  </div>
+</details>
+
+
+## Basic usage
+
+The `cards` component class and its `card` sub-elements are used to manage their display layout.
+
+Manual slide transitions also heavily rely on the interaction of the `<input type="radio" data-slide-select-handler/>` element, so make sure the values of the `[id]` and `[name]` attributes are properly matched with the `[for]` attribute on elements with the `slide__indicator-item` class.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={codeBasic1} lang="html" mark={['data-slide-select-handler', 'card-slide-1', 'card-slide-2', 'card-slide-3', 'card-slide-4', 'name="card-slide"']} />
+</div>

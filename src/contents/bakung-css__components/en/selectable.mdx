@@ -1,0 +1,169 @@
+---
+title: "Selectable"
+description: "A component configured to have a value or no value (on-off), or set to have two distinct values, with changes in value indicated by a change in display color"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "INPUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<input type="checkbox" class="selectable badge" data-state-handler aria-label="Data">
+<label class="selectable badge">
+  <span class="visual-indicator active-visible" be-icon="left-check"></span>
+  <input type="checkbox" data-state-handler>
+  Data
+</label>
+`;
+
+export const displayBasic2 = `
+<input type="checkbox" class="selectable badge badge--chip" data-state-handler aria-label="Data">
+<label class="selectable badge badge--chip">
+  <span class="visual-indicator active-visible" be-icon="left-check"></span>
+  <input type="checkbox" data-state-handler>
+  Data
+</label>
+`;
+
+export const displayInputRadio = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <input class="selectable badge" type="radio" name="selectable-radio-1" aria-label="Data 1" data-state-handler>
+    <input class="selectable badge badge--chip" type="radio" name="selectable-radio-1" aria-label="Data 2" data-state-handler>
+    <label class="selectable badge">
+      <input type="radio" name="selectable-radio-1" data-state-handler>
+      <span class="visual-indicator active-visible" be-icon="left-check"></span>
+      Data 3
+    </label>
+    <label class="selectable badge badge--chip">
+      <input type="radio" name="selectable-radio-1" data-state-handler>
+      <span class="visual-indicator active-visible" be-icon="left-check"></span>
+      Data 4
+    </label>
+  </fieldset>
+  <button type="reset">Unselect</button>
+</form>
+`;
+
+export const displaySelectableSelected = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <label class="selectable-selected selectable btn">
+      <span class="active-visible">Hide not selected</span>
+      <span class="active-invisible">Show all</span>
+      <input type="checkbox" data-state-handler>
+    </label>
+    <input class="selectable badge" type="radio" name="selectable-hideable" aria-label="Data 1" data-state-handler>
+    <input class="selectable badge badge--chip" type="radio" name="selectable-hideable" aria-label="Data 2" data-state-handler>
+    <label class="selectable badge">
+      <input type="radio" name="selectable-hideable" data-state-handler>
+      <span class="visual-indicator active-visible" be-icon="left-check"></span>
+      Data 3
+    </label>
+    <label class="selectable badge badge--chip">
+      <input type="radio" name="selectable-hideable" data-state-handler>
+      <span class="visual-indicator active-visible" be-icon="left-check"></span>
+      Data 4
+    </label>
+  </fieldset>
+  <button type="reset">Unselect</button>
+</form>
+`;
+
+export const codeSelectableSelected = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <label class="selectable-selected selectable btn">
+      <span class="active-visible">Hide not selected</span>
+      <span class="active-invisible">Show all</span>
+      <input type="checkbox" data-state-handler>
+    </label>
+    <!-- Selectable datas -->
+    <input class="selectable badge" type="radio" name="selectable-hideable" aria-label="Data 1" data-state-handler>
+    <input class="selectable badge badge--chip" type="radio" name="selectable-hideable" aria-label="Data 2" data-state-handler>
+  </fieldset>
+  <button type="reset">Unselect</button>
+</form>
+`;
+
+
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `selectable` | component class |
+    | `[data-state-handler]` | the `<input>` element with this attribute is used to manage interactions and handled data |
+    | `visual-indicator` | elements with this class are used to manage the display of selected data |
+    | `active-visible` | elements with this class are made visible when data is selected |
+    | `active-invisible` | elements with this class are made visible when data is not selected |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Attributes, activation classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[selected]` | add this attribute to an element with the `selectable` class, this is used as a replacement for elements with the `[data-state-handler]` attribute, manage its interactions using javascript |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--selectable--selected-color` | white |
+    | `--selectable--selected-background` | var(--accent-color) |
+    | `--selectable--selected-border-color` | var(--accent-color) |
+    | `--selectable--selected-focus-outline` | var(--controls--focus-outline-accent) |
+  </div>
+</details>
+
+
+## Basic usage
+
+This component is designed to be combined with the `badge` or `badge--chip` classes, but without its semantic color capability, because `selectable` is designed to have only one color when data is selected.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" mark={["selectable badge", "data-state-handler", "aria-label", "visual-indicator active-visible"]} />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" mark={["selectable badge badge--chip", "data-state-handler", "aria-label", "visual-indicator active-visible"]} />
+</div>
+
+
+## Using radio input
+
+<div class="block-sample">
+  <Fragment set:html={displayInputRadio} />
+  <Code code={displayInputRadio} lang="html" mark={["name"]} />
+</div>
+
+
+## Managing selection
+
+<div class="block-sample">
+  <Fragment set:html={displaySelectableSelected} />
+  <Code code={codeSelectableSelected} lang="html" mark={["selectable-selected selectable", "active-visible", "active-invisible", "data-state-handler"]} />
+</div>

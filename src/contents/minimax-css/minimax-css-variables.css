@@ -1,0 +1,252 @@
+:root {
+  --font-style: normal;
+  --font-variant: normal;
+  --font-weight: 300; /*# Range: 300 - 400 #*/
+  --font-stretch: normal;
+  --font-size: 16px;
+  --line-height: 1.5;
+  --font-family: Lato, "Helvetica Neue", sans-serif;
+  /* --font: var(--font-style) var(--font-variant) var(--font-weight) var(--font-stretch) var(--font-size) / var(--line-height) var(--font-family); */
+  --letter-spacing: 0.06em;
+
+  --mono--font-family: "Sometype Mono", monospace, monospace;
+  --mono--font-size: 16px;
+  --mono--line-height: 1.3;
+  --mono--font-weight: 400; /*# Range: 400 - 700 #*/
+  --mono--letter-spacing: normal;
+
+  /*##########################################*/
+  --accent-color: oklch(0.59 0.11 281.84);
+
+  /*##########################################*/
+  --font-color: oklch(0.23 0.04 280.81);
+    /*# Uses for: h*, legend, pre, dt, caption, th, cks #*/
+    --var-font-color-alt-1: oklch(0.4 0.07 281.25);
+    /*# Uses for: blockquote footer, optgroup, ::placeholder #*/
+    --var-font-color-alt-2: oklch(0.54 0.01 285.38);
+    /*# Uses for: b, strong #*/
+    --var-font-color-alt-3: oklch(0.44 0.01 284.11);
+
+  --background-color: oklch(0.98 0 0);
+    /*# Uses for: --pre--background #*/
+    --var-background-color-text: oklch(0.95 0.01 285.37);
+    /*# Uses for: kbd #*/
+    --var-background-color-text-alt-1: oklch(0.36 0.02 285.26);
+
+  /*##########################################*/
+  /*# Uses for: address, blockquote, hr, p, pre, video, dl, ol, ul #*/
+  --space-level-block-element: 1.25rem;
+  /*# Uses for: article, header, nav, section, details, fieldset, figure, form, table #*/
+  --space-level-container: 1.5rem;
+
+  /*##########################################*/
+  /*# Uses for: shadow, focus #*/
+  --var-transparent-color: oklch(0.62 0.04 284.54 / 0.15);
+  --var-shadow-float--box-shadow: 0 1px 10px 0 var(--var-transparent-color);
+
+  --focus-outline: 0.25rem solid var(--var-transparent-color);
+  /*# Uses for: dialog, popover #*/
+  --backdrop--background: oklch(0.34 0.03 284.04 / 0.9);
+
+  /*##########################################*/
+  --var-boundary--border-width: 1px;
+  --var-boundary--border-style: solid;
+  /*# Uses for: --blockquote--border-color, --pre--border, --kbd_-kbd--border-color #*/
+  --var-boundary--border-color: oklch(0.82 0.02 285.18);
+  /*# Uses for: .dialog #*/
+  --var-boundary--border-color-alt-1: oklch(0.92 0.01 285.42);
+
+  /*##########################################*/
+  /* INFO: set to initial if you want chromium (webkit) browser to take effect */
+  --scrollbar-color: initial;
+  --scrollbar-width: initial;
+
+    --moz-scrollbar-color: var(--var-font-color-alt-3) transparent;
+    --moz-scrollbar-width: auto;
+
+  --webkit-scrollbar--dimension: 6px;
+  --webkit-scrollbar-track--background: transparent;
+  --webkit-scrollbar-thumb--background: oklch(0.46 0.01 284.14 / 0.3);
+  --webkit-scrollbar-thumb--border-radius: 4px;
+  --webkit-scrollbar-thumb--hover-background: var(--var-font-color-alt-3);
+  /* INFO: Set space between scrollbar and parent boundary */
+  --webkit-scrollbar--space: 4px;
+
+  /*##########################################*/
+  --body--accent-color: var(--accent-color);
+
+  /*##########################################*/
+  --dialog-popover--box-shadow: var(--var-shadow-float--box-shadow);
+
+  --dialog--color: var(--font-color);
+  --dialog--background: var(--background-color);
+  --dialog--border: 0 solid var(--var-boundary--border-color-alt-1);
+  --dialog--border-width: 1px;
+  --dialog--border-radius: .25rem;
+  --dialog--max-height: min(100vh - 5rem, 1180px);
+  --dialog--max-width: min(100vw - 3rem, 1240px);
+
+  --popover--max-height: min(100vh - 1.5rem, 1200px);
+  --popover--max-width: min(100vw - 1.5rem, 1200px);
+
+  /*##########################################*/
+  --video--border-radius: .25rem;
+
+  --img--border-radius: .25rem;
+
+  /*##########################################*/
+  --h--letter-spacing: -0.016em;
+  --h--color: var(--var-font-color-alt-1);
+  --h--margin: 2.5rem 0 1.25rem;
+
+  /* clamp(A, calc((A - .375) + X(+.1)vw), (A + .375)) */
+  --h1--font: 600 clamp(3.8rem, calc(3.425rem + 1.4vw), 4.175rem) / 1 Montserrat, sans-serif; /*# Range: 100 - 900 #*/
+  --h2--font: 600 clamp(2.97rem, calc(2.595rem + 1.3vw), 3.345rem) / 1 Montserrat, sans-serif;
+  --h3--font: 600 clamp(2.33rem, calc(1.955rem + 1.2vw), 2.705rem) / 1.125 Montserrat, sans-serif;
+  --h4--font: 600 clamp(1.82rem, calc(1.445rem + 1.1vw), 2.195rem) / 1.125 Montserrat, sans-serif;
+  --h5--font: 600 clamp(1.43rem, calc(1.055rem + 1vw), 1.805rem) / clamp(1em, 1.5em - .75vw, 1.5em) Montserrat, sans-serif;
+  --h6--font: 600 clamp(1.125rem, calc(.75rem + .9vw), 1.5rem) / clamp(1em, 1.5em - .75vw, 1.5em) Montserrat, sans-serif;
+
+  /*##########################################*/
+  --href--color: oklch(0.56 0.22 276.32);
+  --href--focus: oklch(0.6 0.2 278.19);
+  --href--visited-color: oklch(0.42 0.13 279.17);
+
+  /*##########################################*/
+  /*# Uses for: b, strong #*/
+  --bold--color: var(--var-font-color-alt-3);
+
+  /*##########################################*/
+  /*# Uses for: code kbd samp #*/
+  --cks--font: normal var(--mono--font-weight) var(--mono--font-size) var(--mono--font-family);
+
+  --code--color: var(--var-font-color-alt-1);
+  --code--background: oklch(0.96 0.02 285.32);
+
+  --kbd--color: white;
+  --kbd--background: var(--var-background-color-text-alt-1);
+  --kbd--border-radius: .25em;
+
+  --kbd_-kbd--line-height: 1.5;
+  --kbd_-kbd--border: 0 solid var(--var-boundary--border-color);
+  --kbd_-kbd--border-width: 1px 2px 3px 1px;
+  --kbd_-kbd--padding: 0 .5em .25em .25em;
+
+  --kbd__kbd--font-weight: 400;
+  --kbd__kbd--color: var(--font-color);
+
+  /*##########################################*/
+  --pre--color: var(--var-font-color-alt-1);
+  --pre--background: oklch(from var(--var-background-color-text) .9 c h / .4);
+  --pre--border: 0 var(--var-boundary--border-style) var(--var-boundary--border-color);
+  --pre--border-width: var(--var-boundary--border-width);
+  --pre--border-radius: .25rem;
+
+  /*##########################################*/
+  /* --data-quoter-marker: attr(data-quoter-marker, "\2014 \00A0"); */
+  --blockquote--border: 0 solid var(--var-boundary--border-color);
+  --blockquote--border-width: 0 0 0 4px;
+  --blockquote--border-radius: .25rem;
+  --blockquote__footer--color: var(--var-font-color-alt-2);
+  --blockquote__footer--margin: 1.25rem 0 0;
+
+  /*##########################################*/
+  --caption--font-weight: bold;
+  --caption--color: var(--var-font-color-alt-1);
+
+  --th--font-weight: 400;
+  --th--color: var(--var-font-color-alt-1);
+
+  /*##########################################*/
+  --dt--margin: 0;
+  --dd--margin: 0 0 .25em;
+  --dt--font-weight: 400;
+  --dt--color: var(--var-font-color-alt-1);
+
+  /*##########################################*/
+  --ul-ol--padding: 0 0 0 1.25em;
+  --li--margin: 0 0 .25em;
+
+  /*##########################################*/
+  --fieldset--border: 0 var(--var-boundary--border-style) var(--var-boundary--border-color);
+  --fieldset--border-width: var(--var-boundary--border-width);
+  --fieldset--border-radius: .25rem;
+
+    --legend--font-weight: 400;
+    --legend--color: var(--var-font-color-alt-1);
+
+  /*##########################################*/
+  --hr--border: var(--var-boundary--border-width) var(--var-boundary--border-style) var(--var-boundary--border-color);
+
+  /*##########################################*/
+  --progress--accent-color: var(--accent-color);
+
+  /*##########################################*/
+  --controls--color: var(--font-color);
+  --controls--font: var(--font-weight) var(--font-size) / var(--line-height) var(--font-family);
+  --controls--border-style: solid;
+  --controls--border-color: oklch(0.75 0.02 285.18);
+  --controls--border-width: 1px;
+  --controls--border-radius: .5em;
+  --controls--min-height: 2.125em;
+  --controls--padding: .125em .5em .375em;
+
+  --controls--clickable-background-color: oklch(0.96 0.01 285.53);
+  --controls--focus-outline: 2px solid oklch(0.62 0.04 284.54 / .5);
+  --controls--focus-outline-accent: 2px solid oklch(from var(--accent-color) l c h / .5);
+
+  /*##########################################*/
+  --select-min-width: 1.7em;
+
+  /*##########################################*/
+  --optgroup--color: var(--var-font-color-alt-2);
+  --option--checked-color: var(--accent-color);
+  --option--checked-background: var(--pre--background);
+
+  /*##########################################*/
+  --input--background: white;
+
+    --moz-input--padding: .125em .25em .375em;
+    --moz-input--select-padding: .125em .25em .375em;
+    --moz-btn-padding: .125em 1.25em .375em;
+
+  /*##########################################*/
+  --type-color--padding: .25rem;
+  --type-time--padding: .125em .25em .25em;
+
+  /*##########################################*/
+  --type-file--padding: 0 .125em 0 0;
+  --type-file--file-selector-button-padding: .125em .25em .375em;
+  --type-file--file-selector-button-margin: -1px 0.5em -1px -1px;
+
+  /*##########################################*/
+  --range--accent-color: var(--accent-color);
+  --range--focus-outline: var(--controls--focus-outline-accent);
+
+  /*##########################################*/
+  --checkbox--accent-color: var(--accent-color);
+  --checkbox--checked-focus-outline: var(--controls--focus-outline-accent);
+  --checkbox--border-radius: .25em;
+
+  /*##########################################*/
+  --radio--accent-color: var(--accent-color);
+  --radio--focus-outline: var(--controls--focus-outline-accent);
+  --radio--border-radius: 50%;
+  --radio--before-border-radius: 50%;
+
+  /*##########################################*/
+  --placeholder--color: var(--var-font-color-alt-2);
+
+  /*##########################################*/
+  --btn--font: normal 400 var(--font-size) / 1.5 var(--font-family);
+  --btn--color: oklch(0.36 0.02 285.26);
+  --btn--background: var(--controls--clickable-background-color);
+  --btn--border: 0 solid var(--controls--border-color);
+  --btn--border-width: 1px;
+  --btn--border-radius: 1em;
+  --btn--display: inline-flex;
+  --btn--gap: .75em;
+  --btn--align-items: baseline;
+  --btn--padding: .125em 1.25em .375em;
+  --btn--box-shadow: 0 2px 2px 0 var(--var-transparent-color);
+}

@@ -1,0 +1,291 @@
+---
+title: "Tabs"
+description: "Komponen yang digunakan untuk mengelompokkan konten ke sebuah panel, yang bisa dipilih untuk ditampilkan atau di sembunyikan"
+image:
+    url: ""
+    alt: ""
+toc: ["Kelas, atribut dan elemen penyusun",]
+tags: []
+category: "COLLECTION"
+
+
+en-title: "Tabs"
+en-description: "A component used to group content into a panel that can be selected to be shown or hidden"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="tabs">
+  <div class="tabs__nav">
+    <input type="radio" data-tab-select-handler class="tab__nav" name="radio-test" aria-label="Tab 1" checked>
+    <input type="radio" data-tab-select-handler class="tab__nav" name="radio-test" aria-label="Tab 2">
+    <input type="radio" data-tab-select-handler class="tab__nav" name="radio-test" aria-label="Tab 3">
+  </div>
+  <div class="tabs__content">
+    <div class="tab__content">
+      <p>
+        The quick brown fox jumps over the lazy dog.
+      </p>
+    </div>
+    <div class="tab__content">
+      <p>
+        Sphinx of black quartz, judge my vow.
+      </p>
+    </div>
+    <div class="tab__content">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayBasic2 = `
+<div class="tabs">
+  <div class="tabs__nav">
+    <label class="tab__nav">
+      <input type="radio" data-tab-select-handler name="tab-handler" checked>
+      Tab 1
+    </label>
+    <label class="tab__nav">
+      <input type="radio" data-tab-select-handler name="tab-handler">
+      Tab 2
+    </label>
+    <label class="tab__nav">
+      <input type="radio" data-tab-select-handler name="tab-handler">
+      Tab 3
+    </label>
+  </div>
+  <div class="tabs__content">
+    <div class="tab__content">
+      <p>
+        The quick brown fox jumps over the lazy dog.
+      </p>
+    </div>
+    <div class="tab__content">
+      <p>
+        Sphinx of black quartz, judge my vow.
+      </p>
+    </div>
+    <div class="tab__content">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayDataTabActive = `
+<div class="tabs">
+  <div class="tabs__nav">
+    <label class="tab__nav">
+      Tab 1
+    </label>
+    <label class="tab__nav" data-tab-active="true">
+      Tab 2
+    </label>
+    <label class="tab__nav">
+      Tab 3
+    </label>
+  </div>
+  <div class="tabs__content">
+    <div class="tab__content">
+      <p>
+        The quick brown fox jumps over the lazy dog.
+      </p>
+    </div>
+    <div class="tab__content" data-tab-active="true">
+      <p>
+        Sphinx of black quartz, judge my vow.
+      </p>
+    </div>
+    <div class="tab__content">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeDataTabActive = `
+<div class="tabs">
+  <div class="tabs__nav">
+    <label class="tab__nav"></label>
+    <label class="tab__nav" data-tab-active="true"></label>
+    <label class="tab__nav"></label>
+  </div>
+  <div class="tabs__content">
+    <div class="tab__content"></div>
+    <div class="tab__content" data-tab-active="true"></div>
+    <div class="tab__content"></div>
+  </div>
+</div>
+`;
+
+export const displayAriaSelected = `
+<div class="tabs">
+  <div class="tabs__nav">
+    <label class="tab__nav">
+      Tab 1
+    </label>
+    <label class="tab__nav">
+      Tab 2
+    </label>
+    <label class="tab__nav" aria-selected="true">
+      Tab 3
+    </label>
+  </div>
+  <div class="tabs__content">
+    <div class="tab__content">
+      <p>
+        The quick brown fox jumps over the lazy dog.
+      </p>
+    </div>
+    <div class="tab__content">
+      <p>
+        Sphinx of black quartz, judge my vow.
+      </p>
+    </div>
+    <div class="tab__content" data-tab-active="true">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeAriaSelected = `
+<div class="tabs">
+  <div class="tabs__nav">
+    <label class="tab__nav"></label>
+    <label class="tab__nav"></label>
+    <label class="tab__nav" aria-selected="true"></label>
+  </div>
+  <div class="tabs__content">
+    <div class="tab__content"></div>
+    <div class="tab__content"></div>
+    <div class="tab__content" data-tab-active="true"></div>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `tabs` | kelas komponen |
+    | `tabs__nav` | elemen dengan kelas ini digunakan untuk menampung kontrol-kontrol pemilih panel aktif |
+    | `tab__nav` | elemen dengan kelas ini untuk pemilih panel aktif |
+    | `[data-tab-select-handler]` | elemen `<input type="radio">` dengan atribut ini digunakan untuk menangani interaksi pemilihan bilah aktif |
+    | `[aria-label]` | atribut ini digunakan untuk memberi judul kontrol pemilih panel jika elemen `tab__nav` nya adala h `<input type="radio">` |
+    | `tabs__content` | elemen dengan kelas ini digunakan untuk menampung elemen-elemen `tab__content` |
+    | `tab__content` | elemen dengan kelas ini digunakan untuk menampung konten yang ditampilkan |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Atribut, kelas aktivasi:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `[data-tab-active="true"]` | berikan atribut ini ke elemen dengan kelas `tab__nav` dan `tab__content` untuk menyatakan panel sedang aktif |
+    | `[aria-selected="true"]` | berikan atribut ini ke elemen dengan kelas `tab__nav` untuk menyatakan panel sedang aktif |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `tabs--right` | memberikan tampilan kontrol pemilih panel aktif berada di kanan |
+    | `tabs--bottom` | memberikan tampilan kontrol pemilih panel aktif berada di bawah |
+    | `tabs--left` | memberikan tampilan kontrol pemilih panel aktif berada di kiri |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--tabs--gap` | initial |
+    | `--tabs--filter-border` | var(--var-shadow-interactive--filter) |
+    |  |
+    | `--tab__nav--border` | 0 var(--var-boundary--border-style) var(--var-boundary--border-color) |
+    | `--tab__nav--border-width` | var(--var-boundary--border-width) |
+    | `--tab__nav--border-radius` | .25rem .25rem 0 0 |
+    | `--tab__nav--padding` | .25em .75em |
+    |  |
+    | `--tab__nav--selected-background` | var(--background-color) |
+    | `--tab__nav--selected-border-width` | 1px 1px 0 1px |
+    |  |
+    | `--tabs__content--background` | var(--background-color) |
+    | `--tabs__content--border` | 0 var(--var-boundary--border-style) var(--var-boundary--border-color) |
+    | `--tabs__content--border-width` | var(--var-boundary--border-width) |
+    | `--tabs__content--border-radius` | 0 .25rem .25rem |
+    | `--tabs__content--margin` | -1px 0 0 |
+    | `--tabs__content--padding` | 1em |
+    |  |
+    | `--tabs--right_-tab__nav-selected-border-width` | 1px 1px 1px 0 |
+    | `--tabs--right_-tab__nav-border-radius` | 0 .25em .25em 0 |
+    | `--tabs--right_-tabs__content-border-radius` | .25rem 0 .25rem .25rem |
+    | `--tabs--right_-tabs__content-margin` | 0 -1px 0 0 |
+    | `--tabs--bottom_-tab__nav-selected-border-width` | 0 1px 1px 1px |
+    | `--tabs--bottom_-tab__nav-border-radius` | 0 0 .25em .25em |
+    | `--tabs--bottom_-tabs__content-border-radius` | .25rem .25rem .25rem 0 |
+    | `--tabs--bottom_-tabs__content-margin` | 0 0 -1px 0 |
+    | `--tabs--left_-tab__nav-selected-border-width` | 1px 0 1px 1px |
+    | `--tabs--left_-tab__nav-border-radius` | .25em 0 0 .25em |
+    | `--tabs--left_-tabs__content-border-radius` | 0 .25rem .25rem .25rem |
+    | `--tabs--left_-tabs__content-margin` | 0 0 0 -1px |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" mark={["tabs", "tabs__nav", 'input type="radio" data-tab-select-handler', "tab__nav", "name", "aria-label", "checked", "tabs__content", "tab__content"]} />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" mark={["tabs", "tabs__nav", 'label class="tab__nav"', 'input type="radio" data-tab-select-handler', "name", "checked", "tabs__content", "tab__content"]} />
+</div>
+
+
+## Menggunakan atribut "[data-tab-active='true']" dengan javascript
+
+<div class="block-sample">
+  <Fragment set:html={displayDataTabActive} />
+  <Code code={displayDataTabActive} lang="html" mark='data-tab-active="true"' />
+</div>
+
+
+## Menggunakan atribut "[aria-selected='true']" dengan javascript
+
+<div class="block-sample">
+  <Fragment set:html={displayAriaSelected} />
+  <Code code={displayAriaSelected} lang="html" mark={['aria-selected="true"', 'data-tab-active="true"']} />
+</div>

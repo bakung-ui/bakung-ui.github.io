@@ -1,0 +1,76 @@
+---
+title: "Dialog"
+description: "The dialog HTML element represents a modal or non-modal dialog box"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "FEEDBACK"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic = `
+<button command="show-modal" commandFor="native-dialog">Toggle dialog</button>
+<dialog id="native-dialog">
+  <span><b>Dialog title</b></span>
+  <p>
+    Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+  </p>
+  <div>
+    <form method="dialog">
+      <button type="submit" value="confirm">Confirm</button>
+      <button type="submit" value="cancel">Close</button>
+    </form>
+  </div>
+</dialog>
+`;
+
+export const displayNotice = `
+<button command="show-modal" commandFor="dialog-notice">Toggle dialog</button>
+<dialog id="dialog-notice" class="notice-alt popup-xs-alt-1">
+  <div class="notice__header">
+    <b>Dialog title</b>
+  </div>
+  <div class="notice__content">
+    <p>
+      Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+    </p>
+  </div>
+  <div class="notice__footer">
+    <form method="dialog">
+      <button type="submit" value="confirm">Confirm</button>
+      <button type="submit" value="cancel">Close</button>
+    </form>
+  </div>
+</dialog>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Basic usage
+
+`<dialog>` is a native browser element without sub-elements or a rigid structural hierarchy, it functions as a wrapper while natively managing its own show and hide interactions.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+  <Code code={displayBasic} lang="html" />
+</div>
+
+
+## Inspiring
+
+
+### Add "notice" or "notice-alt"
+
+The `notice` or `notice-alt` components are designed to pair seamlessly with parent container elements, such as the `<dialog>` element, creating a more structured visual presentation. To adjust the window size, use the `popup-xs-alt-1` class located under the `helper` category.
+
+<div class="block-sample">
+  <Fragment set:html={displayNotice} />
+  <Code code={displayNotice} lang="html" mark="notice-alt popup-xs-alt-1" />
+</div>

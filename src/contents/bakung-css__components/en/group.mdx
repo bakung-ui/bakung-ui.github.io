@@ -1,0 +1,175 @@
+---
+title: "Group"
+description: "Used to group elements and components into a view or even a new component"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "CONTAINER / LAYOUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="group">
+  <span>I'm label</span>
+  <input type="text" placeholder="I'm input">
+  <button>I am Button</button>
+</div>
+`;
+
+export const displayBasic2 = `
+<div class="group">
+  <span class="group__label">I'm label</span>
+  <input class="group__input" type="text" placeholder="I'm input">
+  <button class="group__action">I am Button</button>
+</div>
+`;
+
+export const displayInheritProperties = `
+<div class="group-vertical group--border group--border-radius" style="border-width: 3px; border-radius: .75rem; display: inline-flex;">
+  <button class="btn btn--normal">I am a button</button>
+  <button class="btn btn--important">I am too</button>
+  <button class="btn btn--critical">I am three</button>
+</div>
+`;
+
+export const displayControlsBorder = `
+<div class="group group--controls-border">
+  <span class="group__label">I'm label</span>
+  <input class="group__input" type="text" placeholder="I'm input">
+  <button class="group__action btn btn--normal">I am Button</button>
+</div>
+`;
+
+export const displayButtonsBorder = `
+<div class="group group--buttons-border">
+  <span class="group__label">I'm label</span>
+  <input class="group__input" type="text" placeholder="I'm input">
+  <button class="group__action btn btn--normal">I am Button</button>
+</div>
+`;
+
+export const displayGroupInGroup = `
+<div class="group" style="gap:.50rem; overflow: auto hidden; padding: .5rem 0;">
+  <button class="">Prev</button>
+  <div class="group group--buttons-border">
+    <button class="group__action">1</button>
+    <button class="group__action">2</button>
+    <button class="group__action">3</button>
+    <span class="group__action">...</span>
+    <button class="group__action">8</button>
+    <button class="group__action">9</button>
+    <button class="group__action">10</button>
+  </div>
+  <button class="">Next</button>
+</div>
+`;
+
+export const codeGroupInGroup = `
+<div class="group" style="gap:.50rem;">
+  <button class="">Prev</button>
+  <div class="group group--buttons-border">
+    <button class="group__action">1</button>
+    <button class="group__action">2</button>
+    <button class="group__action">3</button>
+    <span class="group__action">...</span>
+    <button class="group__action">8</button>
+    <button class="group__action">9</button>
+    <button class="group__action">10</button>
+  </div>
+  <button class="">Next</button>
+</div>
+`;
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `group` | component class |
+    | `group-vertical` | vertical layout wrapper replacing the standard `group` element |
+    | `group__label` | elements with this class are used as labels |
+    | `group__input` | elements with this class are used as inputs |
+    | `group__action` | elements with this class are used as action buttons |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `group--border` | makes sub-elements inherit the border property values of the parent element |
+    | `group--border-radius` | makes the first and last sub-elements inherit the `border-radius` values of the parent element |
+    | `group--controls-border` | like a combination of the classes `group--border` and `group--border-radius`, but based on values from the Variables `var(--controls--border-*)` |
+    | `group--buttons-border` | like a combination of the classes `group--border` and `group--border-radius`, but based on values from the Variables `var(--btn--border-*)` |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--group__label--padding` | .125em .5em .375em |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" mark="group-vertical" />
+</div>
+
+
+## "group--border" and "group--border-radius"
+
+Add the class `group--border` to be able to set the border-color, border-size, border-width, and the class `group--border-radius` for the `border-radius` property; both of these classes make the corresponding property values on the parent inherited by its sub-elements.
+
+<div class="block-sample">
+  <Fragment set:html={displayInheritProperties} />
+  <Code code={displayInheritProperties} lang="html" mark={["group--border", "group--border-radius", 'style="border-width: 3px; border-radius: .75rem; display: inline-flex;']} />
+</div>
+
+
+## Border "controls"
+
+<div class="block-sample">
+  <Fragment set:html={displayControlsBorder} />
+  <Code code={displayControlsBorder} lang="html" mark="group--controls-border" />
+</div>
+
+
+## Border "button"
+
+<div class="block-sample">
+  <Fragment set:html={displayButtonsBorder} />
+  <Code code={displayButtonsBorder} lang="html" mark="group--buttons-border" />
+</div>
+
+
+## Group in group
+
+<div class="block-sample">
+  <Fragment set:html={displayGroupInGroup} />
+  <Code code={codeGroupInGroup} lang="html" />
+</div>

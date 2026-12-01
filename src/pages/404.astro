@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import HeaderFooterLayout from "../layouts/HeaderFooter.astro";
+
+/*
+{lang}/bakung-ui/index
+*/
+const postTitle = "Error 404";
+const postDescription = "Page not found";
+const postClass = "error-404";
+---
+
+<HeaderFooterLayout lang="en" postTitle={postTitle} postDescription={postDescription} postClass={postClass}>
+  <main>
+    <div class="hero">
+      <h1 class="error">
+        404
+      </h1>
+      
+      Sorry i am too lazy to create what you want to search.
+    </div>
+  </main>
+</HeaderFooterLayout>
+

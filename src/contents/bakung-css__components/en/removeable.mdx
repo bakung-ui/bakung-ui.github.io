@@ -1,0 +1,283 @@
+---
+title: "Removeable"
+description: "The component used to change selected data to unselected (deleted) status"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "INPUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <input type="checkbox" class="removeable badge" data-state-handler aria-label="Data" checked>
+    <label class="removeable badge">
+      Data
+      <input type="checkbox" data-state-handler checked>
+    </label>
+  </fieldset>
+  <button type="reset">Reset</button>
+</form>
+`;
+
+export const codeBasic1 = `
+<input type="checkbox" class="removeable badge" data-state-handler aria-label="Data" checked>
+<label class="removeable badge">
+  Data
+  <input type="checkbox" data-state-handler checked>
+</label>
+`;
+
+export const displayBasic2 = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <input type="checkbox" class="removeable badge badge--chip" data-state-handler aria-label="Data" checked>
+    <label class="removeable badge badge--chip">
+      Data
+      <input type="checkbox" data-state-handler checked>
+    </label>
+  </fieldset>
+  <button type="reset">Reset</button>
+</form>
+`;
+
+export const codeBasic2 = `
+<input type="checkbox" class="removeable badge badge--chip" data-state-handler aria-label="Data" checked>
+<label class="removeable badge badge--chip">
+  Data
+  <input type="checkbox" data-state-handler checked>
+</label>
+`;
+
+export const displayRemoveableToggle = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <span class="removeable badge">
+      Data 1
+      <label class="removeable__toggle btn btn--icon">
+        <i be-icon="x"></i>
+        <input type="checkbox" data-state-handler checked>
+      </label>
+    </span>
+    <span class="removeable badge badge--chip">
+      Data 2
+      <label class="removeable__toggle btn btn--icon">
+        <i be-icon="x"></i>
+        <input type="checkbox" data-state-handler checked>
+      </label>
+    </span>
+  </fieldset>
+  <button type="reset">Reset</button>
+</form>
+`;
+
+export const codeRemoveableToggle = `
+<span class="removeable badge">
+  Data 1
+  <label class="removeable__toggle btn btn--icon">
+    <i be-icon="x"></i>
+    <input type="checkbox" data-state-handler checked>
+  </label>
+</span>
+<span class="removeable badge badge--chip">
+  Data 2
+  <label class="removeable__toggle btn btn--icon">
+    <i be-icon="x"></i>
+    <input type="checkbox" data-state-handler checked>
+  </label>
+</span>
+`;
+
+export const displayRemoveableSelected = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <label class="removeable-selected selectable badge">
+      <span class="active-visible">Hide removing</span>
+      <span class="active-invisible">Show all</span>
+      <input type="checkbox" data-state-handler>
+    </label>
+    <input type="checkbox" class="removeable badge" data-state-handler aria-label="Data 1" checked>
+    <input type="checkbox" class="removeable badge badge--chip" data-state-handler aria-label="Data 2" checked>
+    <label class="removeable badge">
+      Data 3
+      <input type="checkbox" data-state-handler checked>
+    </label>
+    <label class="removeable badge badge--chip">
+      Data 4
+      <input type="checkbox" data-state-handler checked>
+    </label>
+  </fieldset>
+  <button type="reset">Reset</button>
+</form>
+`;
+
+export const codeRemoveableSelected = `
+<fieldset>
+  <label class="removeable-selected selectable badge">
+    <span class="active-visible">Hide removing</span>
+    <span class="active-invisible">Show all</span>
+    <input type="checkbox" data-state-handler>
+  </label>
+  <!-- Removeable datas -->
+  <input type="checkbox" class="removeable badge" data-state-handler aria-label="Data 1" checked>
+  <input type="checkbox" class="removeable badge badge--chip" data-state-handler aria-label="Data 2" checked>
+</fieldset>
+`;
+
+export const displayRemoveableSemanticColors = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <input type="checkbox" class="removeable badge badge--accent" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--low" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--normal" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--important" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--critical" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--success" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--info" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--caution" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--warning" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--error" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--danger" data-state-handler aria-label="Removeable" checked>
+  </fieldset>
+  <button type="reset">Reset</button>
+</form>
+`;
+
+export const codeRemoveableSemanticColors = `
+<input type="checkbox" class="removeable badge badge--accent" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--low" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--normal" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--important" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--critical" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--success" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--info" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--caution" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--warning" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--error" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--danger" data-state-handler aria-label="Removeable" checked>
+`;
+
+export const displayRemoveableBorderedSemanticColors = `
+<form>
+  <fieldset class="group flex-wrap gap-.50">
+    <input type="checkbox" class="removeable badge badge--chip badge--accent" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--low" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--normal" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--important" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--critical" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--success" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--info" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--caution" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--warning" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--error" data-state-handler aria-label="Removeable" checked>
+    <input type="checkbox" class="removeable badge badge--chip badge--danger" data-state-handler aria-label="Removeable" checked>
+  </fieldset>
+  <button type="reset">Reset</button>
+</form>
+`;
+
+export const codeRemoveableBorderedSemanticColors = `
+<input type="checkbox" class="removeable badge badge--chip badge--accent" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--low" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--normal" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--important" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--critical" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--success" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--info" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--caution" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--warning" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--error" data-state-handler aria-label="Removeable" checked>
+<input type="checkbox" class="removeable badge badge--chip badge--danger" data-state-handler aria-label="Removeable" checked>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `removeable` | component class |
+    | `[data-state-handler]` | a `<input type="checkbox">` element with this attribute manages user interactions and inputs |
+    | `removeable-selected` | an element with this class is used to manage the display and hiding of unselected `removeable` items. |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Theme Color Classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `badge--accent` |  |
+    | `badge--low` |  |
+    | `badge--normal` |  |
+    | `badge--important` |  |
+    | `badge--critical` |  |
+    | `badge--info` |  |
+    | `badge--success` |  |
+    | `badge--caution` |  |
+    | `badge--warning` |  |
+    | `badge--error` |  |
+    | `badge--danger` |  |
+  </div>
+</details>
+
+
+## Basic usage
+
+This component is designed to be combined with the `badge` and `badge--chip` classes.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={codeBasic1} lang="html" mark={["removeable badge", "aria-label", "data-state-handler"]} />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={codeBasic2} lang="html" mark={["removeable badge badge--chip", "aria-label", "data-state-handler"]} />
+</div>
+
+
+## "removeable__toggle" usage
+
+Avoid accidental deletion errors by moving the interaction element inside "removeable__toggle".
+
+<div class="block-sample">
+  <Fragment set:html={displayRemoveableToggle} />
+  <Code code={codeRemoveableToggle} lang="html" mark={["removeable", "removeable__toggle"]} />
+</div>
+
+
+## Managing selection
+
+Ensure that the `removeable-selected` and `removeable` components are inside the same parent element, not located inside further sub-elements.
+
+<div class="block-sample">
+  <Fragment set:html={displayRemoveableSelected} />
+  <Code code={codeRemoveableSelected} lang="html" mark={["removeable-selected selectable", "active-visible", "active-invisible", "data-state-handler"]} />
+</div>
+
+
+## Semantic colors
+
+<div class="block-sample">
+  <Fragment set:html={displayRemoveableSemanticColors} />
+  <Code code={codeRemoveableSemanticColors} lang="html" mark={["badge--accent", "badge--low", "badge--normal", "badge--important", "badge--critical", "badge--info", "badge--success", "badge--caution", "badge--warning", "badge--error", "badge--danger"]} />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayRemoveableBorderedSemanticColors} />
+  <Code code={codeRemoveableBorderedSemanticColors} lang="html" mark={["badge--accent", "badge--low", "badge--normal", "badge--important", "badge--critical", "badge--info", "badge--success", "badge--caution", "badge--warning", "badge--error", "badge--danger"]} />
+</div>

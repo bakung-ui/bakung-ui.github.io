@@ -1,0 +1,31 @@
+---
+title: "Mengetahui variabel-variabel tersedia berserta nilainya"
+description: "Dengan mengetahui nilai variabel-variabel tersedia, akan memudahkan penyesuaian untuk tiap projek yang akan dibuat"
+image:
+    url: ""
+    alt: ""
+postId: ""
+---
+import BakungCssVariables from "../bakung-css-variables.css?raw"
+import { Code } from 'astro-expressive-code/components';
+
+
+# Variabel-variabel, nilai dan fungsinya
+___
+
+Perlu diingat [miniMAX.css](https://github.com/bakung-ui/minimax.css) adalah pondasi dasar Bakung.css, jadi kamu mungkin perlu penyesuaian juga di variabel-variabel bawaannya, kalau belum mengetahuinya kamu bisa membaca [variabel-variabel miniMAX.css](/id/minimax-css/variabel-variabel/).
+
+## Kaidah penamaan
+
+Bentuk umum variabel adalah `--{elemen}--{properti}`, contoh penulisannya `--btn--font`, dari penamaanya harus mudah diketahui kalau variabel ini menampung nilai `font` untuk elemen `button`. Bentuk penulisan variabel akan berubah saat elemen dalam kondisi tertentu (misal `:focus`), maka penulisannya adalah `--btn--focus-outline`.
+
+Sejumlah variabel penamaannya hanya menggunakan nama properti tanpa elemen, seperti `--font-color`, dikarenakan variabel ini digunakan disejumlah elemen berbeda.
+
+Sama seperti bentuk penamaan sebelumnya, variabel ini tidak menyertakan nama elemen, penggunaanya ke kelompok elemen yang memiliki kesamaan, contohnya adalah `--space-level-container` digunakan secara menyeluruh untuk menampung nilai jarak antar elemen untuk tingkat elemen penampung seperti `form`, dan `--controls--border-color` digunakan pada elemen kontrol seperti `input`, `select`, juga `textarea`.
+
+Jenis variabel terakhir memiliki bentuk penulisan berawalan `--var-*`,  variabel ini tidak tetap (baku), kedepannya bisa dihapus atau memiliki penamaan yang berbeda, penggunaanya tidak langsung ke elemen, hanya dibuat untuk menyimpan nilai yang kembali digunakan oleh sejumlah variabel berbeda.
+
+
+## Variabel-variabel dan nilainya
+
+<Code code={BakungCssVariables} lang="html"/>

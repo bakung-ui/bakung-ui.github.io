@@ -1,0 +1,136 @@
+---
+title: "Avatar"
+description: "The component used to digitally represent the user"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "DATA"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<span class="avatar" aria-label="John Kosack">
+  <img src="/assets/potrait.png" />
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const codeBasic1 = `
+<span class="avatar" aria-label="John Kosack">
+  <img src="..." />
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const displayBasic2 = `
+<span class="avatar" aria-label="John Kosack">
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const codeBasic2 = `
+<span class="avatar" aria-label="John Kosack">
+  <span class="avatar__indicator"></span>
+</span>
+`;
+
+export const displayFontSize = `
+<span class="avatar" aria-label="John" style="font-size: 2rem;">
+</span>
+`;
+
+export const codeFontSize = `
+<span class="avatar" aria-label="John" style="font-size: 2rem;">
+</span>
+`;
+
+export const displayCircle = `
+<span class="avatar avatar--circle" aria-label="John Kosack" style="font-size: 2rem;">
+  <img src="/assets/potrait.png" />
+  <span class="avatar__indicator bg-caution-50"></span>
+</span>
+`;
+
+export const codeCircle = `
+<span class="avatar avatar--circle" aria-label="John Kosack" style="font-size: 2rem;">
+  <img src="..." />
+  <span class="avatar__indicator bg-caution-50"></span>
+</span>
+`;
+
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `avatar--circle` | renders a circular element |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Specific attributes, classes, and functions:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[aria-label]` | an attribute used for rendering the user profile name |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--avatar--font` | 500 .75rem var(--font-family) |
+    | `--avatar--background` | var(--var-background-color-text) |
+    | `--avatar--border-radius` | .125em |
+    | `--avatar--dimension` | 2.5em |
+    | `--avatar--label-font-size` | .75em |
+    | `--avatar--label-color` | var(--font-color) |
+    | `--avatar__indicator--box-shadow` | 0 0 0 1px var(--color-base-5) |
+    | `--avatar__indicator--dimension` | clamp(10px, .5em, 1rem) |
+    | `--avatar__indicator--inset` | 0 -.25em auto auto |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={codeBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={codeBasic2} lang="html" />
+</div>
+
+## Changes the size
+
+<div class="block-sample">
+  <Fragment set:html={displayFontSize}/>
+  <Code code={codeFontSize} lang="html" mark="font-size: 2rem" />
+</div>
+
+## Renders a circular element
+
+<div class="block-sample">
+  <Fragment set:html={displayCircle} />
+  <Code code={codeCircle} lang="html" mark="avatar avatar--circle" />
+</div>

@@ -1,0 +1,243 @@
+---
+title: "Button"
+description: "A button element that accepts user interaction to perform a subsequent action"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "INPUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<button>
+  Button
+</button>
+`;
+
+export const displayBasic2 = `
+<a class="btn" href="#">
+  Button
+</a>
+`;
+
+export const displayBasic3 = `
+<button disabled>
+  On progress
+  <span class="visual-indicator"><span be-icon="loading"></span></span>
+</button>
+`;
+
+export const displayBasic4 = `
+<button disabled>
+  <span class="visual-aside"><span be-icon="rectangle"></span></span>
+  Disabled button
+</button>
+`;
+
+export const displaySemanticColors = `
+<div class="group flex-wrap gap-.50">
+  <a class="btn btn--accent">Accent</a>
+  <a class="btn btn--low">Low</a>
+  <a class="btn btn--normal">Normal</a>
+  <a class="btn btn--important">Important</a>
+  <a class="btn btn--critical">Critical</a>
+  <a class="btn btn--success">Success</a>
+  <a class="btn btn--info">Info</a>
+  <a class="btn btn--caution">Caution</a>
+  <a class="btn btn--warning">Warning</a>
+  <a class="btn btn--error">Error</a>
+  <a class="btn btn--danger">Danger</a>
+</div>
+`;
+
+export const codeSemanticColors = `
+<a class="btn btn--accent">Accent</a>
+<a class="btn btn--low">Low</a>
+<a class="btn btn--normal">Normal</a>
+<a class="btn btn--important">Important</a>
+<a class="btn btn--critical">Critical</a>
+<a class="btn btn--success">Success</a>
+<a class="btn btn--info">Info</a>
+<a class="btn btn--caution">Caution</a>
+<a class="btn btn--warning">Warning</a>
+<a class="btn btn--error">Error</a>
+<a class="btn btn--danger">Danger</a>
+`;
+
+export const displayBorderedSemanticColors = `
+<div class="group flex-wrap gap-.50">
+  <button class="btn--bordered btn--accent">Accent</button>
+  <button class="btn--bordered btn--low">Low</button>
+  <button class="btn--bordered btn--normal">Normal</button>
+  <button class="btn--bordered btn--important">Important</button>
+  <button class="btn--bordered btn--critical">Critical</button>
+  <button class="btn--bordered btn--success">Success</button>
+  <button class="btn--bordered btn--info">Info</button>
+  <button class="btn--bordered btn--caution">Caution</button>
+  <button class="btn--bordered btn--warning">Warning</button>
+  <button class="btn--bordered btn--error">Error</button>
+  <button class="btn--bordered btn--danger">Danger</button>
+</div>
+`;
+
+export const codeBorderedSemanticColors = `
+<button class="btn--bordered btn--accent">Accent</button>
+<button class="btn--bordered btn--low">Low</button>
+<button class="btn--bordered btn--normal">Normal</button>
+<button class="btn--bordered btn--important">Important</button>
+<button class="btn--bordered btn--critical">Critical</button>
+<button class="btn--bordered btn--success">Success</button>
+<button class="btn--bordered btn--info">Info</button>
+<button class="btn--bordered btn--caution">Caution</button>
+<button class="btn--bordered btn--warning">Warning</button>
+<button class="btn--bordered btn--error">Error</button>
+<button class="btn--bordered btn--danger">Danger</button>
+`;
+
+export const displayBtnGhost = `
+<a class="btn btn--ghost">Button</a>
+`;
+
+export const displayBtnText = `
+<a class="btn btn--text">Button</a>
+`;
+
+export const displayBtnIcon = `
+<a class="btn btn--icon">
+  <span be-icon="x"></span>
+</a>
+`;
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `btn--bordered` | used in combination with color theme modifier classes so that color changes apply only to the border |
+    | `btn--ghost` | features a translucent appearance with a grayish background and no border |
+    | `btn--text` | renders as plain text |
+    | `btn--icon` | removes default button styling, used when displaying icons only |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Theme Color Classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `btn--accent` |  |
+    | `btn--low` |  |
+    | `btn--normal` |  |
+    | `btn--important` |  |
+    | `btn--critical` |  |
+    | `btn--info` |  |
+    | `btn--success` |  |
+    | `btn--caution` |  |
+    | `btn--warning` |  |
+    | `btn--error` |  |
+    | `btn--danger` |  |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Specific attributes, classes, and functions:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[disabled]` | applies a darkened visual style to indicate an inactive or disabled state |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--btn--icon-font-size` | var(--btn--font-size) |
+    | `--btn--icon-background` | oklch(0.98 0 0 / 0.5) |
+    | `--btn--icon-border` | 0px solid var(--var-boundary--border-color-alt-1) |
+    | `--btn--icon-border-width` | 1px |
+    | `--btn--icon-border-radius` | .5em |
+    | `--btn--icon-width` | 1.75rem |
+    | `--btn--icon-padding` | unset |
+    |  |  |
+    | `--btn--icon-focus-hover__-sub-el-scale` | 1.125 |
+    | `--btn--icon-active__-sub-el-scale` | .9 |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" />
+</div>
+
+Adding the `btn` class renders any element as a button.
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" mark="btn"/>
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic3} />
+  <Code code={displayBasic3} lang="html" />
+</div>
+
+
+## Semantic colors
+
+<div class="block-sample">
+  <Fragment set:html={displaySemanticColors} />
+  <Code code={codeSemanticColors} lang="html" mark={["btn--accent", "btn--low", "btn--normal", "btn--important", "btn--critical", "btn--info", "btn--success", "btn--caution", "btn--warning", "btn--error", "btn--danger"]} />
+</div>
+
+
+## Button border variant "btn--bordered"
+
+When using the `<button>` element, the `btn` class is not required.
+
+<div class="block-sample">
+  <Fragment set:html={displayBorderedSemanticColors} />
+  <Code code={codeBorderedSemanticColors} lang="html" mark="btn--bordered" />
+</div>
+
+
+## Ghost style variant "btn--ghost"
+
+<div class="block-sample">
+  <Fragment set:html={displayBtnGhost} />
+  <Code code={displayBtnGhost} lang="html" mark="btn--ghost" />
+</div>
+
+
+## Text button variant "btn--text"
+
+<div class="block-sample">
+  <Fragment set:html={displayBtnText} />
+  <Code code={displayBtnText} lang="html" mark="btn--text" />
+</div>
+
+
+## Icon Button Variant "btn--icon"
+
+<div class="block-sample">
+  <Fragment set:html={displayBtnIcon} />
+  <Code code={displayBtnIcon} lang="html" mark="btn--icon" />
+</div>

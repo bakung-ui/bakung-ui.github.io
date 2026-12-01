@@ -1,0 +1,515 @@
+---
+title: "Appear (+ Offcanvas)"
+description: "A container component that transitions from a hidden to a visible state, and can be positioned either statically between elements or float into the screen from the outside"
+image:
+  url: ""
+  alt: ""
+tags: []
+category: "CONTAINER / LAYOUT"
+---
+
+import { Code } from "astro-expressive-code/components";
+
+export const displayBasic = `
+<button commandFor="appear-toggle-handler" command="toggle-popover">
+  Toggle show <code>appear</code>
+</button>
+<p>Can be displayed anywhere:</p>
+<div class="appear">
+  <div id="appear-toggle-handler" data-appear-handler popover="manual"></div>
+  <div class="appear__overflow">
+    <div class="appear__content">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over
+        the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeBasic = `
+<button commandFor="appear-toggle-handler" command="toggle-popover">
+  Toggle show
+</button>
+<div class="appear">
+  <div id="appear-toggle-handler" data-appear-handler popover="manual"></div>
+  <div class="appear__overflow">
+    <div class="appear__content">
+      <!-- Appear content -->
+    </div>
+  </div>
+</div>
+`;
+
+export const displayOffcanvas = `
+<button commandFor="appear-offcanvas-top-handler" command="toggle-popover">
+  Toggle show <code>appear</code>
+</button>
+<div class="appear appear--offcanvas">
+  <div id="appear-offcanvas-top-handler" data-appear-handler popover="manual"></div>
+  <div class="appear__overflow">
+    <div class="appear__content">
+      <p>
+        Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+      </p>
+    </div>
+  </div>
+  <button class="appear__toggle" commandFor="appear-offcanvas-top-handler" command="toggle-popover"></button>
+</div>
+`;
+
+export const codeOffcanvas = `
+<button commandFor="appear-offcanvas-top-handler" command="toggle-popover">
+  Toggle show
+</button>
+<div class="appear appear--offcanvas">
+  <div id="appear-offcanvas-top-handler" data-appear-handler popover="manual"></div>
+  <div class="appear__overflow">
+    <div class="appear__content">
+      <!-- Appear content -->
+    </div>
+  </div>
+  <button class="appear__toggle" commandFor="appear-offcanvas-top-handler" command="toggle-popover"></button>
+</div>
+`;
+
+export const displayWithLayout = `
+<div style="display: flex; height: 300px;">
+  <div class="appear appear--left">
+    <div id="appear-left-toggle-handler" data-appear-handler popover="manual"></div>
+    <div class="appear__overflow">
+      <div class="appear__content">
+        <p>
+          Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="appear-side">
+    <button commandFor="appear-left-toggle-handler" command="toggle-popover">
+      Toggle show <code>appear</code>
+    </button>
+    <p>
+      The quick brown fox jumps over the lazy dog.
+    </p>
+  </div>
+</div>
+`;
+
+export const codeWithLayout = `
+<div style="display: flex; height: 300px;">
+  <div class="appear appear--left">
+    <div id="appear-left-toggle-handler" data-appear-handler popover="manual"></div>
+    <div class="appear__overflow">
+      <div class="appear__content">
+        <!-- Appear content -->
+      </div>
+    </div>
+  </div>
+  <div class="appear-side">
+    <!-- Main content -->
+    <button commandFor="appear-left-toggle-handler" command="toggle-popover">
+      Toggle show
+    </button>
+  </div>
+</div>
+`;
+
+export const displayResponsive = `
+<div style="height: 300px; display: flex;">
+  <div class="appear-side">
+    <button commandFor="appear-dynamic-offcanvas-right-handler" command="toggle-popover">
+      Toggle show <code>appear</code>
+    </button>
+    <p>
+      Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+    </p>
+  </div>
+  <div class="appear-fix appear--right vsm-appear--offcanvas">
+    <div id="appear-dynamic-offcanvas-right-handler" data-appear-handler popover="manual"></div>
+    <div class="appear__overflow">
+      <div class="appear__content">
+        <p>
+          Deep inside the subterranean vault, the acolyte knelt before the ancient stone, his voice steady despite the oppressive dark: "Sphinx of black quartz, judge my vow." The carved runes flared with pale violet light, keying into the obsidian monolith as it quietly weighed the weight of his soul.
+        </p>
+      </div>
+    </div>
+    <button class="appear__toggle" commandFor="appear-dynamic-offcanvas-right-handler" command="toggle-popover"></button>
+  </div>
+</div>
+`;
+
+export const codeResponsive = `
+<div style="height: 300px; display: flex;">
+  <div class="appear-side">
+    <!-- Main content -->
+    <button commandFor="appear-dynamic-offcanvas-right-handler" command="toggle-popover">
+      Toggle show
+    </button>
+  </div>
+  <div class="appear-fix appear--right vsm-appear--offcanvas">
+    <div id="appear-dynamic-offcanvas-right-handler" data-appear-handler popover="manual"></div>
+    <div class="appear__overflow">
+      <div class="appear__content">
+        <!-- Appear content -->
+      </div>
+    </div>
+    <button class="appear__toggle" commandFor="appear-dynamic-offcanvas-right-handler" command="toggle-popover"></button>
+  </div>
+</div>
+`;
+
+export const displayVisibilities = `
+<button commandFor="sample-disvisibility-appear-1" command="toggle-popover">
+  Toggle show <code>appear</code>
+</button>
+<div>
+  <div class="appear">
+    <div id="sample-disvisibility-appear-1" data-appear-handler popover="manual"></div>
+    <div class="appear__overflow">
+      <div class="appear__content">
+        <p>
+          Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over
+          the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="appear-disvisibility">
+    Nested within a container styled with the <code>appear-disvisibility</code> class <br/>
+    <button commandFor="sample-disvisibility-appear-2" command="toggle-popover">
+      Toggle show <code>appear</code>
+    </button>
+    <div class="appear">
+      <div id="sample-disvisibility-appear-2" data-appear-handler popover="manual"></div>
+      <div class="appear__overflow">
+        <div class="appear__content">
+          <p>
+            The quick brown fox jumps over the lazy dog.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div><div><div>
+      <div class="appear-active-visible">
+        <code>appear-active-visible</code>
+      </div>
+      <div class="appear-active-invisible">
+        <code>appear-active-invisible</code>
+      </div>
+    </div></div></div>
+  </div>
+  <br/>
+  <div><div><div>
+    <div class="appear-active-visible">
+      <code>appear-active-visible</code>
+    </div>
+    <div class="appear-active-invisible">
+      <code>appear-active-invisible</code>
+    </div>
+  </div></div></div>
+</div>
+`;
+
+export const codeVisibilities = `
+<button commandFor="sample-disvisibility-appear-1" command="toggle-popover">
+  Toggle show
+</button>
+<div class="appear">
+  <div id="sample-disvisibility-appear-1" data-appear-handler popover="manual"></div>
+  <div class="appear__overflow">
+    <div class="appear__content">
+      <!-- Appear content -->
+    </div>
+  </div>
+</div>
+
+<div class="appear-disvisibility">
+  <button commandFor="sample-disvisibility-appear-2" command="toggle-popover">
+    Toggle show
+  </button>
+
+  <div class="appear">
+    <div id="sample-disvisibility-appear-2" data-appear-handler popover="manual"></div>
+    <div class="appear__overflow">
+      <div class="appear__content">
+        <!-- Appear content -->
+      </div>
+    </div>
+  </div>
+
+  <div><div><div>
+    <div class="appear-active-visible">
+      <!-- content -->
+    </div>
+
+    <div class="appear-active-invisible">
+      <!-- content -->
+    </div>
+  </div></div></div>
+</div>
+
+<div><div><div>
+  <div class="appear-active-visible">
+    <!-- content -->
+  </div>
+
+  <div class="appear-active-invisible">
+    <!-- content -->
+  </div>
+</div></div></div>
+`;
+
+export const displayJsAttributes = `
+<div class="appear" data-appear-active="true">
+  <div class="appear__overflow">
+    <div class="appear__content">
+      <p>
+        Deep in the woods, a swift creature spotted a sleepy hound napping in the sun. The quick brown fox jumps over
+        the lazy dog. The startled hound blinked in confusion, but the clever trickster was already gone.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+export const codeJsAttributes = `
+<div class="appear" data-appear-active="true">
+  <div class="appear__overflow">
+    <div class="appear__content">
+      <!-- Appear content -->
+    </div>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+Layouts
+######################### */}
+
+export const codeLayoutFromTop = `
+<div style="height: 100vh; display: flex; flex-direction: column;">
+  <div class="appear">
+      <div id="samp-appear-top" data-appear-handler popover="manual"></div>
+      <div class="appear__overflow">
+          <div class="appear__content">
+              <!-- Appear content -->
+          </div>
+      </div>
+      <button class="appear__toggle" commandFor="samp-appear-top" command="toggle-popover"></button>
+  </div>
+  <div class="appear-side">
+      <!-- Main content -->
+      <button commandFor="samp-appear-top" command="toggle-popover">Toggle show <code>appear</code></button>
+  </div>
+</div>
+`;
+
+export const codeLayoutFromRight = `
+<div style="height: 100vh; display: flex;">
+  <div class="appear-side">
+      <!-- Main content -->
+      <button commandFor="samp-appear-right" command="toggle-popover">Toggle show <code>appear</code></button>
+  </div>
+  <div class="appear appear--right">
+      <div id="samp-appear-right" data-appear-handler popover="manual"></div>
+      <div class="appear__overflow">
+          <div class="appear__content">
+              <!-- Appear content -->
+          </div>
+      </div>
+      <button class="appear__toggle" commandFor="samp-appear-right" command="toggle-popover"></button>
+  </div>
+</div>
+`;
+
+export const codeLayoutFromBottom = `
+<div style="height: 100vh; display: flex; flex-direction: column; justify-content: space-between;">
+  <div class="appear-side">
+      <!-- Main content -->
+      <button commandFor="samp-appear-bottom" command="toggle-popover">Toggle show <code>appear</code></button>
+  </div>
+  <div class="appear appear--bottom">
+      <div id="samp-appear-bottom" data-appear-handler popover="manual"></div>
+      <div class="appear__overflow">
+          <div class="appear__content">
+              <!-- Appear content -->
+          </div>
+      </div>
+      <button class="appear__toggle" commandFor="samp-appear-bottom" command="toggle-popover"></button>
+  </div>
+</div>
+`;
+
+export const codeLayoutFromLeft = `
+<div style="height: 100vh; display: flex;">
+  <div class="appear appear--left">
+      <div id="samp-appear-left" data-appear-handler popover="manual"></div>
+      <div class="appear__overflow">
+          <div class="appear__content">
+              <!-- Appear content -->
+          </div>
+      </div>
+      <button class="appear__toggle" commandFor="samp-appear-left" command="toggle-popover"></button>
+  </div>
+  <div class="appear-side">
+      <!-- Main content -->
+      <button commandFor="samp-appear-left" command="toggle-popover">Toggle show <code>appear</code></button>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Classes, Attributes, and Constituent Elements
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Constituent elements:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `appear` | component class |
+    | `appear-fix` | a replacement for the `appear` component class. Use this if you want a fixed height or width when expanded, and adjust the `--appear-size` CSS variable to customize its dimensions |
+    | `appear-side` | elements with this class are only used when the `appear` component has a layout that affects surrounding elements |
+    | `appear__toggle` | this class is typically assigned to a `button` element to serve as a toggle switch for closing the component when displayed in offcanvas mode |
+    | `appear-active-visible` | makes elements with this class visible when they share the same parent as an active `appear` component |
+    | `appear-active-invisible` | makes elements with this class hidden when placed under the same parent as an active `appear` component |
+    | `appear-disvisibility` | a page can have more than one `appear` component, and the function of an element with this class is to set the boundary for which `appear-active-visible` and `appear-active-invisible` elements can be affected |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">View-related classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `appear--offcanvas` | slides the component into view from outside the viewport, overlaying the page content |
+    | `vsm-appear--offcanvas` | renders the component as a floating overlay when the viewport width is below 816px, and pushes page content when it is wider |
+    | `vmd-appear--offcanvas` | renders the component as a floating overlay when the viewport width is below 1280px, and pushes page content when it is wider |
+    | `appear--no-backdrop` | when in offcanvas mode, eliminates the background overlay and makes the page scrollable |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Attributes, activation classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `[data-appear-active="true"]` | add this attribute to the `appear` (or `appear-fix`) component to open it. Use this when component behavior is managed via JavaScript rather than a `<data-appear-handler popover>` element |
+    | `[data-reverse]` | the `popover` element cannot be forced to be active by default (unless controlled via JavaScript). The only pure HTML/CSS workaround is to invert its default state. Add this attribute to elements with `<data-appear-handler popover>` to invert the active condition |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Positioning Classes:</summary>
+
+  <div class="descriptions">
+    | Name | Description |
+    | --- | --- |
+    | `appear--right` |  |
+    | `appear--bottom` |  |
+    | `appear--left` |  |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Layout:</summary>
+
+  <div class="descriptions">
+    <Code code={codeLayoutFromTop} lang="html" title="From top" mark="height: 100vh; display: flex; flex-direction: column;"/>
+
+    <Code code={codeLayoutFromRight} lang="html" title="From right" mark={["height: 100vh; display: flex;", "appear--right"]} />
+
+    <Code code={codeLayoutFromBottom} lang="html" title="From bottom" mark={["height: 100vh; display: flex; flex-direction: column; justify-content: space-between;", "appear--bottom"]} />
+
+    <Code code={codeLayoutFromLeft} lang="html" title="From left" mark={["height: 100vh; display: flex;", "appear--left"]} />
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variables:</summary>
+
+  <div class="descriptions">
+    | Name | Value |
+    | --- | --- |
+    | `--appear-size` | 300px |
+    | `--appear-max-size` | 40vw |
+    | `--appear-fix--small-opening-width` | 0 |
+    | `--appear--offcanvas-backdrop-filter` | blur(.125rem) |
+    | `--appear--offcanvas_-appear__content-background` | var(--background-color) |
+    | `--appear--offcanvas_-appear__content-box-shadow` | var(--var-shadow-float--box-shadow) |
+  </div>
+</details>
+
+
+## Basic usage
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic} />
+
+  <Code code={codeBasic} lang="html" />
+</div>
+
+
+## Offcanvas
+
+<div class="block-sample">
+  <Fragment set:html={displayOffcanvas} />
+
+  <Code code={codeOffcanvas} lang="html" mark='appear--offcanvas'/>
+</div>
+
+
+## With elements layout
+
+The `appear` component can be configured with specific layouts.
+
+<div class="block-sample">
+  <Fragment set:html={displayWithLayout} />
+
+  <Code code={codeWithLayout} lang="html" mark={['display: flex; height: 300px;', "appear--left"]} />
+</div>
+
+
+## Responsive display based on browser width
+
+Try resizing your browser, the `appear` component is displayed statically inline when the viewport width is above 816px, and floats over content when the width is below 816px.
+
+<div class="block-sample">
+  <Fragment set:html={displayResponsive} />
+
+  <Code code={codeResponsive} lang="html" mark='vsm-appear--offcanvas' />
+</div>
+
+
+## Related Element Visibility
+
+Example Usage: `appear-active-visible`, `appear-active-invisible`, and `appear-disvisibility`.
+
+<div class="block-sample block-sample--appear-disvisibility appear-disvisibility">
+  <Fragment set:html={displayVisibilities} />
+
+  <Code code={codeVisibilities} lang="html" mark={["appear-active-visible", "appear-active-invisible", "appear-disvisibility"]}/>
+</div>
+
+
+## Using the "[data-appear-active='true']" attribute with JavaScript
+
+The following example demonstrates how to implement a JavaScript toggle handler for opening and closing the panel using the available attributes.
+
+<div class="block-sample">
+  <Fragment set:html={displayJsAttributes} />
+
+  <Code code={codeJsAttributes} lang="html" mark='data-appear-active="true"'/>
+</div>

@@ -1,0 +1,163 @@
+---
+title: "Switch"
+description: "Komponen yang dapat memiliki lebih dari satu nilai dan tampilan"
+image:
+    url: ""
+    alt: ""
+tags: []
+category: "INPUT"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<span class="switch">
+  <input type="radio" class="switch__item badge" name="switch1" data-state-handler aria-label="Checkbox 1" checked>
+  <input type="radio" class="switch__item badge" name="switch1" data-state-handler aria-label="Check 2">
+  <input type="radio" class="switch__item badge" name="switch1" data-state-handler aria-label="box 3">
+  <input type="radio" class="switch__item badge" name="switch1" data-state-handler aria-label="Checkbox 4">
+</span>
+`;
+
+export const displayBasic2 = `
+<span class="switch">
+  <label class="switch__item selectable badge">
+    <input type="radio" name="switch2" data-state-handler checked>
+    Checkbox 1
+  </label>
+  <label class="switch__item selectable badge">
+    <input type="radio" name="switch2" data-state-handler>
+    Check 2
+  </label>
+  <label class="switch__item selectable badge">
+    <input type="radio" name="switch2" data-state-handler>
+    box 3
+  </label>
+  <label class="switch__item selectable badge">
+    <input type="radio" name="switch2" data-state-handler>
+    Checkbox 4
+  </label>
+</span>
+`;
+
+export const displayPreview = `
+<span class="switch switch--previews">
+  <input type="radio" class="switch__item selectable badge" name="switch3" data-state-handler aria-label="Radio 1" checked>
+  <input type="radio" class="switch__item selectable badge" name="switch3" data-state-handler aria-label="Radio 2">
+  <input type="radio" class="switch__item selectable badge" name="switch3" data-state-handler aria-label="Radio 3">
+  <input type="radio" class="switch__item selectable badge" name="switch3" data-state-handler aria-label="Radio 4">
+</span>
+`;
+
+export const displayVisibility = `
+<span class="switch switch--previews">
+  <label class="switch__item badge badge--chip selectable">
+    <input type="radio" name="switchVisibility" data-state-handler checked>
+    <span class="active-invisible">1</span>
+    <span class="active-visible">Data 1</span>
+  </label>
+  <label class="switch__item badge badge--chip selectable">
+    <input type="radio" name="switchVisibility" data-state-handler>
+    <span class="active-invisible">2</span>
+    <span class="active-visible">Data 2</span>
+  </label>
+  <label class="switch__item badge badge--chip selectable">
+    <input type="radio" name="switchVisibility" data-state-handler>
+    <span class="active-invisible">3</span>
+    <span class="active-visible">Data 3</span>
+  </label>
+  <label class="switch__item badge badge--chip selectable">
+    <input type="radio" name="switchVisibility" data-state-handler>
+    <span class="active-invisible">4</span>
+    <span class="active-visible">Data 4</span>
+  </label>
+</span>
+`;
+
+export const displayViews = `
+<span class="switch">
+  <label class="switch__item badge" title="Click for set to Idle">
+    <input type="radio" style="position: absolute; height: 0; width: 0; opacity: 0; overflow: clip;" name="switchViews" data-state-handler checked>
+    Idle
+  </label>
+  <label class="switch__item badge badge--chip badge--caution" title="Click for set to Ready">
+    <input type="radio" style="position: absolute; height: 0; width: 0; opacity: 0; overflow: clip;" name="switchViews" data-state-handler>
+    Ready
+  </label>
+  <label class="switch__item btn btn--normal" title="Click for set to Running">
+    <input type="radio" style="position: absolute; height: 0; width: 0; opacity: 0; overflow: clip;" name="switchViews" data-state-handler>
+    Running
+  </label>
+  <label class="switch__item btn btn--icon" title="Click for set to Done">
+    <input type="radio" style="position: absolute; height: 0; width: 0; opacity: 0; overflow: clip;" name="switchViews" data-state-handler>
+    <i be-icon="left-check"></i>
+  </label>
+</span>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `switch--previews` | menampilkan pratinjau nilai alternative |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--switch--padding` | 3px |
+    | `--switch--previews-gap` | .25rem |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic1} />
+  <Code code={displayBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <Fragment set:html={displayBasic2} />
+  <Code code={displayBasic2} lang="html" />
+</div>
+
+
+## Nilai pratinjau
+
+<div class="block-sample">
+  <Fragment set:html={displayPreview} />
+  <Code code={displayPreview} lang="html" />
+</div>
+
+
+## Kenampakan elemen
+
+<div class="block-sample">
+  <Fragment set:html={displayVisibility} />
+  <Code code={displayVisibility} lang="html" />
+</div>
+
+
+## Menginspirasi
+
+<div class="block-sample">
+  <Fragment set:html={displayViews} />
+  <Code code={displayViews} lang="html" />
+</div>

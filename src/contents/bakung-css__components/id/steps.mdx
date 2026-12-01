@@ -1,0 +1,571 @@
+---
+title: "Steps"
+description: "Komponen yang digunakan untuk menampilkan kemajuan-proses yang telah dilakukan secara per-tahap"
+image:
+    url: ""
+    alt: ""
+toc: ["Kelas, atribut dan elemen penyusun",]
+tags: []
+category: "COLLECTION"
+
+
+en-title: "Steps"
+en-description: "The component used to display the progress of a process carried out in stages"
+---
+import { Code } from 'astro-expressive-code/components';
+
+export const displayBasic1 = `
+<div class="steps">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayBasic2 = `
+<div class="steps">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">1</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">a</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span be-icon="left-check"></span>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayConstituentElements = `
+<div class="steps">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 1</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step step--active">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__body">
+      <b>Header 2</b>
+      <p>
+        Dont have <code>step__header</code>
+      </p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__body">
+      <b>Header 3</b>
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayStepsDone = `
+<div class="steps steps--done">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 1</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__body">
+      <b>Header 2</b>
+      <p>
+        Dont have <code>step__header</code>
+      </p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__body">
+      <b>Header 3</b>
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayStepsOddEven = `
+<div class="steps steps--odd-even">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span be-icon="left-check"></span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 1</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step step--active">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 2</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 3</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayStepsVertical = `
+<div class="steps steps--vertical steps--done">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span>1</span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 1</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span>2</span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 2</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span>3</span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 3</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+</div>
+`;
+
+export const displayStepsVerticalOddEven = `
+<div class="steps steps--vertical steps--odd-even">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span be-icon="left-check"></span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 1</b>
+    </div>
+    <div class="step__body">
+      The quick brown fox jumps over the lazy dog.
+    </div>
+  </div>
+  <div class="step step--active">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 2</b>
+    </div>
+    <div class="step__body">
+      The quick brown fox jumps over the lazy dog.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 3</b>
+    </div>
+    <div class="step__body">
+      The quick brown fox jumps over the lazy dog.
+    </div>
+  </div>
+</div>
+`;
+
+export const displayStepsVerticalLTR = `
+<div class="steps steps--vertical steps--ltr steps--done">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span>1</span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 1</b>
+    </div>
+    <div class="step__body">Description step 1.</div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span>2</span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 2</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator">
+        <span>3</span>
+      </div>
+    </div>
+    <div class="step__header">
+      <b>Header 3</b>
+    </div>
+    <div class="step__body"><p>The quick brown fox jumps over the lazy dog</p></div>
+  </div>
+</div>
+`;
+
+export const displayStepsVerticalRTL = `
+<div class="steps steps--vertical steps--rtl steps--done">
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 1</b>
+    </div>
+    <div class="step__body">Description step 1.</div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 2</b>
+    </div>
+    <div class="step__body">
+      <p>The quick brown fox jumps over the lazy dog</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator"></div>
+    </div>
+    <div class="step__header">
+      <b>Header 3</b>
+    </div>
+    <div class="step__body"><p>The quick brown fox jumps over the lazy dog</p></div>
+  </div>
+</div>
+`;
+
+export const displayWithPopper = `
+<div class="steps">
+  <div class="step">
+    <div class="step__visual popper-container">
+      <div class="step__indicator"></div>
+      <span class="popper popper--hover popper--tooltip anchor-top-middle">Hi</span>
+    </div>
+    <div class="step__body">
+      <p>Please hover on the indicator</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual">
+      <div class="step__indicator popper-container">
+        <button class="btn btn--icon">
+          <span be-icon="left-check"></span>
+        </button>
+        <div class="popper popper--hover popper--focus popper--pointer anchor-right-middle">
+          <div class="popper__content">
+            Hi there!
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step__body">
+      <p>Either set :focus or hover on the indicator</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step__visual popper-container">
+      <button class="step__indicator"></button>
+      <span class="popper popper--hover popper--focus popper--pointer popper--tooltip anchor-top-middle">Hi there! nice to meet you</span>
+    </div>
+    <div class="step__body">
+      <p>Either set :focus or hover on the indicator</p>
+    </div>
+  </div>
+</div>
+`;
+
+
+{/* #########################
+    START OF DOCUMENTATION
+    #########################  */}
+
+# {frontmatter.title} <p class="subheader">{`${frontmatter.description}`}</p>
+
+
+## Kelas, atribut dan elemen penyusun
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Elemen penyusun:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `steps` | kelas komponen |
+    | `step` | elemen dengan kelas ini digunakan untuk menampung konten yang ditampilkan per-tahap |
+    | `step__visual` | elemen dengan kelas ini untuk menampung untuk elemen `step__indicator` dan garis penghubung antar tahapan |
+    | `step__indicator` | elemen kelas ini digunakan sebagai indikator penanda tahapan proses |
+    | `step__header` | elemen penampung judul |
+    | `step__body` | elemen penampung konten |
+  </div>
+</details>
+
+<details class="keys-description">
+  <summary class="btn btn--bordered btn--info radius-unset">Kelas terkait tampilan:</summary>
+
+  <div class="descriptions">
+    | Nama | Penjelasan |
+    | --- | --- |
+    | `steps--vertical` | memberikan tampilan tataletak tegak lurus |
+    | `steps--odd-even` | membuat variasi tampilan berdasar index ganjil-genap |
+    | `steps--ltr` | membuat tampilan tegak, semua elemen `step__header` berada di kiri |
+    | `steps--rtl` | membuat tampilan tegak, semua elemen `step__header` berada di kanan |
+    | `steps--done` | memberikan tampilan bahwa semua langkah-langkah telah selesai dilakukan |
+    | `step--active` | tambahkan kelas ini ke elemen dengan kelas `step` untuk memberikan tampilan masih dalam tahap pengerjaan (sedang terjadi) |
+  </div>
+</details>
+
+<details class="keys-description keys-description--select-each-td">
+  <summary class="btn btn--bordered btn--info radius-unset">Variabel-variabel:</summary>
+
+  <div class="descriptions">
+    | Nama | Nilai |
+    | --- | --- |
+    | `--steps--gap` | 1rem 1.25rem |
+    | `--steps--padding` | 1rem |
+    |  |
+    | `--step--gap` | 0 |
+    | `--step--padding` | 0 |
+    | `--step--max-characters` | 50rch |
+    |  |
+    | `--step__trail--height` | 1px |
+    | `--step__trail--width` | calc(50cqi + 2em) |
+    |  |
+    | `--step__indicator--font-size` | .75em |
+    | `--step__indicator--dimension` | .5em |
+    | `--step__indicator--has-element-dimension` | 1.25em |
+    | `--step__indicator--border` | 0 solid var(--background-color) |
+    | `--step__indicator--border-width` | 0 |
+    | `--step__indicator--border-radius` | 50% |
+    |  |
+    | `--step__header--font` | var(--font-weight) var(--font-size) / var(--line-height) var(--font-family) |
+    | `--step__header--color` | var(--font-color) |
+    |  |
+    | `--step__body--color` | var(--var-font-color-alt-2) |
+    |  |
+    | `--steps--vertical-gap` | 1.25rem 1rem |
+    | `--steps--vertical-padding` | 1rem |
+    |  |
+    | `--steps--vertical-step-gap` | 0 |
+    | `--steps--vertical-step-margin` | 0 |
+    | `--steps--vertical-step-padding` | 0 |
+    |  |
+    | `--steps--vertical-step__visual-top` | .65cap |
+    | `--steps--vertical-indicator-has-element-top` | .5cap |
+    | `--steps--vertical-step__trail-height` | calc(100cqb + 1rem) |
+    | `--steps--vertical-step__trail-width` | 1px |
+    | `--steps--vertical-step__trail-translate` | 50% calc(50% + .25rem) |
+    |  |
+    | `--steps--done_-step__indicator-color` | white |
+    | `--steps--done_-step__trail-background` | var(--accent-color) |
+    | `--steps--done_-step__indicator-background` | var(--accent-color) |
+    |  |
+    | `--step--active_-step__indicator-border` | 0 solid var(--accent-color) |
+    | `--step--active_-step__indicator-border-width` | .125em |
+  </div>
+</details>
+
+
+## Penggunaan dasar
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayBasic1} />
+  </div>
+  <Code code={displayBasic1} lang="html" />
+</div>
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayBasic2} />
+  </div>
+  <Code code={displayBasic2} lang="html" />
+</div>
+
+
+## Elemen-elemen penyusun
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayConstituentElements} />
+  </div>
+  <Code code={displayConstituentElements} lang="html" mark={["steps", "step", "step__visual", "step__indicator", "step__header", "step__body", "step--active", ]} />
+</div>
+
+
+## "steps--done"
+
+Menandakan semua proses telah selesai.
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayStepsDone} />
+  </div>
+  <Code code={displayStepsDone} lang="html" mark="steps--done" />
+</div>
+
+
+## "steps--odd-even"
+
+Memberikan variasi tampilan tata letak berdasar urutan index ganjil-genap.
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayStepsOddEven} />
+  </div>
+  <Code code={displayStepsOddEven} lang="html" mark="steps--odd-even" />
+</div>
+
+
+## "steps--vertical"
+
+Menampilkan tata letak tegak lurus.
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayStepsVertical} />
+  </div>
+  <Code code={displayStepsVertical} lang="html" mark="steps--vertical" />
+</div>
+
+
+### "steps--odd-even"
+
+Menampilkan tata letak tegak lurus dan variasi tampilan tata letak berdasar urutan index ganjil-genap.
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayStepsVerticalOddEven} />
+  </div>
+  <Code code={displayStepsVerticalOddEven} lang="html" mark="steps--vertical steps--odd-even" />
+</div>
+
+
+### "steps--ltr"
+
+Memberikan tampilan rata kiri.
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayStepsVerticalLTR} />
+  </div>
+  <Code code={displayStepsVerticalLTR} lang="html" mark="steps--vertical steps--ltr" />
+</div>
+
+
+### "steps--rtl"
+
+Memberikan tampilan rata kanan.
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayStepsVerticalRTL} />
+  </div>
+  <Code code={displayStepsVerticalRTL} lang="html" mark="steps--vertical steps--rtl" />
+</div>
+
+
+## Menginspirasi
+
+
+### Menambahkan "popper"
+
+Gunakan komponen `popper` untuk menampilkan jendela informasi munculan.
+
+<div class="block-sample">
+  <div style="width: 100%; overflow-x: auto;">
+    <Fragment set:html={displayWithPopper} />
+  </div>
+  <Code code={displayWithPopper} lang="html" />
+</div>

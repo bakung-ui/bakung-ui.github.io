@@ -1,0 +1,164 @@
+---
+title: "Memulai"
+description: "Langkah awal, pengenalan jenis berkas tersedia, pemasangan ke projek melalui perintah terminal atau secara manual di dalam html <head> tag beserta berkas terkait lainnya."
+image:
+    url: ""
+    alt: ""
+postId: ""
+---
+
+
+# Memulai
+___
+
+**Bakung.css bisa langsung digunakan untuk produksi**, tetapi jika ingin terlihat berbeda, setidaknya lakukan penyesuaian terhadap warna-warna, khususnya warna semantik, selebihnya seperti font-font, bentuk, ukuran, spasi bisa kamu abaikan.
+
+Penulisan kelas berdasar konvesi BEM (Block, ELement, Modifier), tapi bukan menjadi masalah kalau tidak tau, dan menggunakan Bakung.css tidak harus mempelajari ini, tetapi jika ingin mengetahui terkait BEM bisa mulai membaca artikel dari csswizardry.com: [MindBEMding – getting your head ’round BEM syntax <span be-icon="external-link"></span>](https://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/), cssguidelin.es: [BEM-like Naming <span be-icon="external-link"></span>](https://cssguidelin.es/#naming-conventions), dan juga [getbem.com <span be-icon="external-link"></span>](https://getbem.com/), mungkin kamu lebih suka penjelasan dalam bentuk video dari Kevin Powell: [Why I use the BEM naming convention for my CSS <span be-icon="external-link"></span>](https://www.youtube.com/watch?v=SLjHSVwXYq4&amp;pp=ygURa2V2aW4gcG93ZWxsbCBiZW0%3D).
+
+
+## Tipe-tipe berkas
+
+Sebelum memulai pemasangan perlu dikenali dahulu jenis berkas yang akan digunakan.
+
+```
+[MAIN FOLDER]
+  ├ css
+  | ├ _components.css
+  | ├ _helpers.css
+  | ├ _icons.css
+  | ├ _utilities.css
+  | ├ _variables.css
+  | └ index.css
+  └ dist
+    ├  bakung.css
+    ├  bakung-lite-utils.min.css
+    ├  bakung-lite-utils.static.min.css
+    ├  bakung-lite-vars.min.css
+    ├  bakung-lite.min.css
+    ├  bakung-lite.static.min.css
+    ├  bakung.min.css
+    └  bakung.static.min.css
+```
+
+Secara garis besar berkas-berkas terpisah di dua folder berbeda `css` dan `dist`. Jika ingin melakukan perubahan secara langsung dan menyeluruh, langsung dilakukan pada berkas-berkas didalam folder `css`, sebaliknya jika ingin langsung digunakan, gunakan berkas-berkas didalam folder `dist`.
+
+Untuk penggunaan tahap akhir, gunakan berkas yang berada didalam folder `dist`, pilih satu berkas sesuai kebutuhanmu:
+
+* `bakung-lite-utils.min.css` tidak menyertakan `_variables.css`.
+* `bakung-lite-vars.min.css` tidak menyertakan `_utilities.css`.
+* `bakung-lite.min.css` tidak menyertakan `_variables.css` dan `_utilities.css`.
+* `bakung.css` menyertakan semua berkas, tetapi tidak dikompres.
+* `bakung.min.css` menyertakan semua berkas, dan sudah dikompres.
+
+berkas yang memiliki kata `static`, variabel-variabel didalamnya telah diubah kebentuk statik, ini membuat ukuran berkasnya lebih kecil, gunakan berkas ini jika kamu yakin tidak perlu adanya perubahan-perubahan lagi.
+
+
+## Pemasangan
+
+Jika ingin menambahkan berkas unduhan secara manual, kunjungi github https://github.com/bakung-ui/bakung.css/releases/ untuk memilih versi diinginkan, khususnya mengunduh versi terbaru.
+
+
+### Melalui terminal
+
+Untuk menambahkan ke projek yang telah ada, buka terminal arahkan ke folder projek yang diinginkan, masukan dan jalankan perintah
+
+```sh
+npm i @bakung-ui/bakung.css
+```
+
+atau
+
+```sh
+yarn add @bakung-ui/bakung.css
+```
+
+### Penggunaan jaringan pengiriman konten
+
+Penggunaan termudah tanpa harus memasang atau mengunduh adalah dengan menaruh link didalam tag <code>\<head\></code> di berkas html, pilih salah satu dari penyedia *jaringan pengiriman konten* :
+
+* https://app.unpkg.com/@bakung-ui/bakung.css@latest/
+* https://cdn.jsdelivr.net/npm/@bakung-ui/bakung.css@latest/
+
+Untuk cara pemasangan terbaik, lihat dokumentasi di website terkait.
+
+
+## Penyusunan template
+
+Agar mendapatkan tampilan yang seharusnya, diperlukan beberapa hal seperti fonts google dan pustaka `@bakung-ui/bakung.css` yang berfungsi sebagai pondasi dasar tampilan. Lihat cara penyusunan template html yang dianjurkan.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+      <!-- Required meta tags -->
+      <meta charset="utf-8">
+      <meta name="view port" content="width=device-width, initial-scale=1">
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Montserrat:wght@100..900&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+      <!--
+      @bakung-ui/minimax.css sudah termasuk didalam @bakung-ui/bakung.css,
+      terkecuali masih dalam tahap penulisan ulang pustaka bakung-ui, cara menyertakan cukup menambah
+
+        <link rel="stylesheet" href="./minimax/dist/minimax.css" />
+
+      atau, jika ingin menulis ulang kedua pustaka bisa menggunakan
+
+        <link rel="stylesheet" href="./minimax/css/index.css" />
+        <link rel="stylesheet" href="./bakung/css/index.css" />
+
+      Ketika sudah pada tahap produksi kamu hanya memerlukan satu buah berkas
+
+        <link rel="stylesheet" href="./dist/bakung.css" />
+      -->
+
+      <title>Hello, world!</title>
+  </head>
+  <body>
+      <h1>Hello, world!</h1>
+
+  </body>
+</html>
+```
+
+
+## Breakpoints
+
+Ada 3 breakpoint:
+
+* 1280px ukuran sedang, bisa disingkat dengan kata `md`.
+* 816px ukuran kecil, bisa disingkat dengan kata `sm`.
+* 670px ukuran sangat kecil, bisa disingkat dengan kata `xs`.
+
+Penerapan breakpoint pada pustaka CSS lain menggunakan aturan *dimulai dari*, contoh `col-12 sm-col-5` akan menerapkan aturan lebar elemen adalah 12 kolom, tetapi jika lebar view port (peramban) sama dengan atau lebih besar 816px maka akan membuat elemen selebar 5 kolom. Bakung.css memberlakukan breakpoint menggunakan aturan tertentu diterapkan sampai batas ukuran tertentu, contoh `col-12 sm-col-5` membuat elemen selebar 5 kolom jika lebar view port (peramban) tidak lebih dari 816px, tetapi jika lebih dari 816px maka akan dibuat lebar elemen sebesar 12 kolom.
+
+Dari semua breakpoint tadi, tidak semua komponen memilikinya, walaupun ada tetapi dipisah berdasar kebutuhan berdasar lebar kontainer penampung atau lebar view port (peramban).
+
+Komponen/elemen dengan kelas pengubah berdasar lebar view port (peramban) diawali dengan huruf v, contoh komponen `navbar` dengan `vsm-navbar--compact`, jika berdasar lebar kontainer penampung, maka nama kelas menjadi `sm-navbar--compact` (tanpa huruf v). Pembedaan 2 jenis penerapan aturan ini untuk memaksimalkan interaksi pengguna dengan komponen, karena setiap komponen memiliki fungsi, kemampuan dan tampilan yang berbeda dengan lainnya, besar layar perangkat akses dan alat pendukungnya, komputer memiliki mouse, perangkat mobile dengan ukuran layar 816px keatas biasa memiliki pensil stylus, tapi tidak dengan ukuran layar 816px kebawah yang hanya mengandalkan jari, ini semua mempengaruhi cara interaksi.
+
+Komponen `navbar` biasa ditampilkan secara membentang, interaksinya menggunakan mouse melayang pada elemen untuk melihat sub-elemen didalamnya, begitu seterusnya untuk sub-elemen didalamnya. Perubahan tampilan komponen ini bisa dikaitkan pada lebar kontainer penampungnya, tetapi view port (peramban) dengan ukuran 1280px bahkan memiliki elemen dengan ukuran lebar 670px kebawah, walaupun ada elemen dengan ukuran dinamis yang bisa saja lebih lebar, tetapi hal ini tidak dilakukan karena tidak memaksimalkan kemampuan komponen `navbar`, oleh karenanya, lebih tepat jika perubahannya dikaitkan pada ukuran view port (peramban), jadi `vsm-navbar--compact` saat memiliki ukuran view port (peramban) dibawah 816px, maka akan ditampilkan memadat tegak lurus.
+
+Komponen accordion dengan kelas pengubah `sm-accordions--vertical`, dikarenakan perubahan besar ukuran perangkat dan alat pendukungnya tidak mempengaruhi interaksi pengguna, sehingga perubahannya dikaitkan berdasar ukuran kontainer sudah tepat.
+
+
+## Warna semantik
+
+Terdapat sejumlah warna yang bisa kamu gunakan pada elemen dan komponen, lebih tepatnya warna-warna yang diasosiasikan pada keadaan tertentu.
+
+Warna-warna terkait prioritas:
+
+* <span class="inline-block bg-low-50" style="height: 1rem; width: 3rem"></span> Low
+* <span class="inline-block bg-normal-50" style="height: 1rem; width: 3rem"></span> Normal
+* <span class="inline-block bg-important-50" style="height: 1rem; width: 3rem"></span> Important
+* <span class="inline-block bg-critical-50" style="height: 1rem; width: 3rem"></span> Critical
+
+Warna-warna terkait status kondisi:
+
+* <span class="inline-block bg-info-50" style="height: 1rem; width: 3rem"></span> Info
+* <span class="inline-block bg-success-50" style="height: 1rem; width: 3rem"></span> Success
+* <span class="inline-block bg-caution-50" style="height: 1rem; width: 3rem"></span> Caution
+* <span class="inline-block bg-warning-50" style="height: 1rem; width: 3rem"></span> Warning
+* <span class="inline-block bg-error-50" style="height: 1rem; width: 3rem"></span> Error
+* <span class="inline-block bg-danger-50" style="height: 1rem; width: 3rem"></span> Danger

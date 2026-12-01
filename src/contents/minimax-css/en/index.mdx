@@ -1,0 +1,141 @@
+---
+title: "Helps designers and developers build websites on a solid yet flexible foundation."
+description: "A CSS reset library designed for modern, cross-browser technology. It manages the color, shape, spacing, and behavior of everything from text to block-level elements, easily customizable, without requiring you to master Sass/SCSS/Less or even touch the original CSS files"
+image:
+    url: ""
+    alt: ""
+postClass: "minimax-home"
+---
+import { Code } from "astro-expressive-code/components";
+
+<section id="hero">
+  <div class="hero__container">
+    <h1 class="hero__title logo-minimax header-4">mini<span class="max">max</span>.css</h1>
+    <p class="hero__description">{frontmatter.title}</p>
+    <div class="hero__cta">
+      <a class="btn btn--accent" href="/en/minimax-css/getting-started/">Getting started!</a>
+      <a class="btn" href="https://github.com/bakung-ui/minimax.css" target="_blank">Go to Github <i be-icon="external-link"></i></a>
+    </div>
+  </div>
+</section>
+<div id="offers" class="content-container container-md">
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12 txt-end xs-txt-start">
+      <b class="offer__header header-8">Modern yet Stable</b>
+
+      Leveraging <strong>modern cross-browser</strong> web standards builds a strong product foundation.
+    </div>
+    <div class="offer__visual col-5 xs-col-12">
+      <button class="btn" commandFor="popover-offer" command="toggle-popover" title="Show dialog">Show dialog</button>
+      <dialog id="popover-offer" popover style="text-wrap: auto;">
+          <b class="offer__header header-8">Dialog + Popover</b>
+
+          <span class="logo-minimax inline-block margin-unset">mini<span class="max">max</span>.css</span> delivers modern standards designed for seamless cross-browser support.
+
+          <button commandFor="popover-offer" command="toggle-popover" title="Close dialog">Close dialog</button>
+      </dialog>
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12">
+      <b class="offer__header header-8">Fleksibel</b>
+
+      <strong>Easy to customize!</strong> Built-in variables allow quick styling without modifying core files.
+    </div>
+    <div class="offer__visual col-5 xs-col-12 order-first xs-order-0">
+      ```css
+      --radio--accent-color: oklch(0.69 0.07 55.15);
+      --radio--border-radius: 20%;
+      --radio--before-border-radius: 20%;
+      ```
+      <div class="sample-elements">
+        <label>Old look <input type="radio" name="offers-sample-radio" value="option1" checked /></label> &nbsp;
+        <label class="new-radio">New look <input type="radio" name="offers-sample-radio" value="option1" checked="true"/></label>
+      </div>
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12 txt-end xs-txt-start">
+      <b class="offer__header header-8">Adaptive</b>
+
+      From mobile to desktop, elements like <code>dialog</code>, <code>popover</code>, <code>h1</code> to <code>h6</code> dynamically adjust to browser width.
+    </div>
+    <div class="offer__visual col-5 xs-col-12">
+      <div class="notice txt-info-80 border-color-info-80">
+        <div class="notice__header">
+          <h2>Adaptif size</h2>
+        </div>
+        <div class="notice__content">
+          Resize your browser window to see how heading text sizes adjust automatically.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="offer__item row">
+    <div class="col-7 xs-col-12">
+      <b class="offer__header header-8">More than just a reset</b>
+
+      Sitting between a standard CSS-reset and a UI library, it maximizes browser defaults so <strong>fonts, colors, shapes, spacing, and behaviors are already organized right from the start</strong>.
+    </div>
+    <div class="offer__visual col-5 xs-col-12 order-first xs-order-0">
+      <img src="/assets/seesaw minimaxcss.png" />
+    </div>
+  </div>
+</div>
+<div id="try-minimax" class="content-container">
+  <div class="browser">
+    <div class="browser__top-bar">
+      <span class="browser__title">See and Try | miniMAX.css</span>
+      <div class="browser__controls">
+        <span class="badge badge--success"></span>
+        <span class="badge badge--low"></span>
+        <span class="badge badge--caution"></span>
+      </div>
+    </div>
+    <div class="browser__preview">
+      <iframe src="/minimax-see-it/"></iframe>
+    </div>
+  </div>
+  <div class="popper-container">
+    <a class="btn" href="#try-minimax">Test Again!</a>
+    <div class="popper popper--pointer anchor-top-middle notice notice--accent" data-anim data-popper-active="true">
+      <div class="notice__content">
+        Have you tried navigating with just your keyboard?
+      </div>
+    </div>
+  </div>
+</div>
+<section id="next-steps" class="content-container">
+  <h2 class="header-7">Next step</h2>
+
+  <div class="docs">
+    <section class="item">
+      <h3 class="header-8">Getting started</h3>
+
+      Terminal installation, manual setup steps, and file structure overviews.
+
+      <a href="/en/minimax-css/getting-started/">First step</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Variables</h3>
+
+      Discover built-in variables along with their corresponding values.
+
+      <a href="/en/minimax-css/variables/">Understanding Variables</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Customization</h3>
+
+      Suggested workflows for customizing styles safely or editing source files directly.
+
+      <a href="/en/minimax-css/customization/">Customizing</a>
+    </section>
+    <section class="item">
+      <h3 class="header-8">Github</h3>
+
+      Found an issue, have a question, or want to share feedback? Feel free to reach out on our GitHub repo.
+
+      <a href="https://github.com/bakung-ui/minimax.css" target="_blank">Go to Github <i class="color-inherit" be-icon="external-link"></i></a>
+    </section>
+  </div>
+</section>
